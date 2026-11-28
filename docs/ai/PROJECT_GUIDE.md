@@ -1,6 +1,6 @@
 # Project Guide (for AI and human readers)
 
-Shared project notes are still being built. This guide is grounded in repository files. **All deployment and validation claims sourced from README.md, CHANGELOG.md, and per-area READMEs are historical evidence recorded in the repository — not live checks performed this session.** No live infrastructure was checked while writing this file.
+This guide is the repository map for current and historical work. **Live claims must use the dated evidence files and labels in INDEX.md.** G2 isolated restore evidence is recorded in docs/etcd-restore-g2-evidence-2026-11-26.md; production state is not inferred from that drill.
 
 ## 1. Project purpose
 
