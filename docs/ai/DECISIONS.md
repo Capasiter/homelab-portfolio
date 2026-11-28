@@ -3,8 +3,8 @@
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
-> **Last updated:** 2026-10-27 (America/Chicago) — added D-026-4 (agents roadmap → ROADMAP Phase 6) and D-026-5 (reasoning levels); P-4 parked. Previous: 2026-10-25 evening — folded in Lee’s stated preferences
-> **Status:** FINAL (reconciled 2026-10-25; preferences folded in 2026-10-25 evening). Part of the shared brain; read via `INDEX.md`.
+> **Last updated:** 2026-11-27 (America/Chicago) — G2 isolated restore completed; K8sGPT evaluation is the next bounded step.
+> **Status:** FINAL shared brain; current operational state is in `SESSION_STATE.md` and `MORNING-QUEUE.md`.
 
 **Format per entry:** `Date — Decision — Rationale — Alternatives rejected — Revisit when?`
 
