@@ -20,16 +20,17 @@
 - ▶️ **K8sGPT (NEXT)**: one read-only diagnosis against isolated VM 404.
 
 ## Needed from Lee (the 2–3 things)
-1. **K8sGPT target confirmation**: use isolated VM 404 first; no live-cluster writes.
+1. **Capabilities target**: begin with a read-only Headlamp evaluation in isolated VM 404; no production-cluster writes.
 2. **Review G3 evidence** in `kubernetes/storage-demo/README.md` — confirm it reads as portfolio-ready.
-3. **Publish**: last, after the K8sGPT evidence is captured.
+3. **Publish**: last, after capability evaluation evidence is captured.
 
 ## What's ready to run on the go (no further input needed)
 - **G2 drill**: complete; evidence is in `docs/etcd-restore-g2-evidence-2026-11-26.md`.
-- **K8sGPT**: next — one read-only diagnosis against isolated VM 404.
+- **K8sGPT**: ready — one read-only diagnosis against isolated VM 404.
+- **Capabilities**: plan ready — start with Headlamp in the isolated cluster.
 
 ## Open PRs
 - None. G2 documentation repair merged as PR #82; current main is the source of truth.
 
 ## Big picture
-- **G1:** DONE ✅ · **G2:** DONE ✅ · **G3:** DONE ✅ · **CI for k3s_app_backup:** DONE ✅ · **Hermes↔LM Studio:** RESOLVED ✅ · **K8sGPT:** NEXT · **Publish:** last.
+- **G1:** DONE ✅ · **G2:** DONE ✅ · **G3:** DONE ✅ · **CI for k3s_app_backup:** DONE ✅ · **Hermes↔LM Studio:** RESOLVED ✅ · **K8sGPT:** READY · **Capabilities:** PLAN READY · **Publish:** last.

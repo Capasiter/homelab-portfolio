@@ -87,7 +87,7 @@ plan's approval model and abort conditions apply unchanged.
 | 6.4 | Evaluate **Continue/OpenCode**: preparing Ansible/OpenTofu/K8s changes on a separate branch | A prepared change exists on a branch; Lee reviews the diff; no autonomous merge |
 | 6.5 | Evaluate **K8sGPT**: diagnosis from the agent VM; confirm a supported local-model connection before relying on it | Connection confirmed + one diagnosis with evidence (command + output) |
 | 6.6 | **Prime Agent** — optional comparison on one longer investigation | A side-by-side note recorded |
-| 6.7 | Kubernetes capabilities: **Headlamp, Loki, cert-manager, NetworkPolicies** — each needs a deployment plan, access boundaries, and validation before being described as operational | Per capability: plan + validation evidence in the repo |
+| 6.7 | Kubernetes capabilities: **Headlamp, Loki, cert-manager, NetworkPolicies** — each needs a deployment plan, access boundaries, and validation before being described as operational | ✅ Evaluation plan in `docs/ai/KUBERNETES-CAPABILITIES-EVALUATION.md`; per-capability validation remains pending |
 
 ## Sequencing rationale (why this order)
 1. **Brain + clean checkout first** — it makes every later step faster and stops the context-loss that caused the mess.
