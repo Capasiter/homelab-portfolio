@@ -14,7 +14,7 @@ I’m **Lee Austin**, transitioning from manufacturing, field service, and paid 
 
 | What I built | What I tested |
 |---|---|
-| Three Linux virtual machines running a Kubernetes cluster | Application updates while sending live web requests |
+| Three production Linux virtual machines running a Kubernetes cluster, plus a separate disposable restore-test VM | Application updates while sending live web requests; an isolated etcd restore test |
 | Repeatable server creation and setup using OpenTofu and Ansible | Configuration can be rerun without making unnecessary changes |
 | A private lab network and a stable address for the Kubernetes API | Kubernetes API access during a controlled failover exercise |
 | Monitoring, alerts, and off-server backup workflows | Whether alerts recover and whether backup files pass integrity checks |
@@ -29,8 +29,8 @@ I’m **Lee Austin**, transitioning from manufacturing, field service, and paid 
 If you have a minute, these are the best places to begin:
 
 1. [See how the system is connected](#how-the-system-fits-together).
-2. [Read three short engineering stories](#engineering-stories).
-3. [Open the live test results](#what-the-tests-show).
+2. [Review the strongest test results](#what-the-tests-show).
+3. [Read how I investigated and fixed a restore failure](#a-backup-copy-is-only-useful-if-it-can-be-trusted-and-restored).
 4. [Browse the implementation](#explore-the-project).
 5. [Download my résumé](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf).
 
@@ -38,7 +38,9 @@ If you have a minute, these are the best places to begin:
 
 The diagram uses plain-language labels to show how the pieces connect. All three virtual machines run on one physical computer; the recovery storage sits outside that host.
 
-![Architecture diagram of the homelab: GitHub and automation create three Kubernetes virtual machines on one Proxmox host, with monitoring and off-server backups.](diagrams/portfolio-architecture.svg)
+![Architecture diagram showing GitHub and CI, three production K3s servers on Proxmox, the separate disposable VM 404 restore lab, monitoring, and Unraid backup storage.](diagrams/portfolio-architecture.svg)
+
+**How to read the diagram:** the three green server boxes are the production K3s cluster. VM 404 is a separate disposable recovery test environment; it is not a fourth production member. Both environments share one physical Proxmox host.
 
 **What those names mean:**
 
@@ -116,7 +118,7 @@ A useful portfolio should make the limits clear as well as the successes.
 
 This diagram shows the direction I want to explore. **Dashed boxes and proposed labels are future work, not a description of the running lab.** The currently deployed foundation is shown for context.
 
-![Proposed future homelab layout with local AI tools, Kubernetes improvements, Unraid recovery storage, an isolated restore drill, and human-reviewed changes. Dashed boxes are proposed, not deployed.](diagrams/future-architecture.svg)
+![Proposed future homelab layout showing current infrastructure alongside planned local AI, a dedicated agent VM, Kubernetes capabilities, and human-reviewed changes. Dashed boxes are proposed, not deployed.](diagrams/future-architecture.svg)
 
 ### Local assistance, kept under human control
 
