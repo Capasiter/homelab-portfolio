@@ -4,7 +4,7 @@
 
 > **Rule:** this is a *queue*, not a log. `SESSION_STATE.md` is the full history; this file is only the live "next" and "needed." Mirror the "Needed from Lee" section to the phone when a work block finishes.
 
-**Last updated:** 2026-11-10 (Bionic) — **PR #78/79 merged**, Hermes↔LM Studio connection **resolved**.
+**Last updated:** 2026-11-27 (Bionic) — isolated G2 restore drill passed; K8sGPT evaluation is next.
 
 ---
 
@@ -16,18 +16,19 @@
 - **Hermes↔LM Studio connection RESOLVED**: reverse SSH tunnel working; Hermes using `qwen/qwen3.5-9b` (non-reasoning model) for fast responses.
 
 ## Blocked
-- **G2 execution**: Proxmox (`192.168.0.182`) unreachable from the Linux box (22/443/8006 closed). Needs Lee at the keyboard to restore the PVE/VM network path.
+- ✅ **G2 execution complete**: VM 404 restored the selected snapshot, returned a Ready control-plane/etcd node, and loaded the required air-gapped images. See `docs/etcd-restore-g2-evidence-2026-11-26.md`.
 
 ## Needed from Lee (the 2–3 things)
-1. **G2 (etcd restore)**: when you can, get Proxmox (`192.168.0.182`) reachable and I'll run the restore drill.
+1. **K8sGPT target confirmation**: use isolated VM 404 first; no live-cluster writes.
 2. **Review G3 evidence** in `kubernetes/storage-demo/README.md` — confirm it reads as portfolio-ready.
-3. **Publish**: last, after G2 is reflected.
+3. **Publish**: last, after the K8sGPT evidence is captured.
 
 ## What's ready to run on the go (no further input needed)
-- **G2 drill**: once PVE is reachable — fresh-start playbook → restore drill (compressed snapshot) → verify Ready + clean log → G2 DONE → document. Each live step is `⚠ HUMAN APPROVAL REQUIRED` per `STORAGE-RECOVERY-PLAN.md`.
+- **G2 drill**: complete; evidence is in `docs/etcd-restore-g2-evidence-2026-11-26.md`.
+- **K8sGPT**: next — one read-only diagnosis against isolated VM 404.
 
 ## Open PRs
 - None (all merged to main: #60–#77, plus weekend PR #78/79).
 
 ## Big picture
-- **G1:** DONE ✅ · **ntfy spam:** FIXED ✅ · **G2:** blocked on PVE · **G3:** DONE ✅ · **CI for k3s_app_backup:** DONE ✅ · **Hermes↔LM Studio:** RESOLVED ✅ · **Publish:** last (once G2 is reflected).
+- **G1:** DONE ✅ · **G2:** DONE ✅ · **G3:** DONE ✅ · **CI for k3s_app_backup:** DONE ✅ · **Hermes↔LM Studio:** RESOLVED ✅ · **K8sGPT:** NEXT · **Publish:** last.
