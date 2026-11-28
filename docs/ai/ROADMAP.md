@@ -42,15 +42,15 @@
 | 2.3 | Fire exactly one test alert; confirm it lands in ntfy | One delivered notification (Lee confirms on phone) — **only after explicit approval** |
 | 2.4 | Document the alert path + the one test in the article | Article has an "alert delivery" section with the test as evidence |
 
-## Phase 3 — Full etcd restore drill (G2)
-*The #1 SRE question. Needs an isolated env and a working K3s reset path.*
+## Phase 3 — Full etcd restore drill (G2) — ✅ Complete 2026-11-26
+*The #1 SRE question. Completed in isolated Proxmox VM 404 with K3s v1.36.5+k3s1.*
 
 | # | Step | Done = evidence |
 |---|---|---|
-| 3.1 | Root-cause the `v1.36.2+k3s1` reset-path panic (read-only diagnosis first) | A written diagnosis with the exact failing step + a candidate fix |
-| 3.2 | Build a repeatable restore drill in an **isolated** environment (not the live cluster) | A runbook that restores etcd from a snapshot and returns the cluster Ready — with logs |
-| 3.3 | Run the drill end-to-end; capture before/after `get nodes` + `sha256sum -c` | Cluster Ready after restore; snapshot integrity OK; exit codes captured |
-| 3.4 | Document the drill as a portfolio artifact | Article has a "full etcd restore" section with the drill as evidence |
+| 3.1 | Root-cause the `v1.36.2+k3s1` reset-path panic (read-only diagnosis first) | ✅ Diagnosis and fixed K3s version identified |
+| 3.2 | Build a repeatable restore drill in an **isolated** environment (not the live cluster) | ✅ VM 404 runbook and staging path |
+| 3.3 | Run the drill end-to-end; capture before/after `get nodes` + `sha256sum -c` | ✅ Snapshot integrity OK; restored node Ready |
+| 3.4 | Document the drill as a portfolio artifact | ✅ docs/etcd-restore-g2-evidence-2026-11-26.md |
 
 ## Phase 4 — PVC full-volume backup + restore (G3)
 *The biggest engineering build. Gate cleared by A1; needs Lee's "go."*
