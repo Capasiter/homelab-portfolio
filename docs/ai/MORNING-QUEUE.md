@@ -10,13 +10,14 @@
 
 ## Done (this stretch)
 - **P-3/P-6/P-7 cleanup DONE**: gitignore already in place; storage-demo Explore row added to README; stale duplicate `docs/diagrams/future-architecture.svg` removed.
-- **G1 (alert delivery) DONE**: ntfy spam fixed, Watchdog routed to `"null"` receiver (PR #70).
-- **G3 (PVC full-volume) DONE**: build (`k3s_app_backup` role, PR #75) + first backup + Phase A non-destructive restore proof (LIVE 2026-11-06).
+- **G1 (alert delivery) DONE (CI/LIVE)**: ntfy spam fixed, Watchdog routed to `"null"` receiver (PR #70).
+- **G3 (PVC full-volume) DONE (CI/LIVE)**: build (`k3s_app_backup` role, PR #75) + first backup + Phase A non-destructive restore proof (LIVE 2026-11-06).
 - **CI checks for `k3s_app_backup` DONE**: added syntax-check, role-lint, template-render steps (PR #78 merged).
 - **Hermes↔LM Studio connection RESOLVED**: reverse SSH tunnel working; Hermes using `qwen/qwen3.5-9b` (non-reasoning model) for fast responses.
 
-## Blocked
-- ✅ **G2 execution complete**: VM 404 restored the selected snapshot, returned a Ready control-plane/etcd node, and loaded the required air-gapped images. See `docs/etcd-restore-g2-evidence-2026-11-26.md`.
+## Current next step
+- ✅ **G2 execution complete (LIVE)**: VM 404 restored the selected snapshot, returned a Ready control-plane/etcd node, and loaded the required air-gapped images. See `docs/etcd-restore-g2-evidence-2026-11-26.md`.
+- ▶️ **K8sGPT (NEXT)**: one read-only diagnosis against isolated VM 404.
 
 ## Needed from Lee (the 2–3 things)
 1. **K8sGPT target confirmation**: use isolated VM 404 first; no live-cluster writes.
@@ -28,7 +29,7 @@
 - **K8sGPT**: next — one read-only diagnosis against isolated VM 404.
 
 ## Open PRs
-- None (all merged to main: #60–#77, plus weekend PR #78/79).
+- None. G2 documentation repair merged as PR #82; current main is the source of truth.
 
 ## Big picture
 - **G1:** DONE ✅ · **G2:** DONE ✅ · **G3:** DONE ✅ · **CI for k3s_app_backup:** DONE ✅ · **Hermes↔LM Studio:** RESOLVED ✅ · **K8sGPT:** NEXT · **Publish:** last.

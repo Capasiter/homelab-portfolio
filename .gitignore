@@ -1,3 +1,11 @@
 .offline-markdown-preview/
 __pycache__/
 *.pyc
+
+# Local infrastructure state and credentials (never commit)
+*.tfvars
+*.tfvars.json
+*.tfstate
+*.tfstate.*
+ansible/inventory/hosts.yml
+**/kubeconfig*

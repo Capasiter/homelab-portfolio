@@ -156,7 +156,7 @@ Etcd backups and application-volume backups protect different data and need sepa
 | **CI checks for `k3s_app_backup`** | ✅ Done | Syntax-check, role-lint, template-render added (PR #78) |
 | **G3 (PVC full-volume backup)** | ✅ Done | Phase A non-destructive restore proof (LIVE 2026-11-06) |
 | **Hermes↔LM Studio connection** | ✅ Resolved | Reverse SSH tunnel working; `qwen/qwen3.5-9b` or `glm-4.7-flash` |
-| **G2 (etcd restore drill)** | ✅ Done (2026-11-26) | Isolated VM 404 restore-validation drill passed; see `docs/etcd-restore-g2-evidence-2026-11-26.md` |
+| **G2 (etcd restore drill)** | ✅ Done (2026-11-26, LIVE) | Isolated VM 404 restore-validation drill passed; see `docs/etcd-restore-g2-evidence-2026-11-26.md` |
 
 ## Completion checks
 

@@ -22,3 +22,26 @@ This proves the isolated etcd restore path and basic control-plane recovery. It 
 ## Next step
 
 Proceed to one read-only K8sGPT evaluation against the isolated restored cluster. Do not permit autonomous live-cluster changes.
+
+## Evidence record format
+
+The live session captured the following bounded checks without exposing credentials:
+
+- **Command:** `ssh root@192.168.0.102 'cd /mnt/user/k3s-backups/etcd/k3s-server-01/rolling && sha256sum -c k3s-etcd-k3s-server-01-1795425327.zip.sha256'`  
+  **Output:** `k3s-etcd-k3s-server-01-1795425327.zip: OK`  
+  **Exit code:** `0`  
+  **Label:** `LIVE`
+- **Command:** `qm guest exec 404 ...` restore invocation with the token supplied from the protected 0600 token file (credential omitted from this record).  
+  **Output:** `Managed etcd cluster membership has been reset`  
+  **Exit code:** `0`  
+  **Label:** `LIVE`
+- **Command:** `qm guest exec 404 -- /usr/local/bin/k3s kubectl --request-timeout=10s get nodes`  
+  **Output:** `k3s-restore-lab-01 Ready control-plane,etcd ... v1.36.5+k3s1`  
+  **Exit code:** `0`  
+  **Label:** `LIVE`
+- **Command:** `qm guest exec 404 -- /usr/local/bin/k3s kubectl --request-timeout=10s get namespaces`  
+  **Output:** `k8s-learning Active`; `storage-demo Active`  
+  **Exit code:** `0`  
+  **Label:** `LIVE`
+
+The restore command is intentionally represented without the token value to comply with the repository secret-handling rule.
