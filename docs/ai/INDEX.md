@@ -3,7 +3,7 @@
 > **Start here.** This index is the entry point for every AI tool (Bionic, Hermes, Continue) and every
 > human working in this repository. Read this first, then the document that matches what you're doing.
 >
-> **Last updated:** 2026-10-25 (America/Chicago) — reconciled into the single shared brain.
+> **Last updated:** 2026-11-27 (America/Chicago) — G2 restore passed; K8sGPT evaluation is next.
 >
 > **Rule:** state lives in the repo. A file here is the only context that is (a) readable by every tool,
 > (b) versioned, and (c) survives any one session dying.

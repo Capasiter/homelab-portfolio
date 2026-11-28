@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Offline backup artifact validator for K3s etcd snapshot and token sidecar format, with isolated fixture tests in CI; the token file is never opened.
 - Supervised Continue and Hermes workflow records documenting source review, unsupported-claim corrections, and evidence limitations.
 - LM Studio connection documentation for the Windows-to-Linux reverse SSH tunnel and basic Hermes/Continue generation checks.
+- Isolated G2 etcd restore-validation drill passed on 2026-11-26 in Proxmox VM 404 using K3s v1.36.5+k3s1; see `docs/etcd-restore-g2-evidence-2026-11-26.md`.
 
 ### Known limitations
 

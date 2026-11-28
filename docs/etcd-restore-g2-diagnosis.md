@@ -1,7 +1,7 @@
 # G2 — Full etcd restore: root-cause diagnosis
 
-**Status:** Diagnosis complete (read-only research). Drill execution pending (needs restore-lab VM access).
-**Last updated:** 2026-11-03 (Bionic)
+**Status:** Diagnosis complete; isolated drill passed on 2026-11-26. See `docs/etcd-restore-g2-evidence-2026-11-26.md` for live evidence.
+**Last updated:** 2026-11-27 (Bionic)
 **Related:** `ROADMAP.md` Phase 3 (G2) · `ansible/docs/k3s-restore-lab.md` · `docs/portfolio-history-through-v0.7.md` (the original panic record)
 
 ---

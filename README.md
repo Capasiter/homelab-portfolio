@@ -22,7 +22,7 @@ I’m **Lee Austin**, transitioning from manufacturing, field service, and paid 
 
 **Latest delivered milestone:** Argo CD detected that a sample application had been changed from three copies to four, then a manual sync restored the intended three. [See the configuration and evidence](kubernetes/argocd/README.md).
 
-> **Important scope:** All three Kubernetes servers run as virtual machines on **one physical Proxmox host**. The project tests recovery from selected software and process failures; it does not claim protection from physical host failure. The full Kubernetes control-plane restore is still incomplete.
+> **Important scope:** All three Kubernetes servers run as virtual machines on **one physical Proxmox host**. The project tests recovery from selected software and process failures; it does not claim protection from physical host failure. The isolated G2 etcd restore-validation drill passed on 2026-11-26; production failover remains out of scope.
 
 ## Start here
 
@@ -63,7 +63,7 @@ These are results from specific documented exercises, not uptime guarantees.
 | Move the Kubernetes API address after deleting its current owner pod | The address moved from server 02 to server 03; no failed API probes were recorded; all three nodes were Ready afterward | [API failover test](ansible/docs/k3s-api-vip-validation.md) |
 | Exercise an alert and deliver it externally | Observed the system move from healthy, to a controlled failure and firing alert, then back to healthy; the alert path to an external push (ntfy) was confirmed end-to-end on a phone | [Monitoring validation](kubernetes/observability/README.md#alert-delivery-ntfy) |
 | Check infrastructure for unexpected differences | Documented full OpenTofu checks reported no changes | [Provisioning validation](proxmox/opentofu/docs/k3s-live-validation.md) |
-| Verify backup files and investigate restore | Snapshot checksums and decompression were verified, and checksum verification is now part of the backup workflow; a local PVC status validator now runs in the K3s health check. A full etcd restore still hits a repeatable K3s reset-path error and is not claimed as complete | [Backup and restore record](docs/portfolio-history-through-v0.7.md#restore-validation) · [PVC status validator](scripts/pvc-status-validator.sh) |
+| Verify backup files and investigate restore | Snapshot integrity was verified and the isolated G2 etcd restore-validation drill completed successfully on 2026-11-26; a local PVC status validator also runs in the K3s health check | [G2 evidence](docs/etcd-restore-g2-evidence-2026-11-26.md) · [PVC status validator](scripts/pvc-status-validator.sh) |
 | Test GitOps drift detection | Argo CD detected replica-count drift; manual reconciliation returned the application to Synced, Healthy, and 3/3 available replicas | [GitOps validation](kubernetes/argocd/README.md) |
 
 The Actions badge above reports repository checks. It does not represent live cluster health.
@@ -80,7 +80,7 @@ The first rolling restart completed successfully according to Kubernetes, but a 
 
 Live testing uncovered file ownership and checksum-file problems in the network storage workflow. I adjusted the export and made checksum files update safely. The backup process now verifies snapshot integrity and keeps a baseline plus three rolling backups.
 
-I also attempted an isolated restore. The snapshot decompressed, but K3s encountered a repeatable error during reset. I document this as incomplete recovery work rather than presenting the backup as a successful restore. [Read the findings and limitation](docs/portfolio-history-through-v0.7.md#current-milestone---k3s-backup-and-recovery-readiness-v070)
+The isolated restore path was subsequently completed and documented as G2 using K3s v1.36.5+k3s1. The result is a validation-cluster recovery proof, not a claim of production failover. [Read the evidence and limits](docs/etcd-restore-g2-evidence-2026-11-26.md).
 
 ### The Kubernetes API address moved when its owner pod was removed
 
@@ -146,9 +146,19 @@ These additions need a deployment plan, access boundaries, and validation before
 - Run an isolated, on-demand restore drill to rebuild the cluster and recover application data. Record the steps, failures, and time to recovery.
 - Store agent reports and handoffs durably so investigations leave a reviewable trail.
 
-Etcd backups and application-volume backups protect different data and need separate recovery tests. The existing full etcd restore is still incomplete.
+Etcd backups and application-volume backups protect different data and need separate recovery tests. The isolated G2 restore is complete; application-volume recovery remains a separate exercise.
 
-### Completion checks
+### Completion status
+
+| Goal | Status | Notes |
+|---|---|---|
+| **G1 (alert delivery)** | ✅ Done | ntfy spam fixed, Watchdog routed to `"null"` receiver (PR #70) |
+| **CI checks for `k3s_app_backup`** | ✅ Done | Syntax-check, role-lint, template-render added (PR #78) |
+| **G3 (PVC full-volume backup)** | ✅ Done | Phase A non-destructive restore proof (LIVE 2026-11-06) |
+| **Hermes↔LM Studio connection** | ✅ Resolved | Reverse SSH tunnel working; `qwen/qwen3.5-9b` or `glm-4.7-flash` |
+| **G2 (etcd restore drill)** | ✅ Done (2026-11-26) | Isolated VM 404 restore-validation drill passed; see `docs/etcd-restore-g2-evidence-2026-11-26.md` |
+
+## Completion checks
 
 1. Restore an etcd snapshot in an isolated environment and document a successful recovery.
 2. Back up and restore a full application volume, then verify permissions and cross-node rescheduling.
