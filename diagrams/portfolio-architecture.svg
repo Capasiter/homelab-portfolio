@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
   <title id="title">Homelab infrastructure, in plain language</title>
-  <desc id="desc">GitHub stores configuration. GitHub Actions checks it. OpenTofu and Ansible create and configure three Linux virtual machines on one physical Proxmox host. The machines run a Kubernetes cluster and sample services. Monitoring reports health and etcd backups are stored separately on Unraid. All three virtual machines share the same physical host.</desc>
+  <desc id="desc">GitHub stores configuration. GitHub Actions checks it. OpenTofu and Ansible create and configure three production Linux virtual machines on one physical Proxmox host. Those machines run the production Kubernetes cluster. A separate disposable VM 404 is used for isolated etcd restore validation. Monitoring reports health and etcd backups are stored on Unraid. The production servers and restore lab share the Proxmox host.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fb2c8"/></marker>
     <style>
@@ -77,5 +77,5 @@
 
   <rect x="40" y="800" width="1190" height="64" rx="12" class="amber"/>
   <text x="64" y="827" class="label">Important boundary</text>
-  <text x="64" y="849" class="small">All three VMs share this one physical host. A host failure can affect the whole cluster; full etcd restore testing is not yet complete.</text>
+  <text x="64" y="849" class="small">Three production VMs share one host; disposable VM 404 passed isolated etcd restore validation. Host failover remains untested.</text>
 </svg>
