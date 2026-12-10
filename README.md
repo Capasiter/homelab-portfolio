@@ -14,6 +14,12 @@ Three production K3s virtual machines run on one Proxmox host. A separate dispos
 
 GitHub Actions validates repository changes; it does not deploy to the live lab.
 
+## What a successful rollout missed
+
+Kubernetes reported a successful rolling restart, but an HTTP request timed out during the test. I added an HTTP readiness probe, set `maxUnavailable: 0` to preserve available replicas, and added a 10-second shutdown delay to give Traefik time to stop routing new requests to terminating pods. In the protected rollout test, **148 requests succeeded with zero observed failures**, and all three replicas were Ready.
+
+[Read the investigation and test results](kubernetes/k8s-learning/README.md)
+
 ## Recent work and evidence
 
 | Project | What the test showed | Evidence |
