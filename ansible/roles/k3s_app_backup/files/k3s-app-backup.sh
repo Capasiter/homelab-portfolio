@@ -28,8 +28,13 @@ readonly APP_ROOT="${BACKUP_ROOT}/applications/${APP_NAME}"
 readonly ROLLING_DIR="${APP_ROOT}/rolling"
 readonly BASELINE_DIR="${APP_ROOT}/baseline"
 
-marker_file=""
 partial_path=""
+stage_dir=""
+baseline_stage=""
+manifest_tmp=""
+manifest_helper=""
+retention_scan=""
+retention_list=""
 ts=""
 archive_path=""
 manifest_path=""
@@ -62,12 +67,16 @@ atomic_write() {
 }
 
 cleanup() {
-  if [[ -n "$marker_file" && -e "$marker_file" ]]; then
-    rm -f "$marker_file"
-  fi
   if [[ -n "$partial_path" && -e "$partial_path" ]]; then
     rm -f "$partial_path"
   fi
+  [[ -z "$manifest_tmp" ]] || rm -f -- "$manifest_tmp"
+  [[ -z "$manifest_helper" ]] || rm -f -- "$manifest_helper"
+  [[ -z "$retention_scan" ]] || rm -f -- "$retention_scan"
+  [[ -z "$retention_list" ]] || rm -f -- "$retention_list"
+  [[ -z "$stage_dir" ]] || rm -rf -- "$stage_dir"
+  [[ -z "$baseline_stage" ]] || rm -rf -- "$baseline_stage"
+  return 0
 }
 
 trap cleanup EXIT
@@ -79,6 +88,8 @@ fi
 if [[ ! "$ROLLING_RETENTION" =~ ^[1-9][0-9]*$ ]]; then
   fail "ROLLING_RETENTION must be a positive integer."
 fi
+
+[[ "$APP_NAME" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || fail "Invalid APP_NAME."
 
 for command_name in tar findmnt mountpoint sha256sum flock timeout find sort awk sed; do
   command -v "$command_name" >/dev/null 2>&1 ||
@@ -101,6 +112,10 @@ findmnt -rn -t nfs,nfs4 "$SOURCE_DIR" >/dev/null ||
 # The backup root must be a live mount (same guard as the etcd backup).
 mountpoint -q "$BACKUP_ROOT" ||
   fail "Backup root is not mounted: ${BACKUP_ROOT}"
+timeout 10 stat "$BACKUP_ROOT" >/dev/null ||
+  fail "Backup root is not responding: ${BACKUP_ROOT}"
+findmnt -rn -t nfs,nfs4 "$BACKUP_ROOT" >/dev/null ||
+  fail "Backup root is not backed by NFS: ${BACKUP_ROOT}"
 
 # Fail fast if the source is empty (do not publish an empty archive).
 if [[ -z "$(find "$SOURCE_DIR" -mindepth 1 -maxdepth 1 -print -quit 2>/dev/null)" ]]; then
@@ -111,7 +126,11 @@ install -d -m 0750 "$ROLLING_DIR"
 
 ts="$(date -u +'%Y%m%dT%H%M%SZ')"
 readonly ts
-readonly DEST_DIR="${ROLLING_DIR}/${ts}"
+readonly FINAL_DIR="${ROLLING_DIR}/${ts}"
+[[ ! -e "$FINAL_DIR" ]] || fail "Backup timestamp already exists: ${ts}"
+stage_dir="$(mktemp -d "${ROLLING_DIR}/.partial-${ts}-XXXXXX")"
+chmod 0750 "$stage_dir"
+DEST_DIR="$stage_dir"
 archive_path="${DEST_DIR}/${APP_NAME}-data.tar"
 manifest_path="${DEST_DIR}/manifest.sha256"
 partial_path="${archive_path}.partial"
@@ -135,29 +154,35 @@ tar --create \
 chmod 0640 "$partial_path"
 sync "$partial_path"
 
-# Build the per-file manifest FROM THE ARCHIVE (so it describes exactly what is
-# in the artifact, not the live tree). Extract each member to a temp dir, hash it.
+# Hash regular-file payloads directly from the archive, without extracting data
+# onto the node. Links and other metadata remain protected by the TAR checksum.
+# GNU tar invokes --to-command only for regular-file payloads:
+# https://www.gnu.org/software/tar/manual/html_node/Writing-to-an-External-Program.html
 log "Generating the per-file manifest from the archive."
 manifest_tmp="$(mktemp)"
-trap 'rm -f "$manifest_tmp"' EXIT
-extract_tmp="$(mktemp -d)"
-trap 'rm -rf "$extract_tmp"; rm -f "$manifest_tmp"' EXIT
-
-# List regular files in the archive (skip directory entries).
-while IFS= read -r member; do
-  # member looks like: k3s-app-data/some/path/file
-  [[ "$member" == */ || -z "$member" ]] && continue
-  member_file="${extract_tmp}/${member}"
-  mkdir -p "$(dirname "$member_file")"
-  tar --extract --file="$partial_path" --to-stdout "$member" >"$member_file"
-  digest="$(sha256sum "$member_file" | awk '{print $1}')"
-  printf '%s  %s\n' "$digest" "$member" >>"$manifest_tmp"
-  rm -f "$member_file"
-done < <(tar --list --file="$partial_path" --no-recursion)
+hash_archive_member() {
+  local digest escaped
+  digest="$(sha256sum)" || return
+  digest="${digest%% *}"
+  escaped="${TAR_FILENAME//\\/\\\\}"
+  escaped="${escaped//$'\n'/\\n}"
+  if [[ "$escaped" != "$TAR_FILENAME" ]]; then
+    printf '\\%s  %s\n' "$digest" "$escaped"
+  else
+    printf '%s  %s\n' "$digest" "$TAR_FILENAME"
+  fi
+}
+# An intermediate /bin/sh may discard exported Bash functions. Invoke a private
+# helper file explicitly so this also works when /bin/sh is dash.
+manifest_helper="$(mktemp)"
+declare -f hash_archive_member >"$manifest_helper"
+printf 'hash_archive_member\n' >>"$manifest_helper"
+export K3S_APP_MANIFEST_HELPER="$manifest_helper"
+tar --extract --file="$partial_path" --to-command='bash "$K3S_APP_MANIFEST_HELPER"' >"$manifest_tmp"
 
 # Count files in the manifest and in the archive; they must agree.
 manifest_count="$(wc -l <"$manifest_tmp")"
-archive_file_count="$(tar --list --file="$partial_path" --no-recursion | grep -v '/$' | grep -c . || true)"
+archive_file_count="$(tar --extract --file="$partial_path" --to-command='printf "1\n"' | wc -l)"
 if [[ "$manifest_count" -ne "$archive_file_count" ]]; then
   fail "Manifest file count (${manifest_count}) != archive file count (${archive_file_count})."
 fi
@@ -185,31 +210,62 @@ meta_json="$(printf '{
 }' "$ts" "$HOST_NAME" "$APP_NAME" "$SOURCE_DIR" "$manifest_count" "$artifact_digest")"
 atomic_write "${DEST_DIR}/meta.json" "$meta_json" 0640
 
+# Verify the stored archive before publishing the directory or pruning anything.
+(cd "$DEST_DIR" && sha256sum --check --strict --status artifact.sha256) ||
+  fail "Stored artifact checksum verification failed."
+tar --list --file="$archive_path" >/dev/null || fail "Stored archive cannot be read."
+sync "$DEST_DIR"
+mv -T -- "$stage_dir" "$FINAL_DIR"
+stage_dir=""
+DEST_DIR="$FINAL_DIR"
+archive_path="${DEST_DIR}/${APP_NAME}-data.tar"
+manifest_path="${DEST_DIR}/manifest.sha256"
+
 # Baseline: first verified backup becomes the permanent baseline (never overwritten).
-if [[ ! -e "${BASELINE_DIR}/${APP_NAME}-data.tar" ]]; then
-  install -d -m 0750 "$BASELINE_DIR"
+if [[ ! -e "$BASELINE_DIR" ]]; then
+  baseline_stage="$(mktemp -d "${APP_ROOT}/.baseline-${ts}-XXXXXX")"
+  chmod 0750 "$baseline_stage"
   log "No baseline found. Preserving this backup as the permanent baseline."
-  cp --preserve=timestamps "$archive_path" "${BASELINE_DIR}/${APP_NAME}-data.tar.partial"
-  cp --preserve=timestamps "$manifest_path" "${BASELINE_DIR}/manifest.sha256.partial"
-  cp --preserve=timestamps "${DEST_DIR}/artifact.sha256" "${BASELINE_DIR}/artifact.sha256.partial"
-  cp --preserve=timestamps "${DEST_DIR}/meta.json" "${BASELINE_DIR}/meta.json.partial"
-  sync "${BASELINE_DIR}/${APP_NAME}-data.tar.partial"
-  mv "${BASELINE_DIR}/${APP_NAME}-data.tar.partial" "${BASELINE_DIR}/${APP_NAME}-data.tar"
-  mv "${BASELINE_DIR}/manifest.sha256.partial" "${BASELINE_DIR}/manifest.sha256"
-  mv "${BASELINE_DIR}/artifact.sha256.partial" "${BASELINE_DIR}/artifact.sha256"
-  mv "${BASELINE_DIR}/meta.json.partial" "${BASELINE_DIR}/meta.json"
+  cp --preserve=timestamps "$archive_path" "$manifest_path" \
+    "${DEST_DIR}/artifact.sha256" "${DEST_DIR}/meta.json" "$baseline_stage/"
+  sync "${baseline_stage}/${APP_NAME}-data.tar"
+  (cd "$baseline_stage" && sha256sum --check --strict --status artifact.sha256) ||
+    fail "Baseline checksum verification failed."
+  sync "$baseline_stage"
+  mv -T -- "$baseline_stage" "$BASELINE_DIR"
+  baseline_stage=""
   log "Baseline saved: ${BASELINE_DIR}/${APP_NAME}-data.tar"
 fi
 
-# Prune rolling backups beyond retention (only after the new set is fully published).
-while IFS= read -r expired_dir; do
-  rm -rf -- "$expired_dir"
-  log "Pruned expired rolling backup: $(basename "$expired_dir")"
-done < <(
-  find "$ROLLING_DIR" -mindepth 1 -maxdepth 1 -type d \
-    -printf '%T@ %p\n' |
-    sort -nr |
-    awk -v keep="$ROLLING_RETENTION" 'NR > keep { sub(/^[^ ]+ /, ""); print }'
-)
+# Only complete, checksum-verified dated directories count toward retention.
+# Preserve incomplete/corrupt historical directories for separate review.
+retention_scan="$(mktemp)"
+retention_list="$(mktemp)"
+find "$ROLLING_DIR" -mindepth 1 -maxdepth 1 -type d -print0 >"$retention_scan"
+while IFS= read -r -d '' candidate; do
+  candidate_name="${candidate##*/}"
+  [[ "$candidate_name" =~ ^[0-9]{8}T[0-9]{6}Z$ ]] || continue
+  complete=true
+  for required in "${APP_NAME}-data.tar" manifest.sha256 artifact.sha256 meta.json; do
+    if [[ ! -f "${candidate}/${required}" || -L "${candidate}/${required}" ]]; then
+      complete=false
+    fi
+  done
+  if [[ "$complete" != true ]] ||
+    ! (cd "$candidate" && sha256sum --check --strict --status artifact.sha256); then
+    log "Preserving incomplete or unverifiable rolling directory: ${candidate_name}"
+    continue
+  fi
+  printf '%s\n' "$candidate_name" >>"$retention_list"
+done <"$retention_scan"
+LC_ALL=C sort -r -o "$retention_list" "$retention_list"
+retained=0
+while IFS= read -r candidate_name; do
+  retained=$((retained + 1))
+  if ((retained > ROLLING_RETENTION)); then
+    rm -rf -- "${ROLLING_DIR}/${candidate_name}"
+    log "Pruned expired rolling backup: ${candidate_name}"
+  fi
+done <"$retention_list"
 
 log "Backup completed: ${archive_path} (${manifest_count} files, artifact ${artifact_digest})"

@@ -4,7 +4,7 @@ Wants=network-online.target
 After=network-online.target
 RequiresMountsFor={{ k3s_app_backup_mount_path }}
 RequiresMountsFor={{ k3s_app_backup_root }}
-ConditionPathIsExecutable={{ k3s_app_backup_script_path }}
+ConditionFileIsExecutable={{ k3s_app_backup_script_path }}
 
 [Service]
 Type=oneshot
