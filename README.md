@@ -6,7 +6,7 @@ I’m **Lee Austin**, transitioning from manufacturing, field service, and paid 
 
 **In plain language:** I use code to create and configure three Linux servers, connect them on a private network, run applications on them, and test how the system responds when something goes wrong.
 
-[Résumé (PDF)](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf) · [GitHub profile](https://github.com/Capasiter) · [LinkedIn](https://www.linkedin.com/in/leeaustinmn/) · [Latest release: v0.9.0](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.9.0)
+[Résumé (PDF)](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf) · [GitHub profile](https://github.com/Capasiter) · [LinkedIn](https://www.linkedin.com/in/leeaustinmn/) · [Latest release: v0.10.0](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0)
 
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
