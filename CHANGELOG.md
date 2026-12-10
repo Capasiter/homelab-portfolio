@@ -6,8 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-10
+
 ### Added
 
+- Recurring full-volume backups for the `storage-demo` NFS export on VM401, with a preserved baseline and three verified rolling backups.
 - Unraid-backed shared-storage demo with documented NFS persistence, cross-node read, and single-file backup/restore validation.
 - K3s health check now reports the storage-demo Deployment rollout and matching pod state.
 - Local PVC status validator, K3s health-check integration, and fixture coverage in CI.
@@ -17,7 +20,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - LM Studio connection documentation for the Windows-to-Linux reverse SSH tunnel and basic Hermes/Continue generation checks.
 - Isolated G2 etcd restore-validation drill passed on 2026-11-26 in Proxmox VM 404 using K3s v1.36.5+k3s1; see `docs/etcd-restore-g2-evidence-2026-11-26.md`.
 
+### Changed
+
+- Corrected the app backup service executable condition so systemd applies it.
+
+### Validated
+
+- A manual VM401 backup completed and its stored archive checksum passed; the daily timer is enabled and active.
+- The etcd timer and captured etcd file fingerprints remained unchanged and verified.
+
 ### Known limitations
+
+- Prometheus, Alertmanager, and Grafana PVCs use other storage and are not covered by this app-data backup. A restore drill has not been performed.
 
 - Cross-node Deployment rescheduling and full application-volume recovery remain untested; the documented single-file restore is not protection against loss of the shared Unraid host.
 - Basic local AI generation checks establish connectivity, not answer accuracy or autonomous operational reliability.
