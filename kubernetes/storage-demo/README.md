@@ -115,3 +115,15 @@ The `restore-verify` pod mounted the PVC read-only and ran as UID 99 and GID 100
 The live volume and backup copies share one physical Unraid system. This drill verified recovery from an available archive. Recovery from Unraid host loss remains untested.
 
 The repeatable validation procedure is documented in the [application restore verifier](../../docs/application-restore-verifier.md).
+
+## First scheduled full-volume backup (2026-12-11 CST)
+
+**Result: passed.** The systemd timer fired automatically at 03:50:12 CST. The backup service completed successfully with `Result=success` and exit code `0` at 03:50:13 CST. The next run was scheduled for December 12 at 03:50:24 CST.
+
+The run published archive `20261211T095012Z` containing two regular files. `sha256sum -c artifact.sha256` reported `storage-demo-data.tar: OK`. The archive recorded both files with UID `99`, GID `100`, and mode `0644`.
+
+The independent application restore verifier compared the scheduled archive with `/mnt/k3s-app-data`. Both files matched their expected SHA-256, UID, GID, and mode, and the verifier exited `0`.
+
+Rolling retention kept exactly three verified backup directories: `20261106T182054Z`, `20261210T210431Z`, and `20261211T095012Z`.
+
+This scheduled run proves unattended execution and artifact integrity. It did not repeat the fresh-PVC restore; that recovery test is documented separately above. The source data and backup copies still share one physical Unraid system.
