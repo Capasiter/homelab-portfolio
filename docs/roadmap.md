@@ -4,7 +4,7 @@ This page tracks work to evaluate or complete. Proposed items are not descriptio
 
 ## Recovery and storage
 
-- Confirm the first scheduled VM401 application backup and preserve its service and artifact evidence.
+- Completed the [first scheduled VM401 application backup](../kubernetes/storage-demo/README.md#first-scheduled-full-volume-backup-2026-12-11-cst). The timer fired automatically, the service exited 0, the artifact checksum passed, the independent verifier passed, and three rolling backups were retained.
 - Completed the [full-volume restore drill](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst). A read-only pod verified both files on a fresh PVC.
 - Test whether the application can reschedule to another K3s node while retaining access to its data.
 - Consider a second backup destination outside the Unraid system that holds the application data and current backup copies.

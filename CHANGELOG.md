@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- Rollout troubleshooting case study with the observed timeout, corrective controls, and 148-request follow-up result.
+- Fresh-PVC application recovery evidence and a repeatable read-only restore verifier with isolated CI fixtures.
+- Human-adjudicated Hermes and K8sGPT evaluation records, including false-positive and unsafe-recommendation limits.
+
+### Changed
+
+- Shortened the portfolio README and moved proposed work into `docs/roadmap.md`.
+- Updated current backup claims after the first unattended VM401 application backup completed.
+
+### Validated
+
+- The December 10 manual archive was restored into a fresh PVC; a read-only pod verified file hashes, UID, GID, and mode.
+- The first scheduled VM401 application backup fired automatically on December 11, exited `0`, passed its artifact checksum and independent verifier checks, and retained three rolling backups.
+
 ## [0.10.0] - 2026-12-10
 
 ### Added
