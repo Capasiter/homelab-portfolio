@@ -105,3 +105,11 @@ backup artifact + manifest exist and pass sha256sum -c; Phase A recovers
 this is not protection against loss of that host. The destructive live
 restore (Phase B) was not run — Phase A is the sufficient, non-destructive
 proof for the portfolio. (Phase B can be added later if needed.)
+
+## Full-volume restore to a fresh PVC (2026-12-10 CST)
+
+**Result: passed.** The manual storage-demo archive `20261210T210431Z` passed its SHA-256 check. Both files were restored into the empty `restored-app-data` local-path PVC on `k3s-server-02` in the drill namespace.
+
+The `restore-verify` pod mounted the PVC read-only and ran as UID 99 and GID 100. Both `persistence-proof.txt` and `restored-proof.txt` matched the backup manifest SHA-256 hashes and retained UID 99, GID 100, and mode 0644.
+
+The live volume and backup copies share one physical Unraid system. This drill verified recovery from an available archive. Recovery from Unraid host loss remains untested.
