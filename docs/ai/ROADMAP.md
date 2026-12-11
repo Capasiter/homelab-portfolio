@@ -85,9 +85,10 @@ plan's approval model and abort conditions apply unchanged.
 | 6.2 | Dedicated Linux agent VM **outside** K3s (same Proxmox host — documented, not host-level redundancy) | VM provisioned via the repo’s OpenTofu; the shared-host limit stated in its docs |
 | 6.3 | Evaluate **Hermes**: recurring health/capacity reports, backup-freshness checks, incident triage — scoped read-only tools | A sample report generated from read-only data; Lee reviews it |
 | 6.4 | Evaluate **Continue/OpenCode**: preparing Ansible/OpenTofu/K8s changes on a separate branch | A prepared change exists on a branch; Lee reviews the diff; no autonomous merge |
-| 6.5 | Evaluate **K8sGPT**: diagnosis from the agent VM; confirm a supported local-model connection before relying on it | Connection confirmed + one diagnosis with evidence (command + output) |
+| 6.5 | Evaluate **K8sGPT** with a supported local-model connection under read-only controls | ⚠ Initial diagnosis produced unsafe advice without a captured exit code; repeat scan exited 0 with no findings. A controlled diagnostic finding is still needed to meet the evidence bar |
 | 6.6 | **Prime Agent** — optional comparison on one longer investigation | A side-by-side note recorded |
 | 6.7 | Kubernetes capabilities: **Headlamp, Loki, cert-manager, NetworkPolicies** — each needs a deployment plan, access boundaries, and validation before being described as operational | ✅ Evaluation plan in `docs/ai/KUBERNETES-CAPABILITIES-EVALUATION.md`; per-capability validation remains pending |
+| 6.8 | Evaluate local-model code review on one bounded staged diff under human control | ✅ PR #91 review recorded in `docs/ai/local-ai-code-review-evaluation-2026-12-10.md`; 0/4 claimed bugs confirmed, one additional regression fixture added |
 
 ## Sequencing rationale (why this order)
 1. **Brain + clean checkout first** — it makes every later step faster and stops the context-loss that caused the mess.

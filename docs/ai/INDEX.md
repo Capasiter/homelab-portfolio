@@ -3,7 +3,7 @@
 > **Start here.** This index is the entry point for every AI tool (Bionic, Hermes, Continue) and every
 > human working in this repository. Read this first, then the document that matches what you're doing.
 >
-> **Last updated:** 2026-11-27 (America/Chicago) — G2 restore passed; K8sGPT evaluation is next.
+> **Last updated:** 2026-12-10 (America/Chicago) — restore verification and local-AI code-review evaluation recorded.
 >
 > **Rule:** state lives in the repo. A file here is the only context that is (a) readable by every tool,
 > (b) versioned, and (c) survives any one session dying.
@@ -19,6 +19,8 @@
 | Reaching a machine, running a command, "why is this path blocked?" | `ACCESS.md` — machines, working paths, blocked paths, password protocol |
 | Wondering why a decision was made, or proposing a new one | `DECISIONS.md` — decision log with rationale + pending items |
 | Planning work, or reporting progress against the goal | `ROADMAP.md` — phases, evidence bars, sequencing rationale |
+| Reviewing a bounded local-AI code-review evaluation | `local-ai-code-review-evaluation-2026-12-10.md` — findings, human adjudication, outcome, and limits |
+| Reviewing the bounded K8sGPT local-model evaluation | `k8sgpt-local-model-evaluation-2026-12-10.md` — command, unsafe recommendation, human decision, and limits |
 | Explaining a capability to Lee, a recruiter, or an interviewer | `WHY.md` — operating principles + the employer-facing "why" |
 | Needing the full map of the project (folders, automation, Argo CD, CI, limits) | `PROJECT_GUIDE.md` — standing reference, grounded in repo files |
 | Running the approval-gated storage recovery checks | `STORAGE-RECOVERY-PLAN.md` — every data-modifying step is `⚠ HUMAN APPROVAL REQUIRED` |
