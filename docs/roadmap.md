@@ -5,7 +5,7 @@ This page tracks work to evaluate or complete. Proposed items are not descriptio
 ## Recovery and storage
 
 - Confirm the first scheduled VM401 application backup and preserve its service and artifact evidence.
-- Restore a full application backup into an isolated PVC or equivalent test target; verify checksums, ownership, and that a pod can read the restored data.
+- Completed the [full-volume restore drill](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst). A read-only pod verified both files on a fresh PVC.
 - Test whether the application can reschedule to another K3s node while retaining access to its data.
 - Consider a second backup destination outside the Unraid system that holds the application data and current backup copies.
 - Keep etcd recovery validation separate from application-volume recovery. The isolated G2 etcd restore-validation drill passed on 2026-11-26; production failover was not tested.
