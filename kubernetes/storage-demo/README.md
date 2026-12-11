@@ -113,3 +113,5 @@ proof for the portfolio. (Phase B can be added later if needed.)
 The `restore-verify` pod mounted the PVC read-only and ran as UID 99 and GID 100. Both `persistence-proof.txt` and `restored-proof.txt` matched the backup manifest SHA-256 hashes and retained UID 99, GID 100, and mode 0644.
 
 The live volume and backup copies share one physical Unraid system. This drill verified recovery from an available archive. Recovery from Unraid host loss remains untested.
+
+The repeatable validation procedure is documented in the [application restore verifier](../../docs/application-restore-verifier.md).
