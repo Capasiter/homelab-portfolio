@@ -37,7 +37,7 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 - VM 404 is a disposable validation environment, not a production cluster member.
 - The etcd G2 restore-validation drill passed in isolation. Production failover and full disaster recovery are not claimed.
 - Application data and its backups are on the same Unraid system. They do not protect against losing that system.
-- The app backup archive was extracted and its file checksums passed. Restoring it into a PVC and verifying that a pod can use the restored data remains untested.
+- A fresh-PVC restore passed with pod-level checksum, ownership, and permission verification. Recovery after loss of the Unraid system and cross-node application rescheduling with retained data remain untested.
 - Argo CD reconciliation is manual; automatic self-heal and pruning are disabled.
 
 ## Explore the project
@@ -51,6 +51,7 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 | Monitoring and alerts | [Observability](kubernetes/observability/README.md) |
 | Git-based application delivery | [Argo CD](kubernetes/argocd/README.md) |
 | Repository validation | [GitHub Actions workflow](.github/workflows/infrastructure-validation.yml) |
+| Evidence flow and AI boundaries | [Portfolio operating model](docs/operating-model.md) |
 | Milestone history | [Changelog](CHANGELOG.md) |
 | Proposed future work | [Project roadmap](docs/roadmap.md) |
 
