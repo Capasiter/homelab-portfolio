@@ -8,9 +8,9 @@ I’m **Lee Austin**. I build, operate, and improve infrastructure, then documen
 
 ## The lab
 
-Three production K3s virtual machines run on one Proxmox host. A separate disposable VM is used for isolated etcd restore validation. OpenTofu provisions infrastructure; Ansible configures Linux and K3s.
+Three production K3s virtual machines run on one Proxmox host. A separate disposable VM is used for isolated etcd restore validation, and VM405 provides a local Ollama endpoint for AI-assisted experiments. OpenTofu provisions infrastructure; Ansible configures Linux and K3s.
 
-![Architecture diagram showing GitHub and CI, three production K3s servers on Proxmox, the separate disposable VM 404 restore lab, monitoring, and Unraid backup storage.](diagrams/portfolio-architecture.svg)
+![Current architecture: GitHub validation, Proxmox with three K3s servers plus isolated restore and local inference VMs, monitoring, Argo CD, and Unraid storage.](diagrams/portfolio-architecture.svg)
 
 GitHub Actions validates repository changes; it does not deploy to the live lab.
 
@@ -27,7 +27,8 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 | Application rollout | 148 successful requests and no observed failures during a protected rollout; a separate check recorded 120 successful requests and no failures. | [Kubernetes learning project](kubernetes/k8s-learning/README.md) |
 | Kubernetes API failover | The API address moved from server 02 to server 03 after its owner pod was removed; no failed probes were recorded and all nodes returned Ready. | [API failover test](ansible/docs/k3s-api-vip-validation.md) |
 | etcd recovery | An isolated G2 restore-validation drill passed in VM 404 on 2026-11-26. This validates the recovery procedure in that test environment, not production failover. | [G2 evidence](docs/etcd-restore-g2-evidence-2026-11-26.md) |
-| Application data backup | A timer is enabled on VM401 for recurring `storage-demo` full-volume backups. A verified manual archive was restored to a fresh PVC. A read-only pod confirmed both file hashes, ownership, and permissions. The first scheduled run completed successfully on December 11, 2026; its archive checksum and independent verifier check both passed. | [Storage demo](kubernetes/storage-demo/README.md) · [v0.10.0 release](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0) |
+| Application data backup | Daily full-volume backups of the `storage-demo` NFS export run from VM401. A restored archive passed file-hash, ownership, and permission checks in a fresh PVC. The first unattended scheduled backup completed successfully on December 11, 2026; its checksum and independent artifact verification passed. | [Storage demo](kubernetes/storage-demo/README.md) · [v0.10.0 release](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0) |
+| Local AI operations | VM405 runs Ollama with a local Qwen model; the Omarchy laptop verified direct inference and short Hermes/OpenCode tasks with paid fallback disabled. This demonstrates local connectivity and bounded coding trials, not reliable autonomous operations. | [Local AI workflow](docs/local-ai-workflow.md) · [Connection notes](docs/local-ai-connection.md) |
 | GitOps drift | Argo CD detected replica-count drift; manual reconciliation returned the app to Synced, Healthy, and 3/3 available replicas. | [Argo CD validation](kubernetes/argocd/README.md) |
 | Monitoring | A controlled alert was observed firing and recovering, with external ntfy delivery confirmed. | [Monitoring validation](kubernetes/observability/README.md#alert-delivery-ntfy) |
 
