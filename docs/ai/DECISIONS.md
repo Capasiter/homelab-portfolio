@@ -3,12 +3,54 @@
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
-> **Last updated:** 2026-11-27 (America/Chicago) — G2 isolated restore completed; K8sGPT evaluation is the next bounded step.
+> **Last updated:** 2026-12-06 (America/Chicago) — P-6 resolved as Route B (D-026-8, Lee); Unraid-side backup artifact validation complete (2026-12-05); **VM401 node-side checks complete (2026-12-06): Host A COMPLETE for the checked backup scope — etcd PASS; app/PVC recurring NOT DEPLOYED on VM401 (FAIL, VM401 scope); Host C/VM-PBS remains BLOCKED** (D-027-2/3). K8sGPT evidence preserved in-repo under "reviewed" naming (D-027-4). Rule 4 adopted as R4a (D-027-1, L-015).
 > **Status:** FINAL shared brain; current operational state is in `SESSION_STATE.md` and `MORNING-QUEUE.md`.
 
 **Format per entry:** `Date — Decision — Rationale — Alternatives rejected — Revisit when?`
 
 ---
+
+## 2026-12-06
+
+### D-027-1 — Rule 4 adopted: R4a "Re-derive, don't recall" (Lee, 2026-12-06)
+- **Decision:** Rule 4 = R4a, "Re-derive, don't recall": repository state (counts, statuses, completion claims) is re-derived from source at the start of every session and never inherited from a handoff or prior report. The alternative candidate R4b "Scope claims to evidence" is preserved as a separate operating principle (APPLIED-LEARNINGS H-7), not discarded. Blocker-status vocabulary reconciled the same day: Host A (k3s-server-01) = PENDING USER EXECUTION (VM401 console route identified); Host C (Proxmox/PBS) = BLOCKED / PENDING ACCESS (recorded as L-015).
+- **Rationale:** R4a directly addresses the demonstrated failure (L-001: handoff counts reused — "THIS WAS A WASTE OF TIME"). "Scope claims to evidence" is a distinct discipline; keeping both avoids collapsing two lessons into one rule.
+- **Rejected:** R4b as Rule 4 (evidence-scoping discipline is already covered by the D-025-2 evidence labels); leaving the register gap open.
+- **Revisit when:** Lee renumbers or adds rules; enforcement via CK-1/CK-2.
+
+### D-027-2 — etcd scheduled-backup category closed: PASS (Lee-executed VM401 checks, 2026-12-06)
+- **Decision:** The etcd snapshot backup category is recorded PASS for the checked scope on 2026-12-06: timer loaded/enabled/active; last trigger Sun 2026-12-06 03:17:23 CST; service exit 0/SUCCESS; live NFSv3 mount from 192.168.0.102:/mnt/user/k3s-backups; persistent /etc/fstab systemd-automount; Dec 6 snapshot 1796548644 checksum OK; exactly 3 rolling ZIPs (retention-3 verified). Unknown-config-flag warnings recorded without treating them as backup failure. Host A is complete for the checked backup scope.
+- **Rationale:** R1 done-means-proven — each acceptance element has command/output/exit-code evidence or Lee-executed observation (`TASK0-STORAGE-RECOVERY-PREP.md` §8.7). The VM401 route resolves node-side checks only; it does not resolve Unraid array internals or Proxmox/PBS.
+- **Rejected:** extending the PASS to the application/PVC or VM/PBS categories (H-2/H-7: one route never unlocks everything).
+- **Revisit when:** production failover, multi-node rejoin, or restore-from-snapshot drills are separately scoped.
+
+### D-027-3 — Application/PVC recurring backup labeled NOT DEPLOYED / FAIL (VM401 scope, 2026-12-06)
+- **Decision:** Recurring application/PVC backup readiness on VM401 is recorded **NOT DEPLOYED / FAIL** for recurring-backup readiness: no service, timer, executable, scheduler reference, NFS mount, or fstab entry was found in checked locations; `/mnt/k3s-app-data` resolves to VM401 root ext4. Historical Nov 6 artifact existence/integrity remains PASS. The conclusion is scoped to VM401 + checked locations (H-7); no claim that every possible external automation system was disproved.
+- **Rationale:** Lee's 2026-12-06 instruction: label it NOT DEPLOYED / FAIL for recurring-backup readiness, not UNKNOWN — the node-side evidence is now definitive for VM401.
+- **Rejected:** continuing to label the category UNKNOWN (superseded by the 2026-12-06 node-side checks); silently deploying the role (would be an infrastructure change requiring separate approval).
+- **Revisit when:** Lee approves deploying the repository's `k3s_app_backup` role — a separate, explicitly approved implementation task requiring NFS mount decisions for `/mnt/k3s-app-data` first.
+
+### D-027-4 — K8sGPT evidence naming "reviewed" + in-repository preservation (Lee, 2026-12-06)
+- **Decision:** The preserved K8sGPT report is named `k8sgpt-analysis-reviewed-20261203.json` (not "sanitized") and stored in `docs/ai/evidence/` with a provenance record. The copy is byte-identical to the source (SHA-256 `452b7e61…` verified equal + `cmp`); no transformation was applied, so raw and artifact hashes are necessarily equal — stated honestly in the provenance rather than implying a redaction that did not occur.
+- **Rationale:** "Sanitized" would have implied redaction work that was never performed; "reviewed" describes what actually happened (Lee approved the naming). A content scan found no secret material (0 hits across PEM/JWT/kubeconfig-secret/credential patterns; the 39 Unmasked/Masked pairs are K8sGPT false positives on resource names).
+- **Rejected:** keeping the "sanitized" name without disclosure; committing a raw report while claiming a different hash for it.
+- **Revisit when:** a future report is actually transformed — then the sanitized/raw distinction becomes real and must be recorded with both hashes.
+
+## 2026-12-05
+
+### D-026-8 — P-6 resolved: Route B for Task 0 Unraid checks (Lee, 2026-12-05)
+- **Decision:** Route B — Lee SSHes to Unraid himself (`root@192.168.0.102`, password typed at his keyboard, never in chat) and runs the §8 read-only checks; the agent records each command/output/exit-code as LIVE evidence. No key installation, no access-policy change, no persistent agent access.
+- **Rationale:** Route B unblocked the core Task 0 artifact verification immediately with zero access-policy change. Executed 2026-12-05: **Unraid-side backup artifact validation complete** — etcd artifact freshness/retention/integrity PASS; app artifact existence/integrity PASS, freshness/cadence UNKNOWN pending node-side timer evidence (superseded 2026-12-06 by the VM401 node-side checks → D-027-3); VM/PBS BLOCKED pending Proxmox access; array/SMART user-observed UI evidence.
+- **Rejected:** Route A (adding the Windows `id_rsa.pub` to Unraid authorized_keys) — grants persistent agent access; not needed for the artifact verification.
+- **Revisit when:** node-side checks (A7–A11) or PBS checks require a route that Route B cannot provide; or Lee prefers Route A for unattended sessions.
+
+## 2026-12-02
+
+### D-026-7 — K8sGPT supervised evaluation architecture (confirmed with Lee, 2026-12-02)
+- **Decision:** K8sGPT v0.4.41 runs on VM405 (`ai-inference-01`, `192.168.0.199`) targeting only the isolated VM404 restore lab (`192.168.0.182`). Inference uses Windows LM Studio (port 1235) via SSH forwarding. No automated remediation is enabled. The repository is the shared context for all AI tools. Unattended service operation and new deployments remain proposals, not confirmed decisions.
+- **Rationale:** Lee's December 2 handoff confirms this architecture and the no-remediation boundary. VM405 is the dedicated agent VM outside K3s (ROADMAP 6.2). VM404 is the isolated restore environment, not production. Local inference keeps cluster diagnostics on the LAN. The basic scan completed successfully (40 problems, no execution errors); explain mode was interrupted and remains incomplete.
+- **Rejected:** running K8sGPT against the production cluster (violates the no-autonomous-changes rule); using a cloud LLM (violates the local-only boundary); enabling write-capable or autonomous modes (violates the supervised-evaluation scope); treating the basic scan as a completed model explanation (the explain run was interrupted).
+- **Revisit when:** Lee authorizes an explain run, a new capability evaluation, or a production diagnostic (each requires its own authorization and evidence bar).
 
 ## 2026-11-05
 
@@ -135,3 +177,4 @@
 | P-3 | PVC full-volume build — go | Lee's OK |
 | P-4 | ntfy topic URL + one-test approval — **parked 2026-10-27: no topic URL has been supplied; no ntfy/Alertmanager change may be made before he does** | Lee's input + approval |
 | P-5 | Publish article / LinkedIn / Medium — when | After G1–G3 reflected |
+| P-6 | ✅ **RESOLVED 2026-12-05: Route B** (D-026-8) — Lee runs the Unraid checks himself; agent records evidence. Unraid-side backup artifact validation complete. Remaining Task 0 scope: node-side A7–A11 (bastion/console route) and VM/PBS (Proxmox access). | Resolved |

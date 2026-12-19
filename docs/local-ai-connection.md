@@ -56,3 +56,28 @@ reachable from the Linux side.
 - Both assistants returned Ready during the basic generation checks on October 11, 2026.
 - These checks establish connectivity and basic generation only.
 - They do not establish answer accuracy.
+
+## [VM405] K8sGPT → LM Studio (UNVERIFIED)
+
+**Status: UNVERIFIED.** The exact tunnel command, host hops, VM405 bind address, and K8sGPT base URL have not been inspected in this session. The following is the intended architecture from Lee's December 2 handoff; it requires live verification before being treated as a working recipe.
+
+Intended path:
+
+```
+Windows LM Studio (127.0.0.1:1235)
+    ↑ SSH forwarding (exact command: UNVERIFIED)
+VM405 K8sGPT v0.4.41 (provider: localai, model: qwen/qwen3.5-9b)
+    ↓ Kubernetes API
+VM404 k3s-restore-lab-01 (192.168.0.182)
+```
+
+- K8sGPT on VM405 uses provider `localai` with a base URL that points through the SSH-forwarded endpoint to LM Studio.
+- **Base URL (recovered LIVE 2026-12-03 from VM405 bash history):** `http://127.0.0.1:1235/v1` — loopback on VM405, so an SSH forward must expose a local port on VM405 to Windows LM Studio port 1235. See `docs/ai/K8SGPT-EVALUATION.md`.
+- The exact SSH forwarding command (which host initiates, which port is forwarded, which user, bind address) has **not** been verified.
+- Do not assume that `127.0.0.1:1235` on VM405 is the same endpoint as `127.0.0.1:1235` on devops-workstation.
+
+**To verify (requires authorized live access):**
+
+1. On VM405: check for active SSH tunnels or forwarding rules (`ss -tlnp`, `ps aux | grep ssh`).
+2. From VM405: `curl --connect-timeout 5 --max-time 10 http://127.0.0.1:1235/v1/models` to confirm reachability.
+3. Record the verified tunnel command and configuration in this section, replacing the UNVERIFIED marker.

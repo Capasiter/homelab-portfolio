@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <style>
+    .node { font-family: Arial, sans-serif; font-size: 12px; }
+    .title { font-weight: bold; font-size: 14px; }
+    .label { fill: #333; }
+    .connection { stroke: #666; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .verified { fill: #28a745; }
+    .planned { fill: #ffc107; }
+    .incomplete { fill: #dc3545; }
+    .info { fill: #17a2b8; }
+    .border { stroke: #333; stroke-width: 1; }
+    .process { fill: #f8f9fa; }
+  </style>
+  
+  <!-- Arrowhead marker definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+            refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" class="title">Engineering Automation and AI Workflow</text>
+  
+  <!-- Process Boxes -->
+  <rect x="100" y="100" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="200" y="120" text-anchor="middle" class="title">Human-defined</text>
+  <text x="200" y="140" text-anchor="middle" class="label">Engineering Task</text>
+  
+  <rect x="400" y="100" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="500" y="120" text-anchor="middle" class="title">Hermes</text>
+  <text x="500" y="140" text-anchor="middle" class="label">Implementation</text>
+  <text x="500" y="160" text-anchor="middle" class="label">Tool Execution</text>
+  
+  <rect x="700" y="100" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="800" y="120" text-anchor="middle" class="title">LM Studio / Qwen</text>
+  <text x="800" y="140" text-anchor="middle" class="label">Independent</text>
+  <text x="800" y="160" text-anchor="middle" class="label">Technical Review</text>
+  
+  <rect x="100" y="300" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="200" y="320" text-anchor="middle" class="title">Isolated Git</text>
+  <text x="200" y="340" text-anchor="middle" class="label">Worktree</text>
+  
+  <rect x="400" y="300" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="500" y="320" text-anchor="middle" class="title">Code Changes</text>
+  <text x="500" y="340" text-anchor="middle" class="label">Deterministic Tests</text>
+  <text x="500" y="360" text-anchor="middle" class="label">Evidence Collection</text>
+  
+  <rect x="700" y="300" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="800" y="320" text-anchor="middle" class="title">Human Approval</text>
+  <text x="800" y="340" text-anchor="middle" class="label">Independent Verification</text>
+  
+  <rect x="400" y="500" width="200" height="100" class="border process" fill="#f8f9fa"/>
+  <text x="500" y="520" text-anchor="middle" class="title">GitHub Pull Request</text>
+  <text x="500" y="540" text-anchor="middle" class="label">CI → Release</text>
+  
+  <!-- Arrows -->
+  <line x1="300" y1="150" x2="400" y2="150" class="connection"/>
+  <line x1="600" y1="150" x2="700" y2="150" class="connection"/>
+  <line x1="300" y1="250" x2="400" y2="250" class="connection"/>
+  <line x1="600" y1="250" x2="700" y2="250" class="connection"/>
+  <line x1="300" y1="350" x2="400" y2="350" class="connection"/>
+  <line x1="600" y1="350" x2="700" y2="350" class="connection"/>
+  <line x1="500" y1="400" x2="500" y2="500" class="connection"/>
+  
+  <!-- Status indicators -->
+  <circle cx="200" cy="170" r="5" class="verified"/>
+  <circle cx="500" cy="170" r="5" class="verified"/>
+  <circle cx="800" cy="170" r="5" class="verified"/>
+  <circle cx="200" cy="370" r="5" class="verified"/>
+  <circle cx="500" cy="370" r="5" class="verified"/>
+  <circle cx="800" cy="370" r="5" class="verified"/>
+  <circle cx="500" cy="570" r="5" class="verified"/>
+  
+  <!-- Legend -->
+  <rect x="900" y="50" width="250" height="120" class="border" fill="#fff"/>
+  <text x="920" y="70" class="title">Legend</text>
+  <circle cx="930" cy="90" r="5" class="verified"/>
+  <text x="940" y="94" class="label">Verified</text>
+  <circle cx="930" cy="110" r="5" class="planned"/>
+  <text x="940" y="114" class="label">Planned</text>
+  <circle cx="930" cy="130" r="5" class="incomplete"/>
+  <text x="940" y="134" class="label">Incomplete</text>
+  <circle cx="930" cy="150" r="5" class="info"/>
+  <text x="940" y="154" class="label">Info</text>
+</svg>

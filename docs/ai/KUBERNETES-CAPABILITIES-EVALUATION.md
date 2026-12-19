@@ -14,11 +14,27 @@
 
 ### 1. Headlamp — dashboard
 
-**Plan:** inspect supported installation/version, deploy into an isolated namespace, expose it only through a local/private access path, and use a read-only service account first.
+**Planning readiness: READY. Deployment authorization: NOT granted. Operational completion: NOT achieved.** K8sGPT closure (explain decision + RBAC review) comes before this evaluation starts.
 
-**Boundary:** no public exposure; no cluster-admin token; no write permissions for the first evaluation.
+**Deployment approach (planned; unverified against current docs):**
+- GitOps-managed: Headlamp manifest/Helm chart in the repo's Argo CD pattern, deployed **only to VM404** (isolated restore lab) or a disposable namespace — never to production first.
+- Product version, chart version, and current compatibility: **UNVERIFIED** — check official Headlamp docs and the chart at evaluation time; do not pin a version from memory.
+- Access route: local/private path only (existing ingress or the bastion port-forward pattern); no public exposure.
+- Read-only identity: dedicated ServiceAccount + Role/ClusterRole with get/list/watch only; no cluster-admin token; no write verbs. Apply the same RBAC review discipline as K8sGPT (see `ACCESS.md` §7).
+- Bounded resources: CPU/memory requests+limits sized for the small cluster; record actual usage.
+- Proof of target identity: before enabling, verify the dashboard's service-account identity and that it targets the intended cluster (VM404), not production.
 
-**Validate:** dashboard loads, namespaces/nodes/pods are visible, read-only permissions are enforced, and uninstall/rollback removes only Headlamp resources.
+**Acceptance checks (each must pass with captured evidence):**
+1. Dashboard loads in a browser over the private access path.
+2. Namespaces, nodes, and pods are visible and match `kubectl` output.
+3. Read-only permissions enforced: no write verbs in the bindings (or an authorized write attempt is denied).
+4. Target identity proof: ServiceAccount and its bindings recorded; no cluster-admin.
+5. Resource usage recorded (CPU/memory) and within the bounded limits.
+6. Rollback: uninstall removes only Headlamp resources; unrelated workloads unchanged (before/after `kubectl get pods -A`).
+
+**Evidence capture:** exact commands + exit codes, version, target environment, before/after workload health, resource impact, rollback result, and a merged evidence note before calling it operational (see “Evidence required per capability”).
+
+**Boundary:** no public exposure; no cluster-admin token; no write permissions for the first evaluation. **No install, manifest apply, or image pull until Lee explicitly authorizes this specific evaluation.**
 
 ### 2. Loki — logs
 
@@ -53,6 +69,10 @@
 5. Resource/storage impact.
 6. Rollback result.
 7. A merged evidence note before calling the capability operational.
+
+## K8sGPT status (2026-12-02)
+
+K8sGPT basic analysis is complete (DOC — Lee's handoff): 40 findings / 52 problem instances found on the isolated VM404 restore lab, no execution errors; the report is preserved byte-identical in-repo (`docs/ai/evidence/`). Explain mode was interrupted and is incomplete. See `K8SGPT-EVALUATION.md` for details. This does not change the evaluation order below; Headlamp remains the next capability to evaluate.
 
 ## Current next step
 

@@ -10,7 +10,7 @@ I’m **Lee Austin**. I build, operate, and improve infrastructure, then documen
 
 Three production K3s virtual machines run on one Proxmox host. A separate disposable VM is used for isolated etcd restore validation, and VM405 provides a local Ollama endpoint for AI-assisted experiments. OpenTofu provisions infrastructure; Ansible configures Linux and K3s.
 
-![Current architecture: GitHub validation, Proxmox with three K3s servers plus isolated restore and local inference VMs, monitoring, Argo CD, and Unraid storage.](diagrams/portfolio-architecture.svg)
+![Complete Infrastructure Architecture](diagrams/portfolio-architecture-complete.svg)
 
 GitHub Actions validates repository changes; it does not deploy to the live lab.
 

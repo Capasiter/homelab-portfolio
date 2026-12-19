@@ -23,6 +23,8 @@ This proves the isolated etcd restore path and basic control-plane recovery. It 
 
 Proceed to one read-only K8sGPT evaluation against the isolated restored cluster. Do not permit autonomous live-cluster changes.
 
+**Update (2026-12-03, DOC):** Basic K8sGPT scan completed against this cluster (40 problems, no execution errors). Explain mode interrupted (exit 130). See `docs/ai/K8SGPT-EVALUATION.md` for the full record.
+
 ## Evidence record format
 
 The live session captured the following bounded checks without exposing credentials:

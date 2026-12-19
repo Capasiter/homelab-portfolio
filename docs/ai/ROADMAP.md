@@ -3,9 +3,9 @@
 > **Purpose:** the ordered plan to take the project from "backups proven, narrative catching up"
 > to "recruiter-ready," with a **concrete evidence bar** for every step so "done" is never vibes.
 >
-> **Target:** recruiter-ready **after 2027-01-01** (~5–6 weeks from 2026-10-25). No rush; accuracy first.
+> **Target:** recruiter-ready **after 2027-01-01**. No rush; accuracy first.
 >
-> **Status:** FINAL (reconciled 2026-10-25). Part of the shared brain; read via `INDEX.md`.
+> **Status:** Reconciled 2026-12-03 (K8sGPT basic scan complete; explain + evidence bar pending). Part of the shared brain; read via `INDEX.md`.
 >
 > **Rule:** a step is *done* only when its **evidence bar** is met (command + output + exit code, or
 > a merged green PR). Otherwise it is *in progress* or *blocked*.
@@ -66,6 +66,8 @@ plan's approval model and abort conditions apply unchanged.
 | 4.3 | Prove it: back up `storage-demo-data`, restore to a fresh PVC, compare content | Byte-for-byte match (SHA + `cmp`) across the restore; exit codes captured |
 | 4.4 | Document it | Article has a "PVC full-volume backup/restore" section with the proof |
 
+> **Status (2026-12-06, Agent 30):** G2 (Phase 3) and G3 (Phase 4) are complete within their documented scope. **Task 0 backup milestone: Host A COMPLETE for the checked backup scope (2026-12-06).** Unraid-side artifact validation (2026-12-05, Route B) + VM401 node-side checks (2026-12-06, Lee via Proxmox console): **etcd category PASS** (timer enabled/active, Dec 6 run exit 0/SUCCESS, live NFSv3 mount + persistent fstab automount, snapshot 1796548644 checksum OK, rolling-3 retention observed). **Application/PVC recurring backup: NOT DEPLOYED / FAIL on VM401** for recurring-backup readiness (no service/timer/executable/scheduler/mount/fstab found in checked locations; `/mnt/k3s-app-data` resolves to VM401 root ext4; scoped to VM401 + checked locations, H-7). **VM/PBS: BLOCKED** pending access; array/SMART user-observed UI evidence. Deploying the app-backup role is a separate, explicitly approved implementation task. See `SESSION_STATE.md` "Backup milestone" section and `TASK0-STORAGE-RECOVERY-PREP.md` §8.7; token-scope decision remains deferred (not requested).
+
 ## Phase 5 — Polish + publish (after Phases 1–4 are reflected)
 | # | Step | Done = evidence |
 |---|---|---|
@@ -85,10 +87,11 @@ plan's approval model and abort conditions apply unchanged.
 | 6.2 | Dedicated Linux agent VM **outside** K3s (same Proxmox host — documented, not host-level redundancy) | VM provisioned via the repo’s OpenTofu; the shared-host limit stated in its docs |
 | 6.3 | Evaluate **Hermes**: recurring health/capacity reports, backup-freshness checks, incident triage — scoped read-only tools | A sample report generated from read-only data; Lee reviews it |
 | 6.4 | Evaluate **Continue/OpenCode**: preparing Ansible/OpenTofu/K8s changes on a separate branch | A prepared change exists on a branch; Lee reviews the diff; no autonomous merge |
-| 6.5 | Evaluate **K8sGPT** with a supported local-model connection under read-only controls | ⚠ Initial diagnosis produced unsafe advice without a captured exit code; repeat scan exited 0 with no findings. A controlled diagnostic finding is still needed to meet the evidence bar |
+| 6.5 | Evaluate **K8sGPT**: diagnosis from the agent VM; confirm a supported local-model connection before relying on it | ✅ Basic scan complete (DOC, 2026-12-02): 40 findings / 52 problem instances, no execution errors; report on VM405, preserved byte-identical in-repo (`docs/ai/evidence/`). ⏳ Explain quality, enforced access boundaries, and full evidence bar (command + output + exit code) remain pending |
 | 6.6 | **Prime Agent** — optional comparison on one longer investigation | A side-by-side note recorded |
 | 6.7 | Kubernetes capabilities: **Headlamp, Loki, cert-manager, NetworkPolicies** — each needs a deployment plan, access boundaries, and validation before being described as operational | ✅ Evaluation plan in `docs/ai/KUBERNETES-CAPABILITIES-EVALUATION.md`; per-capability validation remains pending |
-| 6.8 | Evaluate local-model code review on one bounded staged diff under human control | ✅ PR #91 review recorded in `docs/ai/local-ai-code-review-evaluation-2026-12-10.md`; 0/4 claimed bugs confirmed, one additional regression fixture added |
+
+> **Unresolved fact (2026-12-04, Task 2):** Phase 6.1 states "48 GB RAM" for the desktop; the Windows baseline (2026-12-02) states "~64 GB RAM". Verify actual RAM before tuning model fit. Not changed here to avoid claiming a verified hardware upgrade.
 
 ## Sequencing rationale (why this order)
 1. **Brain + clean checkout first** — it makes every later step faster and stops the context-loss that caused the mess.

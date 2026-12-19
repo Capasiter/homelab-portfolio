@@ -3,7 +3,7 @@
 > **Start here.** This index is the entry point for every AI tool (Bionic, Hermes, Continue) and every
 > human working in this repository. Read this first, then the document that matches what you're doing.
 >
-> **Last updated:** 2026-12-11 (America/Chicago) — scheduled backup, operating model, and overnight-AI evaluation recorded.
+> **Last updated:** 2026-12-06 (America/Chicago) — P-6 resolved (Route B); Unraid-side backup artifact validation complete; VM401 node-side checks complete (Host A complete for the checked backup scope; etcd PASS, app NOT DEPLOYED/FAIL); K8sGPT evidence preserved in-repo (`docs/ai/evidence/`); applied-learning register + enforcement checks added (`APPLIED-LEARNINGS.md`, `scripts/applied-learning-checks.py`).
 >
 > **Rule:** state lives in the repo. A file here is the only context that is (a) readable by every tool,
 > (b) versioned, and (c) survives any one session dying.
@@ -16,13 +16,11 @@
 |---|---|
 | **Anything at all** (start of every session) | `SESSION_STATE.md` — the single current-state source of truth |
 | **What to do next / what’s blocked / what I need from Lee** (the working queue) | `MORNING-QUEUE.md` — the single live queue: done, blocked, decisions needed. Replaces ad-hoc phone summaries (D-026-6). |
+| **Keeping corrections from recurring; proving a rule was enforced** | `APPLIED-LEARNINGS.md` — rule register + learning log, enforced by `scripts/applied-learning-checks.py` (exit 0 = all green). |
 | Reaching a machine, running a command, "why is this path blocked?" | `ACCESS.md` — machines, working paths, blocked paths, password protocol |
 | Wondering why a decision was made, or proposing a new one | `DECISIONS.md` — decision log with rationale + pending items |
+| Verifying K8sGPT findings, counts, or provenance | `docs/ai/K8SGPT-REPORT-ANALYSIS.md` + preserved evidence in `docs/ai/evidence/` (byte-identical report copy + provenance record) |
 | Planning work, or reporting progress against the goal | `ROADMAP.md` — phases, evidence bars, sequencing rationale |
-| Understanding how the repository, evidence, AI tools, Drive, and workstations fit together | `../operating-model.md` — sources of truth, workflow, boundaries, cleanup, and definition of done |
-| Reviewing a bounded local-AI code-review evaluation | `local-ai-code-review-evaluation-2026-12-10.md` — findings, human adjudication, outcome, and limits |
-| Reviewing the overnight local-AI repository audit | `local-ai-overnight-audit-evaluation-2026-12-11.md` — snapshot correction, false positives, human adjudication, and required controls |
-| Reviewing the bounded K8sGPT local-model evaluation | `k8sgpt-local-model-evaluation-2026-12-10.md` — command, unsafe recommendation, human decision, and limits |
 | Explaining a capability to Lee, a recruiter, or an interviewer | `WHY.md` — operating principles + the employer-facing "why" |
 | Needing the full map of the project (folders, automation, Argo CD, CI, limits) | `PROJECT_GUIDE.md` — standing reference, grounded in repo files |
 | Running the approval-gated storage recovery checks | `STORAGE-RECOVERY-PLAN.md` — every data-modifying step is `⚠ HUMAN APPROVAL REQUIRED` |
@@ -60,3 +58,11 @@ prove a test or parser passed.
 - The real K3s token is never read, printed, hashed, or copied — checked for presence + regular-file + 0600 only.
 - No commit / push / merge / reset / delete of unrelated work without Lee's explicit go.
 - No Alertmanager or ntfy changes until Lee supplies the exact topic URL and approves exactly one test.
+
+## Workstation recovery and monitoring
+
+[Recovery goal and evidence](WORKSTATION-RECOVERY.md) · [Interview inventory](monitoring-inventory.toml)
+
+[Omarchy workstation and local AI assessment](OMARCHY-WORKSTATION.md)
+
+[Current local AI handoff](LOCAL-AI-HANDOFF.md) for Hermes and Herdr.

@@ -130,3 +130,24 @@ Backup freshness is not established by the supplied review evidence, which lacke
 Initial AI answers omitted a freshness threshold and confused an active timer with boot enablement. Human review corrected both. A separate fresh-session test, reviewed by Lee, correctly classified three unsupported claims and one supported timer observation.
 
 File tools were enabled. Read-only instructions were a task constraint, not an enforced technical permission boundary. This pilot demonstrates supervised assistance, not reliable autonomous operations.
+
+## K8sGPT supervised evaluation (December 2, 2026)
+
+**DOC — Lee's December 2 handoff; not rerun in this session.**
+
+K8sGPT v0.4.41 on VM405 (`ai-inference-01`) completed a basic analysis of the isolated VM404 restore lab. 40 problems were found; no execution errors were reported. The explain mode was interrupted (Ctrl+C, exit 130) and is incomplete.
+
+This exercise demonstrates:
+- A local model connection (provider `localai`, model `qwen/qwen3.5-9b`) configured and functional for a Kubernetes scan.
+- Supervised diagnosis on an isolated cluster with no autonomous remediation.
+- The distinction between a successful scan and a completed model explanation.
+
+It does not demonstrate:
+- Reliable autonomous incident diagnosis.
+- Production cluster diagnostics.
+- Explanation quality (the explain run was interrupted).
+- Enforced read-only permissions ("read-only analysis" is not proof of a read-only credential).
+
+The historical "full restore not established" statements in earlier sections describe their respective sessions. G2 isolated etcd restore validation passed on 2026-11-26 (LIVE); it is a validation-cluster recovery proof, not a claim of production failover or full application recovery.
+
+See `docs/ai/K8SGPT-EVALUATION.md` for the full results, expected findings, and remaining criteria.

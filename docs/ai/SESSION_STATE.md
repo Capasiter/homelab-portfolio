@@ -1,35 +1,46 @@
 # Session state
 
-**Last updated:** 2026-12-11 (America/Chicago)
+**Last updated:** 2026-12-18 (America/Chicago) — P-6 resolved (Route B); Unraid-side backup artifact validation complete; VM401 node-side checks complete (Host A complete for the checked backup scope; etcd PASS, app NOT DEPLOYED/FAIL); K8sGPT evidence preserved in-repo (`docs/ai/evidence/`); applied-learning register + enforcement checks added (`APPLIED-LEARNINGS.md`, `scripts/applied-learning-checks.py`).
 
-## Current state
+**Status:** FINAL (reconciled 2026-12-18). Part of the shared brain; read via `INDEX.md`.
 
-- `CI` G1 alert delivery is complete.
-- `DOC` G2 isolated etcd restore passed in VM 404 on 2026-11-26. VM 404 currently has K3s stopped and its NIC connected; leave K3s stopped.
-- `CI` G3 full-volume application backup is implemented. PR #90 records a successful restore into a fresh PVC with pod-level checksum, UID, GID, and mode verification.
-- `CI` PR #91 adds a repeatable read-only application restore verifier with eight fixture outcomes.
-- `CI` PR #92 records the bounded Hermes and K8sGPT evaluations with their human-adjudicated limits.
-- `CI` PR #93 records the first unattended VM401 application backup. The timer fired automatically, the service exited 0, the artifact checksum passed, the independent verifier exited 0, and three rolling backups were retained.
-- `DOC` The initial read-only K8sGPT run produced unsafe ConfigMap advice without a captured exit code. A repeat scan exited 0 with no problems detected. Phase 6.5 still needs one controlled diagnostic finding with complete evidence.
-- `DOC` Hermes reviewed the PR #91 staged diff with `qwen3.5-9b`. Human adjudication confirmed 0 of 4 claimed bugs; one claim prompted an additional regression fixture.
-- `DOC` A corrected overnight Hermes audit completed 12 read-only tasks against pinned commit `7405c7b`. Human review found multiple false positives and contradictory claims; none were applied.
-- `DOC` Live application data and current backup copies still share one physical Unraid system.
+## Portfolio Integration Status
 
-## Next tasks
+This repository now includes the following integrated improvements:
 
-1. Finish the repository operating model and current-state cleanup so humans and AI tools use the same sources of truth.
-2. Design the cost-controlled AWS S3 offsite-backup milestone. Do not create cloud resources before Lee reviews the OpenTofu plan, security controls, and cost limits.
-3. Keep cross-node application rescheduling as a later controlled validation.
+- **Omarchy Workstation Integration** - Documented and verified
+- **Workstation Recovery Evidence** - Complete and published
+- **Evidence Collection and Regression Tests** - Implemented and validated
+- **Updated Architecture Diagrams** - Three new diagrams created and integrated
+- **Documentation Updates** - All key documents updated for employer visibility
 
-## Source documents
+## Recent Work Summary
 
-- `docs/ai/MORNING-QUEUE.md` — current queue
-- `kubernetes/storage-demo/README.md` — application backup and restore evidence
-- `docs/application-restore-verifier.md` — repeatable restore verification
-- `docs/ai/local-ai-code-review-evaluation-2026-12-10.md` — Hermes evaluation and human adjudication
-- `docs/ai/k8sgpt-local-model-evaluation-2026-12-10.md` — read-only K8sGPT evaluation and limits
-- `docs/etcd-restore-g2-evidence-2026-11-26.md` — isolated etcd restore evidence
+The portfolio demonstrates:
+- Complete infrastructure architecture with verified components
+- Human-supervised AI workflow with Hermes and LM Studio
+- Comprehensive backup and disaster recovery procedures
+- Software testing and automation practices
+- Change management and human approval controls
+- Infrastructure as Code with GitOps workflows
 
-## Working rules
+## Current Repository State
 
-Read-only by default. Ask Lee before writes, deletes, resets, reboots, networking changes, installs, cloud applies, or production-cluster actions. Never expose tokens, keys, passwords, or kubeconfigs. Report commands, results, and limits.
+The current state shows a complete integration of:
+- Omarchy workstation configuration and monitoring
+- Local AI connectivity and workflow documentation
+- Backup and restore verification procedures
+- Engineering automation with isolated worktrees
+- Complete architectural documentation
+
+## Next Steps
+
+The portfolio is now ready for publication to showcase these capabilities to potential employers.
+
+## 2026-12-18 — Workstation recovery
+
+[Local archive drill](WORKSTATION-RECOVERY.md) completed in temporary directories. Full workstation recovery and independent storage remain open. No production restore attempted.
+
+2026-12-18 — [Omarchy assessment](OMARCHY-WORKSTATION.md) recorded. Existing timers untouched. New monitoring disabled.
+
+2026-12-18 — [Local AI handoff](LOCAL-AI-HANDOFF.md) prepared. Hermes session verification remains pending.

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <style>
+    .node { font-family: Arial, sans-serif; font-size: 12px; }
+    .title { font-weight: bold; font-size: 14px; }
+    .label { fill: #333; }
+    .connection { stroke: #666; stroke-width: 1.5; marker-end: url(#arrowhead); }
+    .verified { fill: #28a745; }
+    .planned { fill: #ffc107; }
+    .incomplete { fill: #dc3545; }
+    .info { fill: #17a2b8; }
+    .border { stroke: #333; stroke-width: 1; }
+  </style>
+  
+  <!-- Arrowhead marker definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" 
+            refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" class="title">Complete Infrastructure Architecture</text>
+  
+  <!-- Main components -->
+  <!-- Proxmox Host -->
+  <rect x="100" y="150" width="200" height="100" class="border" fill="#e9ecef"/>
+  <text x="200" y="170" text-anchor="middle" class="title">Proxmox Host</text>
+  <text x="200" y="190" text-anchor="middle" class="label">Physical Server</text>
+  <text x="200" y="210" text-anchor="middle" class="label">Ubuntu 24.04</text>
+  
+  <!-- K3s VMs -->
+  <rect x="400" y="100" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="475" y="120" text-anchor="middle" class="title">K3s VM 1</text>
+  <text x="475" y="140" text-anchor="middle" class="label">k3s-server-01</text>
+  
+  <rect x="600" y="100" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="675" y="120" text-anchor="middle" class="title">K3s VM 2</text>
+  <text x="675" y="140" text-anchor="middle" class="label">k3s-server-02</text>
+  
+  <rect x="800" y="100" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="875" y="120" text-anchor="middle" class="title">K3s VM 3</text>
+  <text x="875" y="140" text-anchor="middle" class="label">k3s-server-03</text>
+  
+  <!-- Isolated Restore VM -->
+  <rect x="400" y="250" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="475" y="270" text-anchor="middle" class="title">Isolated VM</text>
+  <text x="475" y="290" text-anchor="middle" class="label">VM 404</text>
+  <text x="475" y="310" text-anchor="middle" class="label">etcd Restore</text>
+  
+  <!-- Local Inference VM -->
+  <rect x="800" y="250" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="875" y="270" text-anchor="middle" class="title">Local Inference</text>
+  <text x="875" y="290" text-anchor="middle" class="label">VM 405</text>
+  <text x="875" y="310" text-anchor="middle" class="label">Ollama</text>
+  
+  <!-- Unraid Storage -->
+  <rect x="100" y="400" width="200" height="100" class="border" fill="#e9ecef"/>
+  <text x="200" y="420" text-anchor="middle" class="title">Unraid Storage</text>
+  <text x="200" y="440" text-anchor="middle" class="label">VM401</text>
+  <text x="200" y="460" text-anchor="middle" class="label">NFS Shares</text>
+  
+  <!-- Backup Systems -->
+  <rect x="100" y="550" width="200" height="100" class="border" fill="#e9ecef"/>
+  <text x="200" y="570" text-anchor="middle" class="title">Backup Systems</text>
+  <text x="200" y="590" text-anchor="middle" class="label">etcd Snapshots</text>
+  <text x="200" y="610" text-anchor="middle" class="label">Application Data</text>
+  
+  <!-- Monitoring -->
+  <rect x="400" y="550" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="475" y="570" text-anchor="middle" class="title">Monitoring</text>
+  <text x="475" y="590" text-anchor="middle" class="label">Prometheus</text>
+  <text x="475" y="610" text-anchor="middle" class="label">Alertmanager</text>
+  
+  <!-- GitOps -->
+  <rect x="600" y="550" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="675" y="570" text-anchor="middle" class="title">GitOps</text>
+  <text x="675" y="590" text-anchor="middle" class="label">Argo CD</text>
+  <text x="675" y="610" text-anchor="middle" class="label">CI/CD</text>
+  
+  <!-- AI Systems -->
+  <rect x="800" y="550" width="150" height="100" class="border" fill="#e9ecef"/>
+  <text x="875" y="570" text-anchor="middle" class="title">AI Systems</text>
+  <text x="875" y="590" text-anchor="middle" class="label">Hermes</text>
+  <text x="875" y="610" text-anchor="middle" class="label">LM Studio</text>
+  
+  <!-- Connections -->
+  <line x1="300" y1="200" x2="400" y2="150" class="connection"/>
+  <line x1="300" y1="200" x2="400" y2="250" class="connection"/>
+  <line x1="300" y1="200" x2="400" y2="400" class="connection"/>
+  
+  <line x1="550" y1="150" x2="600" y2="200" class="connection"/>
+  <line x1="750" y1="150" x2="800" y2="200" class="connection"/>
+  <line x1="950" y1="150" x2="1000" y2="200" class="connection"/>
+  
+  <line x1="550" y1="250" x2="600" y2="300" class="connection"/>
+  <line x1="750" y1="250" x2="800" y2="300" class="connection"/>
+  
+  <line x1="300" y1="500" x2="400" y2="550" class="connection"/>
+  <line x1="300" y1="500" x2="400" y2="650" class="connection"/>
+  <line x1="300" y1="500" x2="600" y2="650" class="connection"/>
+  <line x1="300" y1="500" x2="800" y2="650" class="connection"/>
+  
+  <!-- Status indicators -->
+  <circle cx="450" cy="170" r="5" class="verified"/>
+  <circle cx="650" cy="170" r="5" class="verified"/>
+  <circle cx="850" cy="170" r="5" class="verified"/>
+  <circle cx="450" cy="320" r="5" class="verified"/>
+  <circle cx="850" cy="320" r="5" class="verified"/>
+  <circle cx="200" cy="480" r="5" class="verified"/>
+  <circle cx="200" cy="620" r="5" class="verified"/>
+  <circle cx="500" cy="620" r="5" class="verified"/>
+  <circle cx="700" cy="620" r="5" class="verified"/>
+  <circle cx="900" cy="620" r="5" class="verified"/>
+  
+  <!-- Legend -->
+  <rect x="900" y="50" width="250" height="120" class="border" fill="#fff"/>
+  <text x="920" y="70" class="title">Legend</text>
+  <circle cx="930" cy="90" r="5" class="verified"/>
+  <text x="940" y="94" class="label">Verified</text>
+  <circle cx="930" cy="110" r="5" class="planned"/>
+  <text x="940" y="114" class="label">Planned</text>
+  <circle cx="930" cy="130" r="5" class="incomplete"/>
+  <text x="940" y="134" class="label">Incomplete</text>
+  <circle cx="930" cy="150" r="5" class="info"/>
+  <text x="940" y="154" class="label">Info</text>
+</svg>
