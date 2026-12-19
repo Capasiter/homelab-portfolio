@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1120" viewBox="0 0 1200 1120" role="img" aria-labelledby="title desc"><title id="title">Network and Kubernetes topology</title><desc id="desc">Management LAN, Proxmox virtual bridges, restricted bastion, OPNsense, three K3s nodes, API VIP and shared NFS storage. Logical documented relationships, not live connectivity.</desc><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9ab9d4"/></marker></defs><rect width="1200" height="1120" rx="16" fill="#0e1726"/>
+<text x="36" y="53" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#f5f8fc">Network and Kubernetes | technical topology</text>
+<text x="36" y="80" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#a8bed3">Documented logical paths • one Proxmox physical host • not a live connectivity map</text>
+<rect x="36" y="105" width="550" height="100" rx="12" fill="#14273b" stroke="#5787bb" stroke-width="1.6"/>
+<text x="52" y="133" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">Management workstation / Omarchy</text>
+<text x="52" y="158" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">OpenTofu API • Ansible SSH • kubectl via approved access</text>
+<text x="52" y="181" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">CI validates source; no live deployment credentials</text>
+<rect x="614" y="105" width="550" height="100" rx="12" fill="#17342d" stroke="#5db58c" stroke-width="1.6"/>
+<text x="630" y="133" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">Unraid | distinct physical storage host</text>
+<text x="630" y="158" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">NFS exports: application data and backups</text>
+<text x="630" y="181" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Shared storage failure domain; AWS copy planned</text>
+<rect x="36" y="230" width="1128" height="50" rx="12" fill="#213249" stroke="#6686a5" stroke-width="1.6"/>
+<text x="55" y="262" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#f2f6fc">Management / upstream network • Proxmox vmbr0</text>
+<path d="M310 205V230" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M890 205V230" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="36" y="300" width="1128" height="775" rx="12" fill="#111e30" stroke="#7791af" stroke-width="1.6"/>
+<text x="55" y="332" font-family="DejaVu Sans, sans-serif" font-size="25" font-weight="700" fill="#f2f6fc">Proxmox VE | single physical fault domain</text>
+<rect x="55" y="354" width="335" height="130" rx="12" fill="#263044" stroke="#8599af" stroke-width="1.6"/>
+<text x="71" y="382" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">Restricted SSH bastion</text>
+<text x="71" y="407" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Forwarding-only management path</text>
+<text x="71" y="430" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Allowlisted access to lab servers</text>
+<text x="71" y="453" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Separate SSH identity</text>
+<rect x="433" y="354" width="335" height="130" rx="12" fill="#283449" stroke="#8599af" stroke-width="1.6"/>
+<text x="449" y="382" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">OPNsense • VM400</text>
+<text x="449" y="407" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Gateway, DHCP reservations, DNS</text>
+<text x="449" y="430" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Outbound NAT and firewall policy</text>
+<text x="449" y="453" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Routes between both networks</text>
+<rect x="810" y="354" width="335" height="130" rx="12" fill="#2a2541" stroke="#9d86ce" stroke-width="1.6"/>
+<text x="826" y="382" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">VM404 / VM405</text>
+<text x="826" y="407" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">404: isolated etcd restore lab</text>
+<text x="826" y="430" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">405: separate local inference lab</text>
+<text x="826" y="453" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Live connectivity unverified</text>
+<path d="M225 280V300 M225 340V354" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M600 280V300 M600 340V354" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M978 280V300 M978 340V354" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<rect x="55" y="510" width="1090" height="50" rx="12" fill="#203a50" stroke="#6195ba" stroke-width="1.6"/>
+<text x="72" y="542" font-family="DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#f2f6fc">vmbr1 • isolated K3s lab network</text>
+<path d="M222 484V510" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M600 484V510" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="55" y="584" width="1090" height="336" rx="12" fill="#14283a" stroke="#6c9dca" stroke-width="1.6"/>
+<text x="72" y="614" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">K3s cluster | Ubuntu 24.04 • embedded etcd • encrypted Secrets</text>
+<rect x="72" y="632" width="1056" height="45" rx="12" fill="#173a3d" stroke="#66b9a1" stroke-width="1.6"/>
+<text x="90" y="661" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#d8f7ec">Shared API VIP • kube-vip ARP leader election • API readiness validation</text>
+<path d="M600 560V584 M600 620V632" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="72" y="702" width="340" height="115" rx="12" fill="#17342d" stroke="#5db58c" stroke-width="1.6"/>
+<text x="88" y="730" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">VM401 • k3s-server-01</text>
+<text x="88" y="755" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Control plane + etcd member</text>
+<text x="88" y="778" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">kube-vip DaemonSet</text>
+<text x="88" y="801" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Container runtime / workload node</text>
+<path d="M242 677V702" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="430" y="702" width="340" height="115" rx="12" fill="#17342d" stroke="#5db58c" stroke-width="1.6"/>
+<text x="446" y="730" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">VM402 • k3s-server-02</text>
+<text x="446" y="755" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Control plane + etcd member</text>
+<text x="446" y="778" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">kube-vip DaemonSet</text>
+<text x="446" y="801" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Container runtime / workload node</text>
+<path d="M600 677V702" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="788" y="702" width="340" height="115" rx="12" fill="#17342d" stroke="#5db58c" stroke-width="1.6"/>
+<text x="804" y="730" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">VM403 • k3s-server-03</text>
+<text x="804" y="755" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Control plane + etcd member</text>
+<text x="804" y="778" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">kube-vip DaemonSet</text>
+<text x="804" y="801" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Container runtime / workload node</text>
+<path d="M958 677V702" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="72" y="841" width="1056" height="60" rx="12" fill="#213249" stroke="#6686a5" stroke-width="1.6"/>
+<text x="90" y="864" font-family="DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#e4edf8">Cluster services • Flannel / CoreDNS / Traefik • ServiceLB • local-path</text>
+<text x="90" y="886" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">etcd quorum across VMs does not survive physical-host loss.</text>
+<path d="M242 817V841" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M600 817V841" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M958 817V841" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="55" y="938" width="530" height="114" rx="12" fill="#17342d" stroke="#5db58c" stroke-width="1.6"/>
+<text x="71" y="966" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">Workloads and observability</text>
+<text x="71" y="991" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">web-demo: 3 replicas • readiness / graceful shutdown</text>
+<text x="71" y="1014" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Argo CD manual sync • Prometheus / Grafana / alerts</text>
+<rect x="615" y="938" width="530" height="114" rx="12" fill="#263044" stroke="#8599af" stroke-width="1.6"/>
+<text x="631" y="966" font-family="DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#f2f6fc">Persistent data and scheduled backup</text>
+<text x="631" y="991" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">Static NFSv3 TCP PV • RWX / Retain • storage-demo</text>
+<text x="631" y="1014" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#d4dfec">VM401 → NFS backup export; checksum / retention</text>
+<path d="M320 920V938" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M880 920V938" fill="none" stroke="#9ab9d4" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arr)"/>
+<path d="M1145 995H1180V148H1164" fill="none" stroke="#81bda4" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="36" y="1100" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#a8bed3">Dashed paths = logical / not currently probed. NFS path shown logically; exact firewall rules intentionally omitted.</text>
+</svg>
