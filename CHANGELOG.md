@@ -13,8 +13,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Human-adjudicated Hermes and K8sGPT evaluation records, including false-positive and unsafe-recommendation limits.
 - Repository operating model and an adjudicated overnight Hermes audit record defining sources of truth, snapshot pinning, AI boundaries, and human-review controls.
 
+- Omarchy workstation integration note, distinguishing locally reported observations from independently verified infrastructure evidence.
+- Engineering workflow and recovery architecture diagrams documenting review gates and separate recovery paths.
+
 ### Changed
 
+- Refreshed infrastructure and roadmap diagrams, including the shared physical failure domains and planned off-system backup.
 - Shortened the portfolio README and moved proposed work into `docs/roadmap.md`.
 - Updated current backup claims after the first unattended VM401 application backup completed.
 

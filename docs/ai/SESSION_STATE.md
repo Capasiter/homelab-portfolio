@@ -1,11 +1,11 @@
 # Session state
 
-**Last updated:** 2026-12-11 (America/Chicago)
+**Last updated:** 2026-12-18 (America/Chicago)
 
 ## Current state
 
 - `CI` G1 alert delivery is complete.
-- `DOC` G2 isolated etcd restore passed in VM 404 on 2026-11-26. VM 404 currently has K3s stopped and its NIC connected; leave K3s stopped.
+- `DOC` G2 isolated etcd restore passed in VM 404 on 2026-11-26. The last recorded state on December 11 had K3s stopped and the NIC connected; current live state is unverified.
 - `CI` G3 full-volume application backup is implemented. PR #90 records a successful restore into a fresh PVC with pod-level checksum, UID, GID, and mode verification.
 - `CI` PR #91 adds a repeatable read-only application restore verifier with eight fixture outcomes.
 - `CI` PR #92 records the bounded Hermes and K8sGPT evaluations with their human-adjudicated limits.
@@ -15,11 +15,15 @@
 - `DOC` A corrected overnight Hermes audit completed 12 read-only tasks against pinned commit `7405c7b`. Human review found multiple false positives and contradictory claims; none were applied.
 - `DOC` Live application data and current backup copies still share one physical Unraid system.
 
+- `DOC` The operating model was published in PR #94.
+- `REPORTED` Local Omarchy review and archive drill results are recorded in [the workstation integration note](OMARCHY-WORKSTATION.md); original logs and full reconstruction are not independently verified.
+- `DOC` The reviewed portfolio diagrams distinguish documented milestones from planned and unverified capabilities. No new live checks were run for this update.
+
 ## Next tasks
 
-1. Finish the repository operating model and current-state cleanup so humans and AI tools use the same sources of truth.
+1. Review the portfolio integration PR and its checks; preserve the original workstation checkouts until reconciliation is verified.
 2. Design the cost-controlled AWS S3 offsite-backup milestone. Do not create cloud resources before Lee reviews the OpenTofu plan, security controls, and cost limits.
-3. Keep cross-node application rescheduling as a later controlled validation.
+3. Verify workstation archive evidence and perform an isolated reconstruction; keep cross-node application rescheduling as a separate controlled validation.
 
 ## Source documents
 

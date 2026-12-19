@@ -26,19 +26,20 @@ When sources conflict, stop and identify whether the difference is current live 
 | GitHub repository | Public technical record, automation, evidence, and employer-facing project | No credentials, private infrastructure state, or unsupported claims |
 | DevOps workstation | Human-controlled administration, Git worktrees, validation, and PR preparation | Lee runs commands and approves changes |
 | Herdr and SSH terminals | Human control surface for guided work | Not a source of truth by themselves |
-| Desktop Hermes with LM Studio | Bounded code and documentation review using larger local models | Read-only by default; findings require human adjudication |
+| Omarchy desktop, Hermes and LM Studio | GPU-backed local inference, bounded reviews, and approved changes in isolated Git worktrees | Read-only by default; findings require human adjudication; private local configuration stays outside Git |
+| Omarchy laptop | Lightweight terminal and remote operations console | Persistent remote sessions and current connectivity require validation |
 | VM405 Ollama | Isolated local inference for bounded tools such as K8sGPT | No autonomous remediation or infrastructure writes |
 | Google Drive | Readable master plan, interview preparation, and handoff summaries | Must not become a competing technical state database |
 | Temporary audit directories | Quarantine area for raw AI output | Retain only until reviewed and summarized; never publish automatically |
-| Omarchy MacBook Air | Later learning and experimentation workstation | Deferred until the employer-facing portfolio and offsite-backup milestone are complete |
+| Private control center and job-search automation | Separate local projects | No personal records, operational configuration, or job-search data in the public portfolio |
 
 ## Evidence-to-publication workflow
 
 1. Observe a bounded live or local result without exposing secrets.
 2. Preserve the exact command, relevant output, exit code, date, and limitation.
-3. Create one branch for one outcome.
+3. Fetch and pin the current upstream commit; preserve dirty work before creating an isolated feature worktree for one outcome. Never reset or overwrite an older checkout to reconcile it.
 4. Update the smallest set of current documents and tests.
-5. Run repository validation and inspect the diff.
+5. Run applicable deterministic tests, inspect rendered diagrams and links, and inspect the complete diff for sensitive data, stale claims, and tests that only return success.
 6. Open a pull request that separates evidence, conclusions, and limitations.
 7. Merge only after green checks and human review.
 8. Update the release or Drive summary only when it helps an employer or interviewer understand the result.
@@ -85,4 +86,4 @@ Exploration, installation, connectivity, and an AI-generated suggestion are not 
 2. Add off-system AWS backup protection with cost controls and a tested restore.
 3. Package the strongest troubleshooting and recovery stories for interviews.
 4. Apply and interview while maintaining the project.
-5. Treat new platforms, broader AI autonomy, and the Omarchy laptop as later experiments.
+5. Treat private control-center development, new platforms, and broader AI autonomy as separate later work.

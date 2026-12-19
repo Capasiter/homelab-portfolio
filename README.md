@@ -8,11 +8,13 @@ I’m **Lee Austin**. I build, operate, and improve infrastructure, then documen
 
 ## The lab
 
-Three production K3s virtual machines run on one Proxmox host. A separate disposable VM is used for isolated etcd restore validation, and VM405 provides a local Ollama endpoint for AI-assisted experiments. OpenTofu provisions infrastructure; Ansible configures Linux and K3s.
+Three production K3s virtual machines run on one Proxmox host. A separate disposable VM is used for isolated etcd restore validation, and VM405 has been used as a local Ollama endpoint for AI-assisted experiments. OpenTofu provisions infrastructure; Ansible configures Linux and K3s.
 
 ![Current architecture: GitHub validation, Proxmox with three K3s servers plus isolated restore and local inference VMs, monitoring, Argo CD, and Unraid storage.](diagrams/portfolio-architecture.svg)
 
-GitHub Actions validates repository changes; it does not deploy to the live lab.
+[Detailed network and Kubernetes topology](diagrams/network-topology.svg) · [Engineering workflow](diagrams/engineering-workflow.svg) · [Backup and recovery architecture](diagrams/recovery-architecture.svg) · [Roadmap diagram](diagrams/future-architecture.svg)
+
+GitHub Actions validates repository changes; it does not deploy to the live lab. The diagrams describe documented architecture and intended workflows, not current machine availability.
 
 ## What a successful rollout missed
 
@@ -28,7 +30,8 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 | Kubernetes API failover | The API address moved from server 02 to server 03 after its owner pod was removed; no failed probes were recorded and all nodes returned Ready. | [API failover test](ansible/docs/k3s-api-vip-validation.md) |
 | etcd recovery | An isolated G2 restore-validation drill passed in VM 404 on 2026-11-26. This validates the recovery procedure in that test environment, not production failover. | [G2 evidence](docs/etcd-restore-g2-evidence-2026-11-26.md) |
 | Application data backup | Daily full-volume backups of the `storage-demo` NFS export run from VM401. A restored archive passed file-hash, ownership, and permission checks in a fresh PVC. The first unattended scheduled backup completed successfully on December 11, 2026; its checksum and independent artifact verification passed. | [Storage demo](kubernetes/storage-demo/README.md) · [v0.10.0 release](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0) |
-| Local AI operations | VM405 runs Ollama with a local Qwen model; the Omarchy laptop verified direct inference and short Hermes/OpenCode tasks with paid fallback disabled. This demonstrates local connectivity and bounded coding trials, not reliable autonomous operations. | [Local AI workflow](docs/local-ai-workflow.md) · [Connection notes](docs/local-ai-connection.md) |
+| Local AI operations | VM405 has run Ollama with a local Qwen model; the Omarchy laptop verified direct inference and short Hermes/OpenCode tasks with paid fallback disabled. This demonstrates local connectivity and bounded coding trials, not reliable autonomous operations. | [Local AI workflow](docs/local-ai-workflow.md) · [Connection notes](docs/local-ai-connection.md) |
+| Omarchy workstation | Desktop local-model integration and repository reconciliation; archive extraction and Git integrity checks reported locally, with full workstation recovery still pending. | [Workstation integration](docs/ai/OMARCHY-WORKSTATION.md) |
 | GitOps drift | Argo CD detected replica-count drift; manual reconciliation returned the app to Synced, Healthy, and 3/3 available replicas. | [Argo CD validation](kubernetes/argocd/README.md) |
 | Monitoring | A controlled alert was observed firing and recovering, with external ntfy delivery confirmed. | [Monitoring validation](kubernetes/observability/README.md#alert-delivery-ntfy) |
 
@@ -39,6 +42,7 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 - The etcd G2 restore-validation drill passed in isolation. Production failover and full disaster recovery are not claimed.
 - Application data and its backups are on the same Unraid system. They do not protect against losing that system.
 - A fresh-PVC restore passed with pod-level checksum, ownership, and permission verification. Recovery after loss of the Unraid system and cross-node application rescheduling with retained data remain untested.
+- Full workstation reconstruction on a separate target has not been validated; AWS offsite protection remains planned.
 - Argo CD reconciliation is manual; automatic self-heal and pruning are disabled.
 
 ## Explore the project
@@ -53,6 +57,7 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 | Git-based application delivery | [Argo CD](kubernetes/argocd/README.md) |
 | Repository validation | [GitHub Actions workflow](.github/workflows/infrastructure-validation.yml) |
 | Evidence flow and AI boundaries | [Portfolio operating model](docs/operating-model.md) |
+| Linux workstation and local AI review | [Omarchy integration](docs/ai/OMARCHY-WORKSTATION.md) |
 | Milestone history | [Changelog](CHANGELOG.md) |
 | Proposed future work | [Project roadmap](docs/roadmap.md) |
 
