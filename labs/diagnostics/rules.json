@@ -1,0 +1,10 @@
+{
+  "crash": "(kind == \"Pod\" and waiting in [\"CrashLoopBackOff\"] and deleting is False and age_seconds is not None and age_seconds >= 300)",
+  "image": "(kind == 'Pod' and deleting is False and age_seconds is not None and age_seconds >= 300 and waiting in ['ErrImagePull', 'ImagePullBackOff'])",
+  "job": "kind == 'Job' and terminalCondition in ['Failed'] and age_seconds is not None and age_seconds >= 300 and deleting is False",
+  "memory": "memoryPressure is not None and age_seconds is not None and deleting is False and kind == 'Node' and memoryPressure in ['True'] and age_seconds >= 300",
+  "mount": "kind == \"Pod\" and event in [\"FailedAttachVolume\", \"FailedMount\"] and deleting is False and age_seconds is not None and age_seconds >= 300",
+  "node": "(kind == 'Node' and ready in ['False', 'Unknown']) and age_seconds is not None and age_seconds >= 300 and deleting is False",
+  "schedule": "kind == \"Pod\" and reason in [\"Unschedulable\"] and deleting is False and age_seconds is not None and age_seconds >= 300",
+  "volume": "kind == 'PersistentVolumeClaim' and phase in ['Lost', 'Pending'] and deleting is False and age_seconds is not None and age_seconds >= 300"
+}

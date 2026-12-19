@@ -35,7 +35,7 @@ I tested two separate recovery paths. On November 26, I restored an etcd snapsho
 | Local AI operations | VM405 has run Ollama with a local Qwen model; the Omarchy laptop verified direct inference and short Hermes/OpenCode tasks with paid fallback disabled. This demonstrates local connectivity and bounded coding trials, not reliable autonomous operations. | [Local AI workflow](docs/local-ai-workflow.md) · [Connection notes](docs/local-ai-connection.md) |
 | Omarchy workstation | Desktop local-model integration and repository reconciliation; archive extraction and Git integrity checks reported locally, with full workstation recovery still pending. | [Workstation integration](docs/ai/OMARCHY-WORKSTATION.md) |
 | GitOps drift | Argo CD detected replica-count drift; manual reconciliation returned the app to Synced, Healthy, and 3/3 available replicas. | [Argo CD validation](kubernetes/argocd/README.md) |
-| Monitoring | A controlled alert was observed firing and recovering, with external ntfy delivery confirmed. | [Monitoring validation](kubernetes/observability/README.md#alert-delivery-ntfy) |
+| Monitoring | The Prometheus, Grafana and Alertmanager stack supported a controlled test. An alert was observed firing and recovering, with external ntfy delivery confirmed. | [Monitoring validation](kubernetes/observability/README.md#alert-delivery-ntfy) |
 
 ## Limits and current recovery gaps
 
@@ -57,6 +57,7 @@ I tested two separate recovery paths. On November 26, I restored an etcd snapsho
 | Persistent application data and backups | [Storage demo](kubernetes/storage-demo/README.md) |
 | Monitoring and alerts | [Observability](kubernetes/observability/README.md) |
 | Git-based application delivery | [Argo CD](kubernetes/argocd/README.md) |
+| Offline AI triage | [Replay eight rules against 928 synthetic Kubernetes cases](labs/diagnostics/README.md) |
 | Repository validation | [GitHub Actions workflow](.github/workflows/infrastructure-validation.yml) |
 | Evidence flow and AI boundaries | [Portfolio operating model](docs/operating-model.md) |
 | Linux workstation and local AI review | [Omarchy integration](docs/ai/OMARCHY-WORKSTATION.md) |
