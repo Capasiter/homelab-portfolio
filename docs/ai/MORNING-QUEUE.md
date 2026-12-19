@@ -2,7 +2,7 @@
 
 > **Purpose:** one place for what is done, what is next, and what Lee needs to decide. This is a queue, not a historical log.
 
-**Last updated:** 2026-12-11 — scheduled backup evidence merged; system organization is next.
+**Last updated:** 2026-12-18 — preserve published recovery evidence; review workstation integration and updated diagrams.
 
 ## Done this stretch
 
@@ -14,9 +14,12 @@
 - `DOC` Hermes completed a bounded code review. Human adjudication confirmed 0 of 4 claimed bugs, while one claim prompted an additional passing regression fixture.
 - `DOC` A corrected overnight Hermes audit ran 12 read-only tasks against pinned commit `7405c7b`. Human review rejected its stale, contradictory, or unsupported findings; nothing from the report was applied.
 
+- `CI` PR #94 published the repository operating model and refreshed current state.
+- `REPORTED` December 18 local workstation reports describe archive integrity and an AI review run; original logs and complete workstation reconstruction remain unverified.
+
 ## Current next steps
 
-1. Finish and merge the repository operating model and current-state cleanup.
+1. Review the employer-facing integration diff, diagram rendering and CI; merge only with human approval.
 2. Prepare a plan-only AWS S3 offsite-backup milestone with OpenTofu, least privilege, blocked public access, encryption, lifecycle controls, restore validation, and a budget alert.
 3. Implement the reviewed AWS design later as a separate milestone with an explicit no-apply gate.
 
@@ -27,7 +30,8 @@
 
 ## Open work
 
-- Current branch: `docs/refresh-current-state`.
+- Preserve the original local worktrees. Confirm remaining unpublished changes individually; do not assume a clean upstream checkout incorporated them.
+- Verify workstation archive logs and isolated reconstruction. Private control-center reliability and job-search automation are separate work.
 - Complete one controlled K8sGPT diagnostic finding with command, output, and exit code. Do not create a failure in the live cluster solely for this test.
 - Cross-node application rescheduling remains untested.
 - Live application data and backup copies remain on one Unraid system until offsite backup is implemented.
