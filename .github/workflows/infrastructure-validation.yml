@@ -46,6 +46,9 @@ jobs:
       - name: Run application restore verifier fixtures
         run: bash scripts/test-verify-app-restore.sh
 
+      - name: Replay synthetic Kubernetes diagnostic rules
+        run: python3 -IB labs/diagnostics/check.py
+
   opentofu:
     name: OpenTofu validation
     runs-on: ubuntu-24.04
