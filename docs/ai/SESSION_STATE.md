@@ -1,6 +1,6 @@
 # Session state
 
-**Last updated:** 2026-12-18 (America/Chicago)
+**Last updated:** 2026-12-19 (America/Chicago)
 
 ## Current state
 
@@ -18,6 +18,10 @@
 - `DOC` The operating model was published in PR #94.
 - `REPORTED` Local Omarchy review and archive drill results are recorded in [the workstation integration note](OMARCHY-WORKSTATION.md); original logs and full reconstruction are not independently verified.
 - `DOC` The reviewed portfolio diagrams distinguish documented milestones from planned and unverified capabilities. No new live checks were run for this update.
+
+## Recovery limits
+
+The [single-node etcd drill](../etcd-restore-g2-evidence-2026-11-26.md) did not test production failover. The [fresh-PVC drill](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) required an available archive. Both the source and the archive reside on Unraid, so recovery after loss of that host remains unverified.
 
 ## Next tasks
 

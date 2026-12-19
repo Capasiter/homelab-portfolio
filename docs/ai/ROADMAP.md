@@ -1,18 +1,10 @@
 # AI Roadmap — homelab-portfolio
 
-> **Purpose:** the ordered plan to take the project from "backups proven, narrative catching up"
-> to "recruiter-ready," with a **concrete evidence bar** for every step so "done" is never vibes.
->
-> **Target:** recruiter-ready **after 2027-01-01** (~5–6 weeks from 2026-10-25). No rush; accuracy first.
->
-> **Status:** FINAL (reconciled 2026-10-25). Part of the shared brain; read via `INDEX.md`.
->
-> **Rule:** a step is *done* only when its **evidence bar** is met (command + output + exit code, or
-> a merged green PR). Otherwise it is *in progress* or *blocked*.
+> **Updated 2026-12-19.** The original planning steps below retain their historical context. See [session state](SESSION_STATE.md) for recorded results and [the working queue](MORNING-QUEUE.md) for next actions.
 
----
+> **Original publication target:** after 2027-01-01. Mark a step complete only with recorded results or a merged PR and passing checks. A successful offline test establishes only what that test covers.
 
-## Phase 0 — Set up the brain + a clean checkout (this week)
+## Phase 0 — Original checkout plan (historical)
 *Unblocks speed; no live-infra changes.*
 
 | # | Step | Done = evidence |
@@ -22,7 +14,7 @@
 | 0.3 | Add Continue agents + one-line rule; verify Continue loads the brain | A Continue session reads `SESSION_STATE.md` before acting (Lee confirms) |
 | 0.4 | Decide junk file `scripts/def add_numbers(a, b):.py` + `scripts/__pycache__/` (delete / gitignore) | `git status` shows no junk; Lee approved each removal |
 
-## Phase 1 — Make the public narrative match the evidence (this week)
+## Phase 1 — Original documentation checklist (historical)
 *Lowest risk, highest credibility gain. No live-infra changes.*
 
 | # | Step | Done = evidence |
@@ -33,17 +25,10 @@
 | 1.4 | Commit narrative fixes to a branch → PR → (Lee's OK) merge | Merged PR with green CI; `origin/main` advances |
 
 ## Phase 2 — Alert delivery: "monitoring with teeth" (G1)
-*The first real build. Needs Lee's ntfy topic URL + approval for exactly one test.*
+The [alert delivery test](../../kubernetes/observability/README.md#alert-delivery-ntfy) confirmed external ntfy delivery. This was a single delivery path. Any repeat notification needs separate approval.
 
-| # | Step | Done = evidence |
-|---|---|---|
-| 2.1 | Draft the Alertmanager `route` + `receivers` (ntfy) as a manifest in the repo | Manifest present in repo; reviewed |
-| 2.2 | Apply (Lee's go) + confirm `get cm` / `get deploy` show the config | Live `kubectl get` shows the new route/receiver; exit 0 |
-| 2.3 | Fire exactly one test alert; confirm it lands in ntfy | One delivered notification (Lee confirms on phone) — **only after explicit approval** |
-| 2.4 | Document the alert path + the one test in the article | Article has an "alert delivery" section with the test as evidence |
-
-## Phase 3 — Full etcd restore drill (G2) — ✅ Complete 2026-11-26
-*The #1 SRE question. Completed in isolated Proxmox VM 404 with K3s v1.36.5+k3s1.*
+## Phase 3 — Isolated single-node etcd restore drill (G2) — ✅ Complete 2026-11-26
+*Completed in isolated Proxmox VM 404 with K3s v1.36.5+k3s1.*
 
 | # | Step | Done = evidence |
 |---|---|---|
@@ -53,18 +38,16 @@
 | 3.4 | Document the drill as a portfolio artifact | ✅ docs/etcd-restore-g2-evidence-2026-11-26.md |
 
 ## Phase 4 — PVC full-volume backup + restore (G3)
-*The biggest engineering build. Gate cleared by A1; needs Lee's "go."*
+The [December 10 restore drill](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) recovered both files into a fresh PVC. The verification pod checked SHA-256, UID, GID and mode. The [restore verifier](../application-restore-verifier.md) also has synthetic regression tests.
 
-The approval-gated live-check procedure **already exists** in `STORAGE-RECOVERY-PLAN.md` (§6b full-volume
-recovery, §3–5 cross-node checks). This phase funds the backup method it currently calls missing; the
-plan's approval model and abort conditions apply unchanged.
+The first unattended backup completed December 11. The source and archive share one physical Unraid system. These results establish recovery from an available archive. Unraid host loss and cross-node rescheduling remain untested.
 
-| # | Step | Done = evidence |
-|---|---|---|
-| 4.1 | Finalize the PVC backup/restore design against the real Unraid tier | Design doc references A1-verified paths; Lee approves |
-| 4.2 | Implement backup + a restore path (repo manifests + scripts) | Code + manifests in repo; CI green |
-| 4.3 | Prove it: back up `storage-demo-data`, restore to a fresh PVC, compare content | Byte-for-byte match (SHA + `cmp`) across the restore; exit codes captured |
-| 4.4 | Document it | Article has a "PVC full-volume backup/restore" section with the proof |
+| Step | Status |
+|---|---|
+| 4.1 Storage design | Implemented for the storage-demo NFS export |
+| 4.2 Backup and restore | Documented in the [storage demo](../../kubernetes/storage-demo/README.md) |
+| 4.3 Content validation | Hash and metadata comparisons passed. No separate bytewise cmp result claimed. |
+| 4.4 Publication | Repository evidence available. External publication remains subject to review. |
 
 ## Phase 5 — Polish + publish (after Phases 1–4 are reflected)
 | # | Step | Done = evidence |
@@ -81,16 +64,16 @@ plan's approval model and abort conditions apply unchanged.
 
 | # | Step | Done = evidence |
 |---|---|---|
-| 6.1 | Desktop model server: start with **one active model** (LM Studio; 2× RTX 3060 12 GB, 48 GB RAM); queue jobs; measure fit/speed/context/tool use before adding concurrency | Baseline recorded: model, task, tokens/sec, context used, pass/fail |
+| 6.1 | Desktop model server: start with **one active model** (LM Studio; 2× RTX 3060 12 GB, 64 GB installed RAM, approximately 62 GiB usable on 2026-12-19); queue jobs; measure fit/speed/context/tool use before adding concurrency | Baseline recorded: model, task, tokens/sec, context used, pass/fail |
 | 6.2 | Dedicated Linux agent VM **outside** K3s (same Proxmox host — documented, not host-level redundancy) | VM provisioned via the repo’s OpenTofu; the shared-host limit stated in its docs |
 | 6.3 | Evaluate **Hermes**: recurring health/capacity reports, backup-freshness checks, incident triage — scoped read-only tools | A sample report generated from read-only data; Lee reviews it |
 | 6.4 | Evaluate **Continue/OpenCode**: preparing Ansible/OpenTofu/K8s changes on a separate branch | A prepared change exists on a branch; Lee reviews the diff; no autonomous merge |
-| 6.5 | Evaluate **K8sGPT** with a supported local-model connection under read-only controls | ⚠ Initial diagnosis produced unsafe advice without a captured exit code; repeat scan exited 0 with no findings. A controlled diagnostic finding is still needed to meet the evidence bar |
+| 6.5 | Evaluate **K8sGPT** with a supported local-model connection under read-only controls | ⚠ [December 10 evaluation](k8sgpt-local-model-evaluation-2026-12-10.md) used Ollama on VM405. Initial diagnosis produced unsafe advice without a captured exit code; repeat scan exited 0 with no findings. A controlled diagnostic finding is still needed to meet the evidence bar |
 | 6.6 | **Prime Agent** — optional comparison on one longer investigation | A side-by-side note recorded |
 | 6.7 | Kubernetes capabilities: **Headlamp, Loki, cert-manager, NetworkPolicies** — each needs a deployment plan, access boundaries, and validation before being described as operational | ✅ Evaluation plan in `docs/ai/KUBERNETES-CAPABILITIES-EVALUATION.md`; per-capability validation remains pending |
 | 6.8 | Evaluate local-model code review on one bounded staged diff under human control | ✅ PR #91 review recorded in `docs/ai/local-ai-code-review-evaluation-2026-12-10.md`; 0/4 claimed bugs confirmed, one additional regression fixture added |
 
-## Sequencing rationale (why this order)
+## Original sequencing rationale (historical)
 1. **Brain + clean checkout first** — it makes every later step faster and stops the context-loss that caused the mess.
 2. **Narrative next** — it's the cheapest credibility win and is safe (no infra changes).
 3. **Alert delivery before the restore drills** — it's small, high-signal ("monitoring with teeth"), and unblocks the teaching layer.

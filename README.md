@@ -24,6 +24,8 @@ Kubernetes reported a successful rolling restart, but an HTTP request timed out 
 
 ## Recent work and evidence
 
+I tested two separate recovery paths. On November 26, I restored an etcd snapshot on an isolated VM and verified that the node reached Ready. On December 10, I restored application files into a fresh Kubernetes volume and checked their SHA-256 hashes, owner, group and permissions.
+
 | Project | What the test showed | Evidence |
 |---|---|---|
 | Application rollout | 148 successful requests and no observed failures during a protected rollout; a separate check recorded 120 successful requests and no failures. | [Kubernetes learning project](kubernetes/k8s-learning/README.md) |
