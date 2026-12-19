@@ -3,7 +3,9 @@
 > **Start here.** This index is the entry point for every AI tool (Bionic, Hermes, Continue) and every
 > human working in this repository. Read this first, then the document that matches what you're doing.
 >
-> **Last updated:** 2026-12-11 (America/Chicago) — scheduled backup, operating model, and overnight-AI evaluation recorded.
+> **Last updated:** 2026-12-19 (America/Chicago)
+>
+> Before using historical notes, record the checkout commit and any local edits. Match each claim to the environment and date of its evidence. For current status, start with [session state](SESSION_STATE.md). Keep [the archived handoff](HANDOFF.md) as history.
 >
 > **Rule:** state lives in the repo. A file here is the only context that is (a) readable by every tool,
 > (b) versioned, and (c) survives any one session dying.

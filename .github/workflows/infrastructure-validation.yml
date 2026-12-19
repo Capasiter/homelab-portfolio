@@ -24,7 +24,15 @@ jobs:
         run: jq --version
 
       - name: Check Bash syntax
-        run: bash -n scripts/k3s-health-check.sh scripts/pvc-status-validator.sh test-pvc-validator/test-runner.sh scripts/test-verify-app-restore.sh
+        shell: bash
+        run: |
+          bash -n ansible/roles/k3s_app_backup/files/k3s-app-backup.sh
+          bash -n ansible/roles/k3s_backup/files/k3s-backup.sh
+          bash -n scripts/g1-deploy-test.sh
+          bash -n scripts/k3s-health-check.sh
+          bash -n scripts/pvc-status-validator.sh
+          bash -n scripts/test-verify-app-restore.sh
+          bash -n test-pvc-validator/test-runner.sh
 
       - name: Run local PVC fixtures
         run: bash test-pvc-validator/test-runner.sh

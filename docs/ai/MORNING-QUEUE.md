@@ -2,7 +2,7 @@
 
 > **Purpose:** one place for what is done, what is next, and what Lee needs to decide. This is a queue, not a historical log.
 
-**Last updated:** 2026-12-18 — preserve published recovery evidence; review workstation integration and updated diagrams.
+**Last updated:** 2026-12-19 — review the portfolio changes against the published recovery evidence.
 
 ## Done this stretch
 
@@ -19,7 +19,7 @@
 
 ## Current next steps
 
-1. Review the employer-facing integration diff, diagram rendering and CI; merge only with human approval.
+1. Preserve local edits and compare the portfolio diff with the pinned baseline. Check diagram rendering, the two recovery reports and CI results separately. Record which checks ran locally and which ran on GitHub. Merge only with human approval.
 2. Prepare a plan-only AWS S3 offsite-backup milestone with OpenTofu, least privilege, blocked public access, encryption, lifecycle controls, restore validation, and a budget alert.
 3. Implement the reviewed AWS design later as a separate milestone with an explicit no-apply gate.
 
