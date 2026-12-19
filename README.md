@@ -12,7 +12,7 @@ Three production K3s virtual machines run on one Proxmox host. A separate dispos
 
 ![Current architecture: GitHub validation, Proxmox with three K3s servers plus isolated restore and local inference VMs, monitoring, Argo CD, and Unraid storage.](diagrams/portfolio-architecture.svg)
 
-[Engineering workflow](diagrams/engineering-workflow.svg) · [Backup and recovery architecture](diagrams/recovery-architecture.svg) · [Roadmap diagram](diagrams/future-architecture.svg)
+[Detailed network and Kubernetes topology](diagrams/network-topology.svg) · [Engineering workflow](diagrams/engineering-workflow.svg) · [Backup and recovery architecture](diagrams/recovery-architecture.svg) · [Roadmap diagram](diagrams/future-architecture.svg)
 
 GitHub Actions validates repository changes; it does not deploy to the live lab. The diagrams describe documented architecture and intended workflows, not current machine availability.
 
