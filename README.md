@@ -1,77 +1,64 @@
-# Homelab Infrastructure Portfolio
+# Linux infrastructure and Kubernetes operations
 
-I’m **Lee Austin**. I build, operate, and improve infrastructure, then document what the evidence proves. This lab is where I practice Linux administration, automation, Kubernetes operations, monitoring, and recovery.
+**Lee Austin** · [Résumé](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf) · [LinkedIn](https://www.linkedin.com/in/leeaustinmn/) · [Releases](https://github.com/Capasiter/homelab-portfolio/releases)
 
-[Résumé](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf) · [GitHub](https://github.com/Capasiter) · [LinkedIn](https://www.linkedin.com/in/leeaustinmn/) · [Latest release: v0.10.0](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0)
+I built a three-server Kubernetes lab on a single Proxmox host. My main test is whether someone can still use an application while I change the system beneath it. I check that from outside the cluster, then trace failures through the ingress, service and pods.
 
-[![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
+[![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
-## The lab
+## How the lab works
 
-Three production K3s virtual machines run on one Proxmox host. A separate disposable VM is used for isolated etcd restore validation, and VM405 has been used as a local Ollama endpoint for AI-assisted experiments. OpenTofu provisions infrastructure; Ansible configures Linux and K3s.
+OpenTofu creates the Ubuntu VMs. Ansible configures Linux and joins all three servers to a K3s cluster. Each runs a control plane and holds an embedded etcd member. A virtual IP gives administrators one Kubernetes API endpoint even when ownership moves between servers.
 
-![Current architecture: GitHub validation, Proxmox with three K3s servers plus isolated restore and local inference VMs, monitoring, Argo CD, and Unraid storage.](diagrams/portfolio-architecture.svg)
+Applications take a different path. Traefik routes incoming requests to ready backends. The storage demo mounts an NFS volume on Unraid, so replacing a pod and recovering its files are two separate tests.
 
-[Detailed network and Kubernetes topology](diagrams/network-topology.svg) · [Engineering workflow](diagrams/engineering-workflow.svg) · [Backup and recovery architecture](diagrams/recovery-architecture.svg) · [Roadmap diagram](diagrams/future-architecture.svg)
+![Lab architecture showing the client request path, Kubernetes API, three K3s servers on one physical host, and separate cluster and file recovery paths.](diagrams/lab-overview.svg)
 
-GitHub Actions validates repository changes; it does not deploy to the live lab. The diagrams describe documented architecture and intended workflows, not current machine availability.
+[Network topology](diagrams/network-topology.svg) · [Management and CI](diagrams/portfolio-architecture.svg) · [Backup and restore paths](diagrams/recovery-architecture.svg)
 
-## What a successful rollout missed
+## A rollout succeeded. A user request timed out.
 
-Kubernetes reported a successful rolling restart, but an HTTP request timed out during the test. I added an HTTP readiness probe, set `maxUnavailable: 0` to preserve available replicas, and added a 10-second shutdown delay to give Traefik time to stop routing new requests to terminating pods. In the protected rollout test, **148 requests succeeded with zero observed failures**, and all three replicas were Ready.
+Kubernetes reported that a rolling restart had completed successfully. My HTTP test through Traefik caught a request timing out after **2,002 ms**. The original deployment had no readiness probe, so a running container could receive traffic before it could answer a request.
 
-[Read the investigation and test results](kubernetes/k8s-learning/README.md)
+I added an HTTP readiness check and a five-second stability window. I set `maxUnavailable: 0` explicitly and delayed shutdown by ten seconds to let routing updates propagate. I kept an external request loop running during the next rollout.
 
-## Recent work and evidence
+**148 of 148 requests succeeded.** A second run passed **120 of 120**. I changed several controls together, so these tests establish how the combined configuration behaved. They don’t isolate the original cause.
 
-I tested two separate recovery paths. On November 26, I restored an etcd snapshot on an isolated VM and verified that the node reached Ready. On December 10, I restored application files into a fresh Kubernetes volume and checked their SHA-256 hashes, owner, group and permissions.
+[Read the investigation](kubernetes/k8s-learning/README.md) · [Inspect the deployment](kubernetes/k8s-learning/web-demo.yaml)
 
-| Project | What the test showed | Evidence |
-|---|---|---|
-| Application rollout | 148 successful requests and no observed failures during a protected rollout; a separate check recorded 120 successful requests and no failures. | [Kubernetes learning project](kubernetes/k8s-learning/README.md) |
-| Kubernetes API failover | The API address moved from server 02 to server 03 after its owner pod was removed; no failed probes were recorded and all nodes returned Ready. | [API failover test](ansible/docs/k3s-api-vip-validation.md) |
-| etcd recovery | An isolated G2 restore-validation drill passed in VM 404 on 2026-11-26. This validates the recovery procedure in that test environment, not production failover. | [G2 evidence](docs/etcd-restore-g2-evidence-2026-11-26.md) |
-| Application data backup | Daily full-volume backups of the `storage-demo` NFS export run from VM401. A restored archive passed file-hash, ownership, and permission checks in a fresh PVC. The first unattended scheduled backup completed successfully on December 11, 2026; its checksum and independent artifact verification passed. | [Storage demo](kubernetes/storage-demo/README.md) · [v0.10.0 release](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0) |
-| Local AI operations | VM405 has run Ollama with a local Qwen model; the Omarchy laptop verified direct inference and short Hermes/OpenCode tasks with paid fallback disabled. This demonstrates local connectivity and bounded coding trials, not reliable autonomous operations. | [Local AI workflow](docs/local-ai-workflow.md) · [Connection notes](docs/local-ai-connection.md) |
-| Omarchy workstation | Desktop local-model integration and repository reconciliation; archive extraction and Git integrity checks reported locally, with full workstation recovery still pending. | [Workstation integration](docs/ai/OMARCHY-WORKSTATION.md) |
-| GitOps drift | Argo CD detected replica-count drift; manual reconciliation returned the app to Synced, Healthy, and 3/3 available replicas. | [Argo CD validation](kubernetes/argocd/README.md) |
-| Monitoring | The Prometheus, Grafana and Alertmanager stack supported a controlled test. An alert was observed firing and recovering, with external ntfy delivery confirmed. | [Monitoring validation](kubernetes/observability/README.md#alert-delivery-ntfy) |
+## Selected engineering work
 
-## Limits and current recovery gaps
+| Question | What I tested | Evidence |
+| --- | --- | --- |
+| Would a second Ansible run change a healthy cluster? | Re-ran the full cluster playbook. All three servers reported `changed=0`. | [Deployment log](ansible/docs/k3s-cluster-validation.md) |
+| Could the Kubernetes API move between servers? | Removed the pod holding the virtual IP. The address moved to another server. The probe recorded no failures, but lacked a timeout to bound the interruption. | [Failover test](ansible/docs/k3s-api-vip-validation.md) |
+| Could I recover cluster state? | Restored an etcd snapshot into an isolated VM. The API answered health checks, the node reached Ready and two namespaces were present. | [Restore record](docs/etcd-restore-g2-evidence-2026-11-26.md) |
+| Could an application read its recovered files? | Restored a full archive into a fresh persistent volume. A read-only pod verified both files, including contents, ownership and permissions. | [Volume recovery](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) |
+| Would GitOps detect an unexpected change? | Changed the replica count outside Git. Argo CD detected drift. Manual reconciliation returned the app to three available replicas. | [Before and after](kubernetes/argocd/README.md) |
+| Would a service failure reach an operator? | Observed a controlled alert fire and recover. Confirmed a notification on the phone during a separate delivery test. | [Monitoring and alerts](kubernetes/observability/README.md) |
 
-- The three production K3s VMs share one physical Proxmox host; this lab does not demonstrate physical-host resilience.
-- VM 404 is a disposable validation environment, not a production cluster member.
-- The etcd G2 restore-validation drill passed in isolation. Production failover and full disaster recovery are not claimed.
-- Application data and its backups are on the same Unraid system. They do not protect against losing that system.
-- A fresh-PVC restore passed with pod-level checksum, ownership, and permission verification. Recovery after loss of the Unraid system and cross-node application rescheduling with retained data remain untested.
-- Full workstation reconstruction on a separate target has not been validated; AWS offsite protection remains planned.
-- Argo CD reconciliation is manual; automatic self-heal and pruning are disabled.
+## Run a check locally
 
-## Explore the project
+From the repository root with Python 3.10 or newer, run this offline test. It needs no cluster, credentials or model server.
 
-| Topic | Start here |
-|---|---|
-| Virtual machines and private network | [OpenTofu](proxmox/opentofu/) |
-| Linux and Kubernetes configuration | [Ansible](ansible/) |
-| Application deployment and rollout testing | [Kubernetes learning project](kubernetes/k8s-learning/README.md) |
-| Persistent application data and backups | [Storage demo](kubernetes/storage-demo/README.md) |
-| Monitoring and alerts | [Observability](kubernetes/observability/README.md) |
-| Git-based application delivery | [Argo CD](kubernetes/argocd/README.md) |
-| Offline AI triage | [Replay eight rules against 928 synthetic Kubernetes cases](labs/diagnostics/README.md) |
-| Repository validation | [GitHub Actions workflow](.github/workflows/infrastructure-validation.yml) |
-| Evidence flow and AI boundaries | [Portfolio operating model](docs/operating-model.md) |
-| Linux workstation and local AI review | [Omarchy integration](docs/ai/OMARCHY-WORKSTATION.md) |
-| Milestone history | [Changelog](CHANGELOG.md) |
-| Proposed future work | [Project roadmap](docs/roadmap.md) |
+```sh
+python3 -IB labs/diagnostics/check.py
+```
 
-## How I work
+The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
 
-I validate changes, review the evidence, and use pull requests and CI before merging. Agents can help gather evidence and prepare suggestions; infrastructure changes remain human-reviewed. Credentials and private access files stay out of Git.
+For a second exercise, run the [application restore verifier](docs/application-restore-verifier.md) against local fixtures with `bash scripts/test-verify-app-restore.sh` on Linux.
 
-## About Lee
+## What the tests leave open
 
-I’m moving into Linux systems, infrastructure support, and cloud operations after working in manufacturing, field service, and paid computer repair. I learn by building systems, testing them, troubleshooting failures, and documenting the results.
+The three K3s servers share **one physical host**. Losing that host is a different failure from losing one VM. Application data and its archives also share one Unraid system. The restore drills depended on the backup storage remaining available.
 
-**Roles I’m pursuing:** Linux / Infrastructure Support · Systems Administration · Cloud Operations · Junior DevOps
+[Next tests and acceptance criteria](docs/roadmap.md)
 
-[Résumé](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf) · [LinkedIn](https://www.linkedin.com/in/leeaustinmn/) · [GitHub](https://github.com/Capasiter)
+## Explore the repository
+
+- **Provision and configure** — [OpenTofu modules and environments](proxmox/opentofu/README.md) and [Ansible roles and playbooks](ansible/README.md).
+- **Verify recovery** — [Backup inventory](docs/backup-evidence-collector.md), [archive validation](docs/backup-artifact-validator.md) and [workstation recovery results](docs/ai/OMARCHY-WORKSTATION.md#encrypted-backup-check).
+- **Review changes** — [GitHub Actions](.github/workflows/infrastructure-validation.yml) checks code and fixtures without deploying to the lab. The [engineering notes](docs/ai/INDEX.md) cover local model evaluations and review decisions.
+
+My background is in manufacturing, field service and computer repair. I’m pursuing Linux support, systems administration and infrastructure operations roles.

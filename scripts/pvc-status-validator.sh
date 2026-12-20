@@ -47,12 +47,14 @@ while IFS= read -r pvc; do
     failures+=("invalid PVC entry")
     continue
   fi
+  if ! jq -e '[.metadata.namespace, .metadata.name] | all(type == "string" and length > 0 and (test("[[:space:][:cntrl:]]") | not))' >/dev/null 2>&1 <<<"$pvc"; then
+    failures+=("invalid PVC identity (namespace/name required)")
+    continue
+  fi
   namespace=$(jq -r '.metadata.namespace // empty' <<<"$pvc")
   name=$(jq -r '.metadata.name // empty' <<<"$pvc")
   phase=$(jq -r '.status.phase // empty' <<<"$pvc")
-  if [[ -z "$namespace" || -z "$name" ]]; then
-    failures+=("invalid PVC identity (namespace/name required)")
-  elif [[ "$phase" != "Bound" ]]; then
+  if ! jq -e '.status.phase == "Bound"' >/dev/null <<<"$pvc"; then
     failures+=("$namespace/$name (${phase:-missing phase})")
   fi
 done < <(jq -c '.items[]' <<<"$json")

@@ -6,13 +6,13 @@ Reusable OpenTofu module for cloning and configuring Ubuntu cloud-init virtual m
 
 - Performs a full clone from an existing Proxmox VM template
 - Configures CPU, memory, and operating-system disk resources
-- Enables the QEMU guest agent
+- Enables QEMU guest-agent integration by default. The [restore lab](../../environments/restore-lab/) disables it.
 - Creates a non-root cloud-init administrative account
 - Installs one or more SSH public keys
 - Supports DHCP or static IPv4 configuration
 - Assigns a deterministic MAC address
 - Starts the VM automatically and enables startup on host boot
-- Reports guest IP and MAC addresses through OpenTofu outputs
+- Exports `vm_id`, `vm_name` and `node_name` through [outputs.tf](outputs.tf). The [runtime checks](../../docs/k3s-live-validation.md#runtime-validation) used the guest agent to verify actual IP and MAC addresses.
 
 ## Requirements
 
@@ -25,6 +25,8 @@ Reusable OpenTofu module for cloning and configuring Ubuntu cloud-init virtual m
 The module clones an existing template. It does not create or prepare the source template.
 
 ## Example
+
+This example uses the first K3s node’s identity. Check for an existing VM and MAC reservation before reuse. The [cluster environment](../../environments/k3s/) sets its own compute and startup values.
 
 ```hcl
 module "ubuntu_vm" {
@@ -47,7 +49,7 @@ module "ubuntu_vm" {
     trimspace(file(pathexpand("~/.ssh/homelab_ansible_ed25519.pub")))
   ]
 
-  bridge      = "vmbr0"
+  bridge      = "vmbr1"
   mac_address = "02:00:00:00:04:01"
 }
 ```

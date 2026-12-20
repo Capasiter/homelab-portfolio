@@ -19,9 +19,9 @@
 
 This proves the isolated etcd restore path and basic control-plane recovery. It does not prove application-volume recovery, production-cluster health, multi-node rejoin, or live VIP failover.
 
-## Next step
+## Follow-up
 
-Proceed to one read-only K8sGPT evaluation against the isolated restored cluster. Do not permit autonomous live-cluster changes.
+The [December 10 K8sGPT evaluation](ai/k8sgpt-local-model-evaluation-2026-12-10.md) records the subsequent read-only investigation and its limits.
 
 ## Evidence record format
 

@@ -2,7 +2,7 @@
 
 This OpenTofu environment provisions three Ubuntu 24.04 virtual machines for a redundant K3s control plane on one physical Proxmox host.
 
-> **Current status:** The K3s control plane is operational. Its API is available through kube-vip at `10.20.0.110`.
+> The [API failover test](../../../../ansible/docs/k3s-api-vip-validation.md) records what happened when the virtual IP moved between servers. All three VMs share the same physical host.
 
 OpenTofu manages the virtual-machine lifecycle. OPNsense provides isolated routing, DHCP, DNS forwarding, and outbound NAT. Ansible manages the Linux baseline, K3s control plane, API VIP, and backup configuration. The monitoring stack is deployed with Helm, and Argo CD manages WebDemo with manual sync.
 
@@ -37,7 +37,7 @@ OPNsense connects the two virtual networks:
 - DHCP and DNS services for the isolated lab
 - Outbound NAT for updates and package installation
 
-The K3s VMs attach only to `vmbr1`. Traffic between the VMs remains inside Proxmox and does not require a physical uplink on the lab bridge.
+The [example](terraform.tfvars.example) explicitly assigns `vmbr1` to the three nodes. Omitting this setting selects `vmbr0` in [variables.tf](variables.tf). Traffic between the VMs remains inside Proxmox and does not require a physical uplink on the lab bridge.
 
 ## Managed Nodes
 
@@ -97,11 +97,11 @@ OPNsense configuration exports and API-token secrets are sensitive and must neve
 From `proxmox/opentofu/environments/k3s`, copy the sanitized example and protect the local configuration:
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars
+cp -n terraform.tfvars.example terraform.tfvars
 chmod 600 terraform.tfvars
 ```
 
-Update the local file with environment-specific values. Real `terraform.tfvars` files are ignored by Git.
+The copy command preserves any existing file. Confirm the intended bridge, template and storage before provisioning. The example disables certificate verification. Configure trust in the Proxmox certificate and set `proxmox_insecure = false` to verify the endpoint. Real `terraform.tfvars` files are ignored by Git.
 
 Initialize and validate:
 
@@ -161,6 +161,6 @@ Implementation and validation evidence are documented in [K3s Node Bootstrap Liv
 - Serial-console access remains available for recovery
 - A final full plan verifies that targeted recovery work introduced no drift
 
-## Current Follow-up
+## Later milestones
 
-The original v0.4 deployment plan is complete. The API VIP, monitoring, off-server etcd backups, and manual Argo CD application delivery are documented in the portfolio README. Remaining work includes a passing isolated etcd restore, shared persistent storage and volume recovery, and broader failure testing.
+The [isolated restore drill](../../../../docs/etcd-restore-g2-evidence-2026-11-26.md) verified the Kubernetes API on a disposable VM. A separate [application restore](../../../../kubernetes/storage-demo/README.md) verified file contents and permissions in a fresh persistent volume. Neither exercise tested loss of the physical host.

@@ -1,6 +1,6 @@
-# G3 — PVC Full-Volume Backup & Restore (Design)
+# Application volume recovery design (historical)
 
-Status: **Design for human review.** This is planning only. No commands were run, no live system was queried, and nothing was changed while writing it. It funds the gap named in `STORAGE-RECOVERY-PLAN.md` §6b ("a full-volume recovery cannot be tested until a human-approved full-volume backup method exists and has produced a verified artifact").
+> This original proposal considered archiving directly on Unraid. The [implemented role](../ansible/roles/k3s_app_backup/) runs on the backup client using NFS mounts. Use the [December restore and scheduled backup results](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) for completed work and the [current roadmap](roadmap.md) for remaining tests. The procedures below describe the original design.
 
 Evidence rule: every fact cited below is either (a) a file already in this repository, or (b) a historical record in `kubernetes/storage-demo/README.md` / `docs/portfolio-history-through-v0.7.md`. Nothing here is a live check. Before any live step, a human confirms the current state matches the prerequisites.
 
@@ -112,7 +112,7 @@ G3 is **done** when, in an authorized window with a human approving each gated s
 - An evidence-log row per step is captured (template in `STORAGE-RECOVERY-PLAN.md` §8): command, digest/exit, node, pod, approver + time.
 - The method + the proof are documented in `kubernetes/storage-demo/README.md` (or a sibling) so the public narrative can cite it.
 
-Until then, G3 is **in progress / blocked on approval**, not done.
+For the implemented acceptance checks, see the [restore verifier](application-restore-verifier.md).
 
 ## 6. Build plan (the work items, sequenced)
 

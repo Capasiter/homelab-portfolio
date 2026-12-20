@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 498" width="1000" height="498" role="img" aria-labelledby="title desc">
+<title id="title">Web rollout and readiness</title><desc id="desc">The ingress references Service port 80, which targets named port http on 8080. The kubelet probes the pod. Readiness, availability and termination use different controls.</desc>
+<style>text {font-family:"DejaVu Sans",Arial,sans-serif;}</style>
+<rect width="1000" height="498" rx="20" fill="#f3f7fb"/>
+<text x="30" y="49" font-size="29" font-weight="700" fill="#102942" text-anchor="start">What happens during a rolling restart?</text>
+<text x="30" y="81" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">Current web-demo manifest    /    Three replicas    /    One extra pod allowed</text>
+<rect x="30" y="110" width="248" height="97" rx="12" fill="white" stroke="#a2bbd5" stroke-width="1.5"/>
+<text x="48" y="149" font-size="22" font-weight="700" fill="#102942" text-anchor="start">Traefik</text>
+<text x="48" y="181" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">HTTP ingress</text>
+<rect x="340" y="110" width="298" height="97" rx="12" fill="white" stroke="#a2bbd5" stroke-width="1.5"/>
+<text x="358" y="149" font-size="22" font-weight="700" fill="#102942" text-anchor="start">Service definition</text>
+<text x="358" y="181" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">Port 80 → target http</text>
+<rect x="700" y="110" width="270" height="97" rx="12" fill="white" stroke="#a2bbd5" stroke-width="1.5"/>
+<text x="718" y="149" font-size="22" font-weight="700" fill="#102942" text-anchor="start">Ready pod</text>
+<text x="718" y="181" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">whoami on 8080</text>
+<path d="M279 158 L332 158" stroke="#185ca8" stroke-width="2.5"/><path d="M339 158 l-10 6 l0 -12Z" fill="#185ca8"/>
+<path d="M639 158 L692 158" stroke="#185ca8" stroke-width="2.5"/><path d="M699 158 l-10 6 l0 -12Z" fill="#185ca8"/>
+<rect x="700" y="247" width="270" height="54" rx="12" fill="#ddf3ed" stroke="#7dbfb0" stroke-width="1.5"/>
+<text x="835" y="281" font-size="19" font-weight="700" fill="#006c60" text-anchor="middle">Kubelet  GET / :8080</text>
+<path d="M835 246 L835 215" stroke="#006c60" stroke-width="2.5"/><path d="M835 208 l-6 10 l12 0Z" fill="#006c60"/>
+<text x="30" y="251" font-size="21" font-weight="700" fill="#185ca8" text-anchor="start">The client tests the whole route.</text>
+<text x="30" y="282" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">The readiness check tests the container directly.</text>
+<rect x="30" y="334" width="300" height="140" rx="12" fill="white" stroke="#cedce9" stroke-width="1.5"/>
+<text x="46" y="363" font-size="15" font-weight="700" fill="#006c60" text-anchor="start">01   READINESS</text>
+<text x="46" y="398" font-size="20" font-weight="700" fill="#102942" text-anchor="start">Probe every 2 s</text>
+<text x="46" y="431" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">A passing probe allows</text>
+<text x="46" y="455" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">the pod to serve traffic.</text>
+<rect x="350" y="334" width="300" height="140" rx="12" fill="white" stroke="#cedce9" stroke-width="1.5"/>
+<text x="366" y="363" font-size="15" font-weight="700" fill="#185ca8" text-anchor="start">02   AVAILABILITY</text>
+<text x="366" y="398" font-size="20" font-weight="700" fill="#102942" text-anchor="start">Stay Ready for 5 s</text>
+<text x="366" y="431" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">Only then does it count</text>
+<text x="366" y="455" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">as available for rollout.</text>
+<rect x="670" y="334" width="300" height="140" rx="12" fill="white" stroke="#cedce9" stroke-width="1.5"/>
+<text x="686" y="363" font-size="15" font-weight="700" fill="#97440c" text-anchor="start">03   TERMINATION</text>
+<text x="686" y="398" font-size="20" font-weight="700" fill="#102942" text-anchor="start">Wait 10 s in preStop</text>
+<text x="686" y="431" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">Routing updates have</text>
+<text x="686" y="455" font-size="18" font-weight="400" fill="#3f566d" text-anchor="start">time to reach Traefik.</text>
+</svg>

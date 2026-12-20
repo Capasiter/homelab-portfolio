@@ -1,5 +1,7 @@
 # K3s Node Bootstrap Live Validation
 
+> Historical record. Results and limitations describe this stage of the build. See the [Ansible overview](../README.md) for subsequent validation and recovery evidence.
+
 - **Validation date:** July 25, 2026
 - **Environment:** Isolated K3s infrastructure
 - **Result:** Passed

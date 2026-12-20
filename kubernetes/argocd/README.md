@@ -52,4 +52,4 @@ Compare the Application's Sync Status and Health Status with the Deployment's de
 Automatic self-healing and continuous HTTP availability were not tested.
 Argo CD was bootstrapped manually and does not manage its own installation.
 The cluster runs on one physical Proxmox host.
-The incomplete isolated restore drill remains a separate milestone.
+A separate [isolated restore drill](../../docs/etcd-restore-g2-evidence-2026-11-26.md) recovered a single control-plane server.

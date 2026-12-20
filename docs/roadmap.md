@@ -1,34 +1,24 @@
-# Project Roadmap
+# Infrastructure validation roadmap
 
-This page tracks work to evaluate or complete. Proposed items are not descriptions of deployed infrastructure. Update their status only when supported by new evidence.
+The [portfolio](../README.md) links to completed tests. These are the open questions I would tackle next.
 
-## Recovery and storage
+## Recovery priorities
 
-- Completed the [first scheduled VM401 application backup](../kubernetes/storage-demo/README.md#first-scheduled-full-volume-backup-2026-12-11-cst). The timer fired automatically, the service exited 0, the artifact checksum passed, the independent verifier passed, and three rolling backups were retained.
-- Completed the [full-volume restore drill](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst). A read-only pod verified both files on a fresh PVC.
-- Test whether the application can reschedule to another K3s node while retaining access to its data.
-- Design AWS S3 as an independent backup destination: least-privilege access, encryption, blocked public access, retention and lifecycle controls, cost estimate and budget alert. Review the plan before creating resources; prove restore from an off-system copy before marking complete.
-- Verify workstation archives against preserved logs, then perform a separate-target reconstruction and repeatable failure-case checks. A locally reported archive extraction is not full workstation recovery.
-- Keep etcd recovery validation separate from application-volume recovery. The isolated G2 etcd restore-validation drill passed on 2026-11-26; production failover was not tested.
+| Question | Evidence needed to close it |
+| --- | --- |
+| Which VMs can I recover? | Match the guest inventory to the latest successful backup for each VM. Restore a selected guest on an isolated network and verify the services it provides. |
+| Can I recover without the original desktop? | Retrieve the recovery key independently, restore onto a second trusted machine, check repository integrity and run the tools without resuming queued work. |
+| Would the application survive a node change? | Reschedule the storage demo onto another node in a controlled test. Verify the mount, file hashes, ownership and permissions from the replacement pod. |
+| What if the storage server fails? | Recover a separate encrypted copy without access to the original storage server. Record elapsed time, missing dependencies and verifier results. |
 
-## Operations and observability
+These exercises extend the [single-node etcd restore](etcd-restore-g2-evidence-2026-11-26.md), [application volume test](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) and [workstation archive checks](ai/OMARCHY-WORKSTATION.md).
 
-- Evaluate redundant alert delivery, acknowledgement, and escalation.
-- Consider Loki for centralized log search and NetworkPolicies for workload isolation; prepare and validate a deployment plan before describing either as operational.
-- Keep controlled failure exercises scoped and record their limits.
+## Operations
 
-## Workstation integration and local AI assistance
+- **Alert quality.** Compare firing alerts with notification attempts and failures. Check grouping and repeat intervals before changing routes. Verify one approved critical test end to end.
+- **API availability.** Repeat the [virtual IP failover exercise](../ansible/docs/k3s-api-vip-validation.md) with bounded request timeouts and timestamped probes. Record the longest observed interruption.
+- **Diagnostic accuracy.** Compare a controlled Kubernetes fault with the diagnostic tool’s conclusion and the operator’s findings. Keep live evidence separate from [synthetic rule tests](../labs/diagnostics/README.md).
 
-- Review the [Omarchy integration record](ai/OMARCHY-WORKSTATION.md), reconcile isolated worktrees without losing local changes, and keep private control-center work separate.
-- Complete a controlled diagnostic finding for K8sGPT and verify review-run failure handling separately from backup-validator fixtures.
+## Longer-term options
 
-- Compare Hermes, Continue or OpenCode, K8sGPT, and local models on bounded tasks such as evidence collection, backup review, and small code changes.
-- Record accuracy, evidence quality, tool use, speed, and human intervention.
-- Keep agents read-only for live infrastructure. They may prepare findings and proposed code on a separate branch; a human reviews changes and deployment plans.
-- Verify local model connectivity and tool support before relying on an agent for diagnosis.
-
-## Working boundaries
-
-- Do not place credentials, private keys, Kubernetes access files, or live infrastructure state in Git or public CI.
-- Keep production deployment separate from repository validation.
-- Describe a capability as complete only after its stated success criteria have been observed and recorded.
+Independent object storage, centralized log search and workload network policies are design options. Each needs a cost or operational impact assessment, a rollback plan and an acceptance test before deployment.

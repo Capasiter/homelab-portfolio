@@ -21,7 +21,7 @@ Prefer existing local fixtures and isolated tests. Live cluster work is paused. 
 
 Secrets protocol: never ask Lee to paste, dictate, save, or print a credential. When a password or passphrase prompt appears, stop and tell Lee exactly which prompt is waiting; Lee types it at the keyboard.
 
-No ntfy or Alertmanager changes until Lee supplies the exact topic URL and approves exactly one test.
+Keep private webhook values outside the repository. Obtain approval before changing live alert routes or sending a single test.
 
 Preserve existing SSH behavior, guarded PVC retrieval, and the final RESULT handling; do not introduce a top-level return. Resolve script paths using BASH_SOURCE and an absolute directory.
 
