@@ -2,9 +2,11 @@
 
 This environment creates a disposable single-node VM for validating K3s embedded-etcd restore procedures. It is intentionally separate from the production K3s control plane.
 
+The [November 26 drill](../../../../docs/etcd-restore-g2-evidence-2026-11-26.md) returned a Ready single node and a healthy API. This experiment covered cluster state. [Application data recovery](../../../../kubernetes/storage-demo/README.md) required a separate test.
+
 ## Safety Boundary
 
-- Uses VM ID 404, which was verified unused before this environment was added.
+- Defaults to VM ID 404. Check current ownership of the ID and MAC address before any new deployment.
 - Clones the sanitized Ubuntu 24.04 template (9100).
 - Defaults to vmbr0 only as a temporary staging bridge; it must never use the production vmbr1 bridge.
 - Keeps its NIC disconnected by default.
@@ -19,12 +21,11 @@ This environment creates a disposable single-node VM for validating K3s embedded
 
 The staging phase is intentionally not a restore. The restore begins only after the NIC is disconnected and the production snapshot and token have been copied locally.
 
-## Validation Commands
+## Configuration checks from the repository root
 
 ~~~bash
 tofu -chdir=proxmox/opentofu/environments/restore-lab init -backend=false
 tofu -chdir=proxmox/opentofu/environments/restore-lab validate
-tofu -chdir=proxmox/opentofu/environments/restore-lab plan
 ~~~
 
-The initial configuration remains safe to review because the default network state is disconnected. Creating the VM still requires an explicit reviewed apply.
+For live work, review the full authenticated plan and confirm the target VM and network state before applying. The `restore_lab_network_disconnected` output echoes the requested input. Independently verify isolation in Proxmox before restoring cluster state.

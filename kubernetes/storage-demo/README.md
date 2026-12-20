@@ -1,5 +1,9 @@
 # Unraid-backed storage demo
 
+The demo tested three separate outcomes. A second node could read the file, an isolated restore reproduced both files and their metadata, and the nightly timer produced a verified archive. The data and backup still share a physical host.
+
+[Fresh PVC restore](#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) | [First scheduled backup](#first-scheduled-full-volume-backup-2026-12-11-cst) | [Backup implementation](../../ansible/roles/k3s_app_backup/files/k3s-app-backup.sh)
+
 ## Configuration
 
 - Static NFS PV: storage-demo-nfs; PVC: storage-demo-data.
@@ -63,8 +67,7 @@ with an overwrite guard and without removing the original.
 The restored file passed SHA-256 verification, and cmp confirmed that
 original and restored contents match.
 
-Scope: one test file restored under a new name. Full-volume recovery,
-data-loss recovery, automated backups and retention remain untested.
+This October exercise restored one file under a new name. The later tests below cover full-volume recovery, scheduled backups and retention.
 Application data and this backup reside on the same Unraid host;
 this is not protection against loss of that host.
 

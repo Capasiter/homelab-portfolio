@@ -14,6 +14,10 @@ expect_success empty "$validator" "$fixtures/empty.json"
 expect_failure pending "$validator" "$fixtures/pending.json"
 expect_failure missing-phase "$validator" "$fixtures/missing-phase.json"
 expect_failure missing-identity "$validator" "$fixtures/missing-identity.json"
+expect_failure nonstring-name "$validator" - <<<'{"items":[{"metadata":{"name":7,"namespace":"test"},"status":{"phase":"Bound"}}]}'
+expect_failure blank-namespace "$validator" - <<<'{"items":[{"metadata":{"name":"data","namespace":" "},"status":{"phase":"Bound"}}]}'
+expect_failure phase-newline "$validator" - <<<'{"items":[{"metadata":{"name":"data","namespace":"test"},"status":{"phase":"Bound\n"}}]}'
+expect_failure name-newline "$validator" - <<<'{"items":[{"metadata":{"name":"data\n","namespace":"test"},"status":{"phase":"Bound"}}]}'
 expect_failure malformed "$validator" "$fixtures/malformed.json"
 expect_failure missing-structure "$validator" "$fixtures/missing-structure.json"
 expect_failure multiple-documents bash -c "cat '$fixtures/bound.json' '$fixtures/empty.json' | '$validator' -"

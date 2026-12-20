@@ -1,10 +1,10 @@
 # Session state
 
-**Last updated:** 2026-12-19 (America/Chicago)
+**Last updated:** 2026-12-20 (America/Chicago)
 
 ## Current state
 
-- `CI` G1 alert delivery is complete.
+- `DOC` A controlled G1 notification reached the phone. Public receiver examples use placeholders. Current delivery requires separate verification.
 - `DOC` G2 isolated etcd restore passed in VM 404 on 2026-11-26. The last recorded state on December 11 had K3s stopped and the NIC connected; current live state is unverified.
 - `CI` G3 full-volume application backup is implemented. PR #90 records a successful restore into a fresh PVC with pod-level checksum, UID, GID, and mode verification.
 - `CI` PR #91 adds a repeatable read-only application restore verifier with eight fixture outcomes.
@@ -16,8 +16,8 @@
 - `DOC` Live application data and current backup copies still share one physical Unraid system.
 
 - `DOC` The operating model was published in PR #94.
-- `REPORTED` Local Omarchy review and archive drill results are recorded in [the workstation integration note](OMARCHY-WORKSTATION.md); original logs and full reconstruction are not independently verified.
-- `DOC` The reviewed portfolio diagrams distinguish documented milestones from planned and unverified capabilities. No new live checks were run for this update.
+- `CI` PR #98 added the [offline diagnostics replay](../../labs/diagnostics/README.md). The 928 cases test reviewed rules against synthetic inputs.
+- `DOC` The [December 20 workstation check](OMARCHY-WORKSTATION.md#encrypted-backup-check) records a scheduled encrypted export, an isolated restore and a manual follow-up. Independent workstation recovery remains untested.
 
 ## Recovery limits
 
@@ -25,9 +25,7 @@ The [single-node etcd drill](../etcd-restore-g2-evidence-2026-11-26.md) did not 
 
 ## Next tasks
 
-1. Review the portfolio integration PR and its checks; preserve the original workstation checkouts until reconciliation is verified.
-2. Design the cost-controlled AWS S3 offsite-backup milestone. Do not create cloud resources before Lee reviews the OpenTofu plan, security controls, and cost limits.
-3. Verify workstation archive evidence and perform an isolated reconstruction; keep cross-node application rescheduling as a separate controlled validation.
+See the [active queue](MORNING-QUEUE.md) for outstanding checks and the [roadmap](../roadmap.md) for acceptance criteria.
 
 ## Source documents
 

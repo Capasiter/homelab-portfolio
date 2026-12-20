@@ -1,19 +1,22 @@
-# Proxmox OpenTofu Infrastructure
+# Proxmox infrastructure with OpenTofu
 
-This directory contains reusable OpenTofu modules and environment compositions for provisioning infrastructure on Proxmox VE.
+I provisioned an Ubuntu container, built three K3s server VMs from one cloud image and added a separate VM for recovery drills. All three cluster nodes share a single Proxmox host. The design lets me test guest failures while leaving physical host recovery unproven.
 
-The portfolio demonstrates modular Infrastructure as Code, isolated virtual networking, cloud-init automation, dependency-aware startup, secure API usage, controlled recovery, and live drift validation.
+## What I verified
 
-## Delivered Infrastructure
+| Environment | Test | Evidence |
+|---|---|---|
+| [Development container](environments/dev/) | Refreshed the container, verified its runtime settings and obtained a no-change plan. | [July 17, 2026](docs/live-validation.md) |
+| [K3s servers](environments/k3s/) | Recovered a partial clone, checked all three guests and ran a full plan with no pending changes. | [July 25, 2026](docs/k3s-live-validation.md) |
+| [Isolated restore lab](environments/restore-lab/) | Restored an etcd snapshot on one disposable VM and verified API readiness and two namespaces. | [November 26, 2026](../../docs/etcd-restore-g2-evidence-2026-11-26.md) |
 
-| Milestone | Environment | Managed infrastructure | Status |
-|---|---|---|---|
-| v0.1.0 | `environments/dev` | Ubuntu 24.04 LXC container | Released and drift-free |
-| v0.4.0 | `environments/k3s` | Three Ubuntu 24.04 K3s VMs | K3s cluster operational; API VIP configuration is maintained in the current source |
+### How I handled a failed clone
+
+The first API request failed authentication. Correcting the token identity exposed a second problem. Proxmox could clone the first VM but denied a configuration change. I checked the permissions shared by the token and its parent account, corrected the role and limited recovery to the affected VM. A final plan covered all three VMs. The [troubleshooting record](docs/k3s-live-validation.md#authentication-and-authorization-troubleshooting) explains each failure and the remaining access review.
 
 ### Development LXC
 
-The development environment manages:
+The July test used the settings below. The [example inputs](terraform.tfvars.example) illustrate a different container ID and memory allocation.
 
 | Setting | Value |
 |---|---|
@@ -30,7 +33,7 @@ See [LXC Live Validation](docs/live-validation.md).
 
 ### K3s VM Infrastructure
 
-The K3s environment manages:
+The July deployment explicitly selected `vmbr1`. The [variable default](environments/k3s/variables.tf) is `vmbr0`. Review the bridge in the plan before provisioning.
 
 | Node | VM ID | Reserved address | Network |
 |---|---:|---|---|
@@ -62,37 +65,9 @@ The project separates infrastructure lifecycle from operating-system configurati
 
 This separation makes each layer independently testable and prevents configuration-management concerns from being embedded in the infrastructure module.
 
-## Repository Structure
+## Finding the code
 
-```text
-proxmox/opentofu/
-├── docs/
-│   ├── live-validation.md
-│   └── k3s-live-validation.md
-├── environments/
-│   ├── dev/
-│   └── k3s/
-│       ├── README.md
-│       ├── main.tf
-│       ├── outputs.tf
-│       ├── provider.tf
-│       ├── terraform.tfvars.example
-│       ├── variables.tf
-│       └── versions.tf
-├── modules/
-│   ├── ubuntu-lxc/
-│   └── ubuntu-vm/
-├── archive/
-├── .gitignore
-└── README.md
-```
-
-- `modules/ubuntu-lxc/` defines a reusable unprivileged Ubuntu container.
-- `modules/ubuntu-vm/` defines a reusable cloud-init Ubuntu virtual machine.
-- `environments/dev/` deploys the development LXC.
-- `environments/k3s/` deploys the isolated three-node VM foundation.
-- `docs/` contains live validation and troubleshooting evidence.
-- `archive/` preserves earlier prototype configuration for project history.
+Each directory under [environments](environments/) is a separate OpenTofu root. The [container module](modules/ubuntu-lxc/) manages the development LXC. The [VM module](modules/ubuntu-vm/) powers both the cluster and the disposable restore guest. The [archive](archive/) preserves the original prototype for historical comparison.
 
 ## Reusable Ubuntu VM Module
 
@@ -107,7 +82,7 @@ The `ubuntu-vm` module supports:
 - Start-on-boot behavior
 - Validated startup order and delay values
 - Serial socket and `VGA serial0` recovery access
-- Structured outputs for VM identity and networking
+- Outputs for VM ID, VM name and Proxmox node name
 
 Input validation rejects invalid resource sizes, malformed MAC addresses, and negative or fractional startup values before the provider can modify infrastructure.
 
@@ -132,7 +107,7 @@ The K3s environment was validated with:
 
 ## Safe Workflow
 
-Run environment commands from the repository root.
+Run these commands from the repository root. The [CI workflow](../../.github/workflows/infrastructure-validation.yml) validates source configuration. Checking drift requires separate authenticated access.
 
 Initialize:
 
@@ -197,15 +172,11 @@ This workflow distinguishes successful resource creation from a validated, opera
 ## Current Limitations
 
 - OpenTofu state remains local rather than using a remote backend
-- The homelab permits a self-signed Proxmox certificate
+- The examples and environment defaults set `proxmox_insecure = true`, which skips certificate verification. Use a trusted certificate and set the flag to `false` for a verified connection.
 - OPNsense and DHCP reservations are external prerequisites
 - The management workstation does not directly route into the isolated subnet
 - Management access to the isolated subnet intentionally depends on a restricted, forwarding-only Proxmox bastion
 - The broader parent API ACL requires staged hardening after both tokens are verified
-- The Kubernetes control-plane restore has not yet passed an end-to-end isolated recovery drill
-- Persistent Kubernetes storage remains node-local; shared Unraid storage is not yet integrated
-- Argo CD currently manages WebDemo delivery with manual sync; automated self-healing and pruning are not enabled.
-
-## Current Integration Boundary
-
-OpenTofu remains the source of truth for VM capacity and lifecycle. Argo CD compares the WebDemo application with Git and supports human-reviewed manual reconciliation. The isolated restore drill remains incomplete.
+- The isolated restore tested one server. Full host recovery and multi-node recovery remain open.
+- The [storage demo](../../kubernetes/storage-demo/README.md) restored an application archive to a fresh volume on December 10, 2026. The source and backup share one storage system.
+- [Argo CD](../../kubernetes/argocd/README.md) uses manual reconciliation for WebDemo. Automated self-healing and pruning remain disabled.

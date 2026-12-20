@@ -1,6 +1,6 @@
 # Storage Recovery Plan (human-reviewed)
 
-Status: **Draft for human review.** This document is planning and procedure only. No commands were run, no live system was queried, and nothing was changed while writing it.
+This test plan includes completed and proposed exercises. The [December restore evidence](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) supersedes the original October baseline. Check operational prerequisites before repeating any exercise.
 
 Evidence rule: every validation result cited below is **historical evidence recorded in this repository** (primarily `kubernetes/storage-demo/README.md`, dated 2026-10-13, plus `docs/portfolio-history-through-v0.7.md` and `docs/backup-evidence-collector.md`). None of it is a live check. Before executing any check in this plan, a human must confirm the current live state matches the assumptions listed under each check's prerequisites.
 
@@ -32,10 +32,10 @@ Key properties that shape recovery:
 Backup data (sources: `ansible/roles/k3s_backup/defaults/main.yml`, `ansible/roles/k3s_backup/files/k3s-backup.sh`, `docs/portfolio-history-through-v0.7.md`):
 
 - All "off-server" backups land on the **same Unraid host** (192.168.0.102), export `/mnt/user/k3s-backups`, mounted at `/mnt/k3s-backups` on the K3s bootstrap server.
-- `k3s-backup.timer` (daily 03:15 + up to 10 min randomized delay) runs `k3s-backup.sh`: etcd snapshot to `etcd/<host>/rolling` (retention 3), one permanent baseline, and a protected K3s server token under `token/<host>`, all SHA-256 verified with atomic write-then-rename.
-- **Etcd snapshots do not back up PV contents** (stated in `kubernetes/storage-demo/README.md`). There is no documented full-volume backup of `k3s-app-data` and no documented copy of any Unraid data to a different physical host.
+- `k3s-backup.timer` schedules the snapshot job for 03:15 plus up to ten minutes of randomized delay. It retains three rolling snapshots and a baseline. Check the matching token backup separately. A successful snapshot job alone does not establish token availability.
+- The [scheduled application archive](../../ansible/roles/k3s_app_backup/) protects volume contents separately from etcd. Its source and destination share a storage host.
 - Single-file application backup, recorded 2026-10-13: `persistence-proof.txt` copied to `/mnt/k3s-backups/applications/storage-demo.71a7FL/persistence-proof.txt` (directory 0700 root-owned, file 0600), restored under a new name `/data/restored-proof.txt` with an overwrite guard; SHA-256 and `cmp` matched.
-- Full K3s restore is **not** complete: decompression verified, blocked by a reproducible K3s reset-path panic (v0.7 record in `docs/portfolio-history-through-v0.7.md`). The isolated restore lab for drills is `proxmox/opentofu/environments/restore-lab/` (VM ID 404, template 9100, NIC disconnected by default).
+- The [isolated single-server etcd restore](../etcd-restore-g2-evidence-2026-11-26.md) passed. Recovery of the entire cluster remains untested.
 
 ## 2. Shared prerequisites (all checks)
 
@@ -147,9 +147,9 @@ Abort conditions: backup artifact missing or unreadable; digest mismatch at any 
 
 Cleanup / rollback: step 5 (approval-gated deletion of the restored copy). The original and the backup artifact must never be deleted in this check.
 
-### 6b. Full-volume recovery (UNTESTED — no full-volume backup exists yet)
+### 6b. Full-volume recovery into a fresh target
 
-Gap: the only recorded application-data backup is the single file in 6a. Etcd snapshots exclude PV contents, and no automation creates a full backup of `/mnt/user/k3s-app-data`. **A full-volume recovery cannot be tested until a human-approved full-volume backup method exists and has produced a verified artifact.** Building that automation is a separate work item (manifest/Ansible changes are out of scope for documentation work).
+The December 10 exercise verified both restored files from a read-only pod. The following is a plan for repeat testing. Restoring over live data is outside the completed exercise.
 
 Prerequisites:
 
@@ -191,7 +191,7 @@ Documented limits (sources as in section 1):
   - the demo Pod's `hard` NFS mount will **hang** (indefinite I/O stalls), not fail cleanly; expect unresponsive Pods;
   - `k3s-backup.timer` runs will start failing (the script fails fast when `/mnt/k3s-backups` is not a live NFS mount — that guard is working as designed, but it means backups stop, not that they continue);
   - the Check 4a restore path becomes unusable because the backup artifact is on the lost host;
-  - full K3s etcd restore is already blocked (v0.7 record), so even a scenario where the snapshots survive (Unraid software failure with disks intact) has no proven restore path yet.
+  - an isolated restore still requires access to the snapshot and matching recovery material. Loss of the storage host could make both unavailable.
 
 Scenario A — Unraid software failure, disks intact (recovery expected):
 
@@ -238,5 +238,5 @@ Attach: `kubectl get pods -n storage-demo -o wide` output before/after, full dig
 3. Approve Check 2: the temporary reader manifest (review the exact YAML) and its later deletion.
 4. Approve Check 3: cordon, Pod deletion, uncordon — in that order, with the abort conditions honored.
 5. Approve Check 4a: backup-directory write, live-volume restore under a new name, and cleanup deletion of the restored copy.
-6. Decide whether to fund/build a full-volume backup method (new automation, separate work item) before attempting Check 4b; if yes, approve the non-destructive phase; the destructive phase needs a separate, explicit approval with the current live contents' disposition stated.
+6. Approve a fresh target for Check 4b. Any destructive phase needs separate, explicit approval and a plan for preserving current contents.
 7. Decide whether Check 5 is (a) a documented limits review only, (b) a Scenario A drill with a healthy Unraid, or (c) an actual power-off test. Option (c) is destructive to all data and all backups on the Unraid host and requires the human to state, in writing, that the loss is accepted and what (if anything) will be preserved first.

@@ -20,6 +20,11 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Check local Markdown links and heading targets
+        run: |
+          python3 -IB scripts/test-doc-links.py
+          python3 -IB scripts/check-doc-links.py
+
       - name: Verify jq is available
         run: jq --version
 
@@ -116,6 +121,12 @@ jobs:
       - name: Install Ansible tooling
         run: python -m pip install ansible-core==2.16.3 ansible-lint==6.17.2
 
+      - name: Check public Alertmanager receivers with Ansible's PyYAML dependency
+        run: python scripts/check-alert-examples.py
+
+      - name: Test reset safeguards with temporary fixture files
+        run: python scripts/test-restore-preflight.py
+
       - name: Install Ansible collections
         run: ansible-galaxy collection install --requirements-file ansible/requirements.yml
 
@@ -138,6 +149,9 @@ jobs:
         run: >-
           ansible-playbook -i '192.0.2.1,'
           ansible/playbooks/k3s_restore_lab_stage.yml --syntax-check
+
+      - name: Check disposable reset playbook syntax without running it
+        run: ansible-playbook -i '192.0.2.1,' ansible/playbooks/k3s_restore_lab_fresh_start_v1365.yml --syntax-check
 
       - name: Check K3s storage-client playbook syntax
         run: ansible-playbook -i ansible/inventory/hosts.example.yml ansible/playbooks/k3s_storage_clients.yml --syntax-check

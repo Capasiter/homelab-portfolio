@@ -1,5 +1,7 @@
 # AI Decision Log — homelab-portfolio
 
+> Historical decision record. Dates indicate when each choice was made. For later results see the [project guide](PROJECT_GUIDE.md) and [open validation work](MORNING-QUEUE.md).
+
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
@@ -126,7 +128,7 @@
 
 ---
 
-## Pending (Lee's call — not decided)
+## Decisions pending at the time of this record
 
 | ID | Decision | Blocking |
 |---|---|---|

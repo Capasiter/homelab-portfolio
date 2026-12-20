@@ -68,10 +68,16 @@ The Deployment was updated with the following protections:
 |---|---|---|
 | Guaranteed rollout capacity | `maxUnavailable: 0` | Prevents Kubernetes from intentionally reducing available replicas |
 | Controlled surge | `maxSurge: 1` | Allows one replacement pod above the desired replica count |
-| HTTP readiness probe | `GET /` on port `80` | Confirms the application can answer HTTP before receiving traffic |
+| HTTP readiness probe | `GET /` on the named container port `http` | Confirms the application can answer HTTP before receiving traffic |
 | Stable readiness window | `minReadySeconds: 5` | Requires a new pod to remain Ready before rollout progression |
 | Endpoint propagation window | Native `preStop` sleep of 10 seconds | Gives Traefik time to stop routing new requests to a terminating pod |
 | Termination budget | 30 seconds | Provides time for the lifecycle hook and container termination |
+
+## How a request reaches a pod
+
+![Traefik routes the web-demo ingress through a Service definition on port 80 to ready endpoints on port 8080. The kubelet checks readiness directly on the pod.](../../diagrams/rollout-path.svg)
+
+The [current manifest](web-demo.yaml) exposes Service port `80`. Its target, `http`, resolves to container port `8080`, where the unprivileged process listens. The kubelet probes that container port directly. The five-second availability window controls rollout progress after readiness. It does not delay Service traffic for five extra seconds.
 
 ## Historical Safe Validation
 
