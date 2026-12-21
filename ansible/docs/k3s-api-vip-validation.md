@@ -122,6 +122,7 @@ The bounded read-only probe is prepared at [`scripts/api-vip-probe.sh`](../../sc
 ```sh
 ./scripts/api-vip-probe.sh \
   --endpoint k3s-server-01 \
+  --vip https://10.20.0.110:6443 \
   --iterations 60 \
   --interval 1 \
   --output /tmp/k3s-api-vip-failover.log

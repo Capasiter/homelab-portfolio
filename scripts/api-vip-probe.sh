@@ -7,7 +7,7 @@ set -euo pipefail
 
 usage() {
   cat <<'EOF'
-Usage: api-vip-probe.sh --endpoint SSH_HOST --iterations N --interval SECONDS --output FILE
+Usage: api-vip-probe.sh --endpoint SSH_HOST --vip VIP_URL --iterations N --interval SECONDS --output FILE
 
 Runs authenticated readiness checks through a K3s API VIP using the local
 k3s kubectl client. Each request has explicit SSH and Kubernetes timeouts.
@@ -15,6 +15,7 @@ EOF
 }
 
 endpoint=""
+vip=""
 iterations=60
 interval=1
 output=""
@@ -22,6 +23,7 @@ output=""
 while (($#)); do
   case "$1" in
     --endpoint) endpoint=${2:?missing endpoint}; shift 2 ;;
+    --vip) vip=${2:?missing VIP URL}; shift 2 ;;
     --iterations) iterations=${2:?missing iterations}; shift 2 ;;
     --interval) interval=${2:?missing interval}; shift 2 ;;
     --output) output=${2:?missing output}; shift 2 ;;
@@ -30,7 +32,7 @@ while (($#)); do
   esac
 done
 
-[[ -n "$endpoint" && -n "$output" ]] || { usage >&2; exit 2; }
+[[ -n "$endpoint" && -n "$vip" && -n "$output" ]] || { usage >&2; exit 2; }
 [[ "$iterations" =~ ^[1-9][0-9]*$ ]] || { echo "iterations must be a positive integer" >&2; exit 2; }
 [[ "$interval" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "interval must be numeric seconds" >&2; exit 2; }
 
@@ -45,7 +47,7 @@ for ((i = 1; i <= iterations; i++)); do
       -o BatchMode=yes \
       -o ConnectTimeout=3 \
       "$endpoint" \
-      'sudo k3s kubectl --request-timeout=3s get --raw=/readyz' \
+      "sudo k3s kubectl --server=$vip --request-timeout=3s get --raw=/readyz" \
       >/dev/null 2>&1; then
     status=FAILED
   fi
