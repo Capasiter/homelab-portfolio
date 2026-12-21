@@ -6,7 +6,11 @@ I built a three-server Kubernetes lab on a single Proxmox host. My main test is 
 
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
-[Rollout investigation](#a-rollout-succeeded-a-user-request-timed-out) · [Recovery and automation tests](#selected-engineering-work) · [Run two checks locally](#run-a-check-locally)
+## Start here
+
+- **Troubleshooting:** [When a rollout succeeded but a user request timed out](kubernetes/k8s-learning/README.md)
+- **Recovery:** [Application volume restore and verification](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst), plus the [selected engineering work](#selected-engineering-work)
+- **Reproducibility:** [Run the safe local validation demo](#run-a-check-locally)
 
 ## How the lab works
 
