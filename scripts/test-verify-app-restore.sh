@@ -2,6 +2,7 @@
 set -euo pipefail
 
 fixture=$(mktemp -d)
+# ONE-WAY-DOOR: cleanup removes only the temporary fixture created by this test.
 trap 'rm -r -- "$fixture"' EXIT
 source_dir="$fixture/k3s-app-data"
 backup="$fixture/backup"
