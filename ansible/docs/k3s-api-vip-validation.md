@@ -117,4 +117,16 @@ k3s-server-03   Ready    control-plane,etcd   v1.36.2+k3s1
 - Plan a separate controlled node-level failure test with backup freshness, capacity, recovery, and rollback checks first.
 - Keep physical-host failure outside the current resilience claim.
 
+The bounded read-only probe is prepared at [`scripts/api-vip-probe.sh`](../../scripts/api-vip-probe.sh). It does not perform the failover event; run it before and during an explicitly approved pod-deletion exercise, preserving its output as the raw evidence artifact:
+
+```sh
+./scripts/api-vip-probe.sh \
+  --endpoint k3s-server-01 \
+  --iterations 60 \
+  --interval 1 \
+  --output /tmp/k3s-api-vip-failover.log
+```
+
+The probe exits nonzero if any bounded readiness request fails. The live exercise still requires human approval, target verification, and separate capture of the deletion command and post-test state.
+
 No additional failure test or live infrastructure change is performed by this documentation update.

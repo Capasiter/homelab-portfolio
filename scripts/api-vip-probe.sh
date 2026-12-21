@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Bounded API VIP readiness probe. This script only reads /readyz; it does not
+# delete pods or change cluster state. Run the failover event separately and
+# preserve this output as evidence.
+
+usage() {
+  cat <<'EOF'
+Usage: api-vip-probe.sh --endpoint SSH_HOST --iterations N --interval SECONDS --output FILE
+
+Runs authenticated readiness checks through a K3s API VIP using the local
+k3s kubectl client. Each request has explicit SSH and Kubernetes timeouts.
+EOF
+}
+
+endpoint=""
+iterations=60
+interval=1
+output=""
+
+while (($#)); do
+  case "$1" in
+    --endpoint) endpoint=${2:?missing endpoint}; shift 2 ;;
+    --iterations) iterations=${2:?missing iterations}; shift 2 ;;
+    --interval) interval=${2:?missing interval}; shift 2 ;;
+    --output) output=${2:?missing output}; shift 2 ;;
+    --help|-h) usage; exit 0 ;;
+    *) echo "unknown argument: $1" >&2; usage >&2; exit 2 ;;
+  esac
+done
+
+[[ -n "$endpoint" && -n "$output" ]] || { usage >&2; exit 2; }
+[[ "$iterations" =~ ^[1-9][0-9]*$ ]] || { echo "iterations must be a positive integer" >&2; exit 2; }
+[[ "$interval" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "interval must be numeric seconds" >&2; exit 2; }
+
+mkdir -p "$(dirname -- "$output")"
+: >"$output"
+
+for ((i = 1; i <= iterations; i++)); do
+  started=$(date --iso-8601=ns)
+  started_epoch=$(date +%s%N)
+  status=OK
+  if ! timeout --kill-after=1s 8s ssh \
+      -o BatchMode=yes \
+      -o ConnectTimeout=3 \
+      "$endpoint" \
+      'sudo k3s kubectl --request-timeout=3s get --raw=/readyz' \
+      >/dev/null 2>&1; then
+    status=FAILED
+  fi
+  finished=$(date --iso-8601=ns)
+  finished_epoch=$(date +%s%N)
+  elapsed_ms=$(( (finished_epoch - started_epoch) / 1000000 ))
+  printf '%s iteration=%d status=%s elapsed_ms=%d\n' \
+    "$finished" "$i" "$status" "$elapsed_ms" | tee -a "$output"
+  if ((i < iterations)); then
+    sleep "$interval"
+  fi
+done
+
+grep -q 'status=FAILED' "$output" && exit 1 || exit 0
