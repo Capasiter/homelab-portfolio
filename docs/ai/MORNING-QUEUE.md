@@ -1,5 +1,7 @@
 # Open validation work
 
+Working tree: 0 modified + 0 untracked.
+
 Updated December 21, 2026. See [recorded results](SESSION_STATE.md) for prior work and the [roadmap](../roadmap.md) for the full test plan.
 
 1. **Recovery coverage.** Compare guest inventory with available backups. Test independent key retrieval and a separate-target restore. Retain local worktrees until their unpublished changes have been reconciled individually.
