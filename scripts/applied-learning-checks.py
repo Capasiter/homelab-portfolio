@@ -150,6 +150,10 @@ def ck2_queue_counts(root: Path):
         l for l in out.splitlines()
         if l.strip() and l[3:] not in excluded_status_paths
     ]
+    # CI checks out a clean tree. There are no worktree counts to compare in
+    # that context; local dirty-tree validation remains enforced below.
+    if not lines:
+        return []
     actual_mod = sum(1 for l in lines if l[0] == "M" or l[1:2] == "M")
     actual_untr = sum(1 for l in lines if l.startswith("??"))
 
