@@ -30,6 +30,17 @@ This is **pod-level failover evidence**, not proof of uninterrupted service, nod
 
 The live implementation is a DaemonSet, not a static-pod deployment.
 
+## Evidence record
+
+| Evidence item | Recorded result | Limitation |
+|---|---|---|
+| Pre-test node and VIP checks | All three nodes were Ready; server 02 held the VIP | Terminal commands and exit codes were summarized rather than preserved verbatim |
+| Failover event | Deleting the server 02 kube-vip pod moved the VIP to server 03 | Pod deletion tests pod-level failover only |
+| Probe result | No `api-vip=FAILED` entries were found in the recorded log | The raw log is not committed and the completed request count was not independently verified |
+| Post-test state | All three kube-vip pods were Running and all three K3s nodes were Ready | This is a before/after check, not continuous monitoring |
+
+This format distinguishes recorded observations from measurements that were not captured. It does not claim zero downtime.
+
 ## Pre-test checks
 
 - Git worktree clean on `main`, matching the locally recorded `origin/main` at `155fd62`.
@@ -53,7 +64,7 @@ The VIP did not answer a ping from the workstation, but did answer from inside t
 5. Waited for the probe loop to finish.
 6. Searched the log for failures, inspected `eth0` on all three servers, listed kube-vip pods, and queried node readiness through the VIP.
 
-The probe log was stored on the workstation at `/tmp/k3s-api-vip-failover.log`. It is **not included in this report**. This report summarizes terminal output reviewed during the exercise; the full line count has not been independently verified here.
+The probe log was stored on the workstation at `/tmp/k3s-api-vip-failover.log`. It is **not included in this report**. This report summarizes terminal output reviewed during the exercise; the full line count has not been independently verified here. Exact commands, raw output and individual exit codes were not preserved as a durable evidence artifact, so this record should not be treated as a measured outage-duration result.
 
 ## Observed state transition
 

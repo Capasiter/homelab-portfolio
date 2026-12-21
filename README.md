@@ -6,6 +6,8 @@ I built a three-server Kubernetes lab on a single Proxmox host. My main test is 
 
 **Seeking:** Linux support, systems administration and infrastructure operations roles.
 
+> **Lab scope:** This is a self-managed homelab, not a production environment. The evidence demonstrates repeatable infrastructure practices, troubleshooting, automation, recovery testing and operational judgment within a controlled lab.
+
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
 ## Start here
