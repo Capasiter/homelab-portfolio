@@ -17,6 +17,9 @@
 
 - `DOC` The operating model was published in PR #94.
 - `CI` PR #98 added the [offline diagnostics replay](../../labs/diagnostics/README.md). The 928 cases test reviewed rules against synthetic inputs.
+- `CI` The offline diagnostics replay passes 24 age-regression checks and 928 synthetic cases: 60 expected alerts, 0 false alarms, and 0 missed alerts.
+- `CI` The safe local demo (`./demo.sh`) runs the applied-learning checks and PVC validator without live-cluster access; current result is 6/6 checks passing and 14 fixture cases passing.
+- `CI` Public Alertmanager receiver examples pass `python3 scripts/check-alert-examples.py`. This validates placeholders and configuration examples only; it does not prove current phone delivery.
 - `DOC` The [December 20 workstation check](OMARCHY-WORKSTATION.md#encrypted-backup-check) records a scheduled encrypted export, an isolated restore and a manual follow-up. Independent workstation recovery remains untested.
 
 ## Recovery limits

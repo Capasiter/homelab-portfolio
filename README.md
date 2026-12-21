@@ -42,10 +42,11 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 From the repository root with Python 3.10 or newer, run this offline test. It needs no cluster, credentials or model server.
 
 ```sh
+./demo.sh
 python3 -IB labs/diagnostics/check.py
 ```
 
-The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
+The first command runs the repository checks and PVC fixture validator. The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
 
 For a second exercise, run the [application restore verifier](docs/application-restore-verifier.md) against local fixtures with `bash scripts/test-verify-app-restore.sh` on Linux.
 
