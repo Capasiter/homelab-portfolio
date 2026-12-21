@@ -145,6 +145,7 @@ def ck2_queue_counts(root: Path):
         str(mq.relative_to(root)),
         str(Path(__file__).relative_to(root)),
         ".github/workflows/validation.yml",
+        "demo.sh",
     }
     lines = [
         l for l in out.splitlines()
