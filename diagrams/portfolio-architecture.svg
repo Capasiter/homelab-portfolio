@@ -1,81 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-labelledby="title desc">
-  <title id="title">Homelab infrastructure, in plain language</title>
-  <desc id="desc">GitHub stores configuration. GitHub Actions checks it. OpenTofu and Ansible create and configure three production Linux virtual machines on one physical Proxmox host. Those machines run the production Kubernetes cluster. A separate disposable VM 404 is used for isolated etcd restore validation. Monitoring reports health and etcd backups are stored on Unraid. The production servers and restore lab share the Proxmox host.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9fb2c8"/></marker>
-    <style>
-      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#e6edf7}
-      .title{font-size:30px;font-weight:700}.subtitle{font-size:16px;fill:#adbdce}
-      .section{font-size:18px;font-weight:700}.label{font-size:16px;font-weight:650}.small{font-size:14px;fill:#c5d1df}
-      .tiny{font-size:12px;fill:#b2c2d2}.white{fill:#fff}.host{fill:#121e2e;stroke:#70869c;stroke-width:2}
-      .card{fill:#1b2939;stroke:#71869b;stroke-width:1.5}.blue{fill:#172c43;stroke:#74aaff}.green{fill:#18342b;stroke:#68c392}.purple{fill:#2b2140;stroke:#bb9aff}.amber{fill:#382d18;stroke:#efc66c}
-      .line{fill:none;stroke:#9fb2c8;stroke-width:2.5;marker-end:url(#arrow)}
-    </style>
-  </defs>
-  <rect width="1280" height="900" rx="20" fill="#0b1220"/>
-  <text x="40" y="48" class="title">How the homelab works</text>
-  <text x="40" y="76" class="subtitle">A quick map: write the plan → build the servers → run and monitor applications → protect recovery data</text>
-
-  <rect x="40" y="105" width="260" height="112" rx="14" class="card blue"/>
-  <text x="62" y="140" class="label">1 · GitHub</text>
-  <text x="62" y="168" class="small">Stores server plans and</text><text x="62" y="188" class="small">application settings as files</text>
-
-  <rect x="400" y="105" width="250" height="112" rx="14" class="card blue"/>
-  <text x="422" y="140" class="label">2 · GitHub Actions</text>
-  <text x="422" y="168" class="small">Checks the files for problems</text><text x="422" y="188" class="small">Does not deploy to the lab</text>
-
-  <rect x="760" y="105" width="300" height="112" rx="14" class="card amber"/>
-  <text x="782" y="140" class="label">3 · OpenTofu + Ansible</text>
-  <text x="782" y="168" class="small">OpenTofu creates the virtual servers</text><text x="782" y="188" class="small">Ansible installs and configures software</text>
-
-  <path d="M300 161H390" class="line"/>
-  <path d="M300 185C480 260 700 230 800 218" class="line"/>
-
-  <rect x="40" y="270" width="790" height="500" rx="20" class="host"/>
-  <text x="66" y="310" class="section">One physical Proxmox computer</text>
-  <text x="66" y="335" class="small">Proxmox runs the virtual machines (VMs)—separate computers hosted on one machine.</text>
-  <path d="M900 217V250H420V260" class="line"/>
-
-  <rect x="68" y="365" width="214" height="96" rx="12" class="card"/>
-  <text x="88" y="397" class="label">Private lab network</text>
-  <text x="88" y="423" class="small">OPNsense routes and</text><text x="88" y="443" class="small">protects internal traffic</text>
-
-  <rect x="315" y="365" width="475" height="326" rx="16" fill="#101a29" stroke="#71869b" stroke-width="1.5"/>
-  <text x="337" y="398" class="label">Kubernetes cluster (K3s)</text>
-  <text x="337" y="421" class="small">Coordinates application containers across the three Linux VMs</text>
-
-  <rect x="337" y="444" width="137" height="101" rx="11" class="card green"/>
-  <text x="352" y="475" class="label">Server 01</text><text x="352" y="501" class="small">Runs K3s + etcd</text><text x="352" y="523" class="tiny">10.20.0.101</text>
-  <rect x="484" y="444" width="137" height="101" rx="11" class="card green"/>
-  <text x="499" y="475" class="label">Server 02</text><text x="499" y="501" class="small">Runs K3s + etcd</text><text x="499" y="523" class="tiny">10.20.0.102</text>
-  <rect x="631" y="444" width="137" height="101" rx="11" class="card green"/>
-  <text x="646" y="475" class="label">Server 03</text><text x="646" y="501" class="small">Runs K3s + etcd</text><text x="646" y="523" class="tiny">10.20.0.103</text>
-
-  <rect x="337" y="566" width="431" height="94" rx="11" class="card blue"/>
-  <text x="357" y="597" class="label">Stable Kubernetes API address</text>
-  <text x="357" y="623" class="small">10.20.0.110 · Moves between server pods in a controlled test</text>
-  <path d="M282 413H305" class="line"/>
-  <path d="M542 545V557" class="line"/>
-
-  <rect x="880" y="290" width="350" height="125" rx="14" class="card green"/>
-  <text x="904" y="326" class="label">Applications</text>
-  <text x="904" y="354" class="small">Argo CD applies reviewed app settings</text>
-  <text x="904" y="378" class="small">WebDemo is the sample web application</text>
-  <path d="M790 490H865" class="line"/>
-
-  <rect x="880" y="445" width="350" height="125" rx="14" class="card blue"/>
-  <text x="904" y="481" class="label">Monitoring</text>
-  <text x="904" y="509" class="small">Prometheus collects health measurements</text>
-  <text x="904" y="533" class="small">Grafana displays dashboards and alerts</text>
-  <path d="M790 520H865" class="line"/>
-
-  <rect x="880" y="600" width="350" height="125" rx="14" class="card purple"/>
-  <text x="904" y="636" class="label">Separate recovery storage</text>
-  <text x="904" y="664" class="small">Unraid stores off-server etcd snapshots</text>
-  <text x="904" y="688" class="small">Integrity checks are documented</text>
-  <path d="M790 625H865" class="line"/>
-
-  <rect x="40" y="800" width="1190" height="64" rx="12" class="amber"/>
-  <text x="64" y="827" class="label">Important boundary</text>
-  <text x="64" y="849" class="small">Three production VMs share one host; disposable VM 404 passed isolated etcd restore validation. Host failover remains untested.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Homelab | infrastructure topology</title><desc id="desc">Management roles and documented historical validation. Three K3s nodes share one Proxmox host. Unraid is a separate storage system, VM401 is a backup client. Dashed items denote planned or unverified connections.</desc>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8fa9c4"/></marker><marker id="p" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f3c976"/></marker></defs>
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#edf4ff}.title{font-weight:700;font-size:34px}.sub{font-size:19px;fill:#bbcfdf}.head{font-weight:700;font-size:21px}.body{font-size:17px;fill:#dbe8f4}.small{font-size:15px;fill:#bbcfdf}.label{font-size:15px;font-weight:700;fill:#dbe8f4}</style>
+<rect width="1200" height="900" rx="18" fill="#0b1423"/>
+<text x="38" y="51" class="title" text-anchor="start">Homelab | infrastructure topology</text><text x="38" y="82" class="sub" text-anchor="start">Version-controlled automation • isolated lab • tested recovery • supervised AI</text>
+<rect x="38" y="108" width="356" height="127" rx="13" fill="#142c48" stroke="#71afff" stroke-width="1.6"/><text x="58" y="139" class="head" text-anchor="start">Omarchy desktop</text><text x="58" y="167" class="body" text-anchor="start">Dual RTX 3060 12 GB; 64 GB RAM</text><text x="58" y="190" class="body" text-anchor="start">LM Studio / Ollama / Hermes</text><text x="58" y="213" class="body" text-anchor="start">Local coding and test execution</text><rect x="422" y="108" width="356" height="127" rx="13" fill="#142c48" stroke="#71afff" stroke-width="1.6"/><text x="442" y="139" class="head" text-anchor="start">Omarchy laptop</text><text x="442" y="167" class="body" text-anchor="start">Lightweight operations console</text><text x="442" y="190" class="body" text-anchor="start">Remote AI trials; SSH client</text><text x="442" y="213" class="body" text-anchor="start">Persistent remote sessions pending</text><rect x="806" y="108" width="356" height="127" rx="13" fill="#12352e" stroke="#70d4aa" stroke-width="1.6"/><text x="826" y="139" class="head" text-anchor="start">GitHub + Actions</text><text x="826" y="167" class="body" text-anchor="start">Source, PR review, release evidence</text><text x="826" y="190" class="body" text-anchor="start">OpenTofu / Ansible / K8s checks</text><text x="826" y="213" class="body" text-anchor="start">CI validates; does not deploy</text><rect x="38" y="255" width="1124" height="92" rx="13" fill="#18243a" stroke="#8299b3" stroke-width="1.6"/><text x="58" y="286" class="head" text-anchor="start">Management workflow</text><text x="58" y="314" class="body" text-anchor="start">DevOps workstation: OpenTofu provisioning • Ansible configuration • SSH administration</text><text x="58" y="337" class="body" text-anchor="start">Human approval for changes; current connectivity between machines is not verified</text><path d="M216 235V255" fill="none" stroke="#f3c976" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/><path d="M600 235V255" fill="none" stroke="#f3c976" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/><path d="M984 235V255" fill="none" stroke="#f3c976" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/><path d="M600 347V370" fill="none" stroke="#f3c976" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#p)"/><rect x="38" y="370" width="1124" height="352" rx="18" fill="#101d2e" stroke="#728aa3" stroke-width="2"/><text x="58" y="402" class="head" text-anchor="start">Proxmox VE | one physical host</text><text x="58" y="426" class="small" text-anchor="start">VM separation is not physical-host high availability</text><rect x="58" y="437" width="250" height="95" rx="13" fill="#142c48" stroke="#71afff" stroke-width="1.6"/><text x="78" y="468" class="head" text-anchor="start">OPNsense (VM400)</text><text x="78" y="496" class="body" text-anchor="start">Private lab routing</text><text x="78" y="519" class="body" text-anchor="start">Network isolation</text><rect x="330" y="437" width="812" height="155" rx="13" fill="#12352e" stroke="#70d4aa" stroke-width="1.6"/><text x="350" y="468" class="head" text-anchor="start">K3s control plane | VM401–403</text><text x="350" y="496" class="body" text-anchor="start">Three Ubuntu Server VMs • embedded etcd • kube-vip API VIP</text><text x="350" y="519" class="body" text-anchor="start">Traefik / WebDemo • readiness-protected rollout</text><text x="350" y="542" class="body" text-anchor="start">Argo CD manual reconciliation • Prometheus / Grafana / Alertmanager</text><text x="350" y="565" class="body" text-anchor="start">VM401 runs scheduled application-volume backup</text><path d="M308 482H330" fill="none" stroke="#8fa9c4" stroke-width="2.5"  marker-end="url(#a)"/><rect x="58" y="610" width="534" height="91" rx="13" fill="#3a2e1a" stroke="#f3c976" stroke-width="1.6"/><text x="78" y="641" class="head" text-anchor="start">VM404 | isolated restore lab</text><text x="78" y="669" class="body" text-anchor="start">etcd G2 restore validation passed Nov 26</text><text x="78" y="692" class="body" text-anchor="start">Disposable; not a production node</text><rect x="610" y="610" width="532" height="91" rx="13" fill="#2e2546" stroke="#bb9df8" stroke-width="1.6"/><text x="630" y="641" class="head" text-anchor="start">VM405 | inference lab</text><text x="630" y="669" class="body" text-anchor="start">Ollama / Qwen endpoint; GTX 1060 6 GB</text><text x="630" y="692" class="body" text-anchor="start">Historical response tests; current health unverified</text><path d="M1050 592H1152V735H1014V757" fill="none" stroke="#8fa9c4" stroke-width="2.5"  marker-end="url(#a)"/><rect x="38" y="757" width="744" height="108" rx="13" fill="#12352e" stroke="#70d4aa" stroke-width="1.6"/><text x="58" y="788" class="head" text-anchor="start">Unraid | separate storage system</text><text x="58" y="816" class="body" text-anchor="start">NFS application data and backup exports; same storage failure domain</text><text x="58" y="839" class="body" text-anchor="start">etcd snapshots and application archives • first unattended app backup passed</text><rect x="804" y="757" width="358" height="108" rx="13" fill="#3a2e1a" stroke="#f3c976" stroke-width="1.6"/><text x="824" y="788" class="head" text-anchor="start">Backup client path</text><text x="824" y="816" class="body" text-anchor="start">VM401 → NFS / Unraid</text><text x="824" y="839" class="body" text-anchor="start">AWS offsite copy not deployed</text><path d="M804 812H782" fill="none" stroke="#8fa9c4" stroke-width="2.5"  marker-end="url(#a)"/><text x="38" y="888" class="small" text-anchor="start">Architecture shows documented roles, not a live health dashboard. Dashed management arrows indicate intended workflow.</text>
 </svg>

@@ -1,6 +1,10 @@
 # Isolated K3s Restore Lab Staging
 
-This playbook stages a disposable restore target only. It never targets the production K3s inventory.
+> Historical record. Results and limitations describe this stage of the build. See the [Ansible overview](../README.md) for subsequent validation and recovery evidence.
+
+The [staging playbook](../playbooks/k3s_restore_lab_stage.yml) checks the lab VM hostname and address before installing K3s. The command below describes the earlier v1.36.4 staging exercise. The [successful isolated drill](../../docs/etcd-restore-g2-evidence-2026-11-26.md) used v1.36.5 and a different snapshot from the historical reset example.
+
+**Destructive example.** The separate [fresh-start playbook](../playbooks/k3s_restore_lab_fresh_start_v1365.yml) defaults to refusing a reset. On an approved, independently isolated disposable target, it requires an explicit `confirm_disposable_reset` decision and a `restore_snapshot` basename. Preflight checks the private recovery directory, token metadata and snapshot checksum before stopping K3s. It cannot confirm the token belongs to the snapshot. The installer is fetched at runtime and the installed binary is checked afterward. A failed installation can leave the disposable VM without K3s. It does not copy backups or restore the cluster. Review the [recovery runbook](../../docs/etcd-restore-g2-runbook.md) and confirm target identity, network isolation and recovery inputs independently before planning a drill.
 
 ## Target
 

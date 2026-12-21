@@ -1,15 +1,6 @@
-# G1: Alertmanager ntfy tiered routing — ConfigMap override
-#
-# This replaces the chart-rendered Alertmanager config so the running
-# Alertmanager StatefulSet picks up the ntfy route + receivers.
-#
-# The kube-prometheus-stack chart names its Alertmanager ConfigMap:
-#   <release>-kube-prometheus-alertmanager
-# For release "monitoring" that is:  monitoring-kube-prometheus-alertmanager
-#
-# IF that name is wrong, run first to find the real one:
-#   kubectl -n monitoring get configmap | grep -i alert
-# then change "name:" below to match, and re-apply.
+# Historical routing example only. The maintained Helm values include
+# a Watchdog exclusion that this older example lacks. Do not deploy it.
+# Webhook destinations are non-routable placeholders.
 
 apiVersion: v1
 kind: ConfigMap
@@ -42,15 +33,15 @@ data:
     receivers:
       - name: ntfy-default
         webhook_configs:
-          - url: https://ntfy.sh/lee-homelab-8x7k2m
+          - url: https://notifications.invalid/replace-me
             send_resolved: true
 
       - name: ntfy-critical
         webhook_configs:
-          - url: https://ntfy.sh/lee-homelab-8x7k2m
+          - url: https://notifications.invalid/replace-me
             send_resolved: true
 
       - name: ntfy-warning
         webhook_configs:
-          - url: https://ntfy.sh/lee-homelab-8x7k2m
+          - url: https://notifications.invalid/replace-me
             send_resolved: true

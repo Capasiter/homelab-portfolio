@@ -4,6 +4,8 @@
 - **Environment:** Development
 - **Result:** Passed
 
+> **Historical record.** The limitations and next steps below describe July 17. See the [later VM deployment](k3s-live-validation.md) and [validation workflow](../../../.github/workflows/infrastructure-validation.yml) for subsequent work.
+
 ## Purpose
 
 This validation confirmed that the OpenTofu configuration could authenticate to Proxmox VE, refresh the managed resource, compare configuration with live infrastructure, and verify the resulting Ubuntu LXC container.

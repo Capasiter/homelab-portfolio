@@ -9,3 +9,10 @@ __pycache__/
 *.tfstate.*
 ansible/inventory/hosts.yml
 **/kubeconfig*
+
+# Private receiver overrides and workstation files
+*.private.yaml
+*.private.yml
+.env
+.env.local
+.DS_Store

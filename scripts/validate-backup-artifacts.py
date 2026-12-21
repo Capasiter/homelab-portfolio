@@ -104,7 +104,7 @@ def validate_backup_dir(path, host, prefix="k3s-etcd"):
     baseline_dir = os.path.join(root, "etcd", host, "baseline")
     token_dir = os.path.join(root, "token", host)
 
-    # --- rolling snapshots: existence and sidecar format only ---
+    # --- rolling snapshots: existence, sidecar format and digest verification ---
     try:
         entries = sorted(os.listdir(etcd_dir))
     except OSError:
@@ -133,7 +133,7 @@ def validate_backup_dir(path, host, prefix="k3s-etcd"):
             except ArtifactError as exc:
                 fail(exc.check, exc.message, exc.path)
 
-    # --- baseline: existence and sidecar format only ---
+    # --- baseline: existence, sidecar format and digest verification ---
     try:
         blist = sorted(os.listdir(baseline_dir))
     except OSError:
@@ -583,7 +583,18 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.@-]*", args.host):
         parser.error("Host must be a hostname or user@hostname")
 
-    result = validate_backup_dir(args.backup_dir, args.host, args.prefix)
+    try:
+        result = validate_backup_dir(args.backup_dir, args.host, args.prefix)
+    except ArtifactError as exc:
+        result = {
+            "schema_version": "1",
+            "backup_dir": os.path.abspath(args.backup_dir),
+            "host": args.host,
+            "findings": [_record(exc.check, args.backup_dir, "fail")],
+            "errors": [f"{exc.check}: {exc.message}"],
+            "passed": False,
+            "limitations": ["No artifacts were checked."],
+        }
     if args.as_json:
         print(json.dumps(result, indent=2))
     else:

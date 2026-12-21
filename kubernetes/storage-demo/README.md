@@ -1,5 +1,9 @@
 # Unraid-backed storage demo
 
+The demo tested three separate outcomes. A second node could read the file, an isolated restore reproduced both files and their metadata, and the nightly timer produced a verified archive. The data and backup still share a physical host.
+
+[Fresh PVC restore](#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) | [First scheduled backup](#first-scheduled-full-volume-backup-2026-12-11-cst) | [Backup implementation](../../ansible/roles/k3s_app_backup/files/k3s-app-backup.sh)
+
 ## Configuration
 
 - Static NFS PV: storage-demo-nfs; PVC: storage-demo-data.
@@ -63,8 +67,7 @@ with an overwrite guard and without removing the original.
 The restored file passed SHA-256 verification, and cmp confirmed that
 original and restored contents match.
 
-Scope: one test file restored under a new name. Full-volume recovery,
-data-loss recovery, automated backups and retention remain untested.
+This October exercise restored one file under a new name. The later tests below cover full-volume recovery, scheduled backups and retention.
 Application data and this backup reside on the same Unraid host;
 this is not protection against loss of that host.
 
@@ -105,3 +108,25 @@ backup artifact + manifest exist and pass sha256sum -c; Phase A recovers
 this is not protection against loss of that host. The destructive live
 restore (Phase B) was not run — Phase A is the sufficient, non-destructive
 proof for the portfolio. (Phase B can be added later if needed.)
+
+## Full-volume restore to a fresh PVC (2026-12-10 CST)
+
+**Result: passed.** The manual storage-demo archive `20261210T210431Z` passed its SHA-256 check. Both files were restored into the empty `restored-app-data` local-path PVC on `k3s-server-02` in the drill namespace.
+
+The `restore-verify` pod mounted the PVC read-only and ran as UID 99 and GID 100. Both `persistence-proof.txt` and `restored-proof.txt` matched the backup manifest SHA-256 hashes and retained UID 99, GID 100, and mode 0644.
+
+The live volume and backup copies share one physical Unraid system. This drill verified recovery from an available archive. Recovery from Unraid host loss remains untested.
+
+The repeatable validation procedure is documented in the [application restore verifier](../../docs/application-restore-verifier.md).
+
+## First scheduled full-volume backup (2026-12-11 CST)
+
+**Result: passed.** The systemd timer fired automatically at 03:50:12 CST. The backup service completed successfully with `Result=success` and exit code `0` at 03:50:13 CST. The next run was scheduled for December 12 at 03:50:24 CST.
+
+The run published archive `20261211T095012Z` containing two regular files. `sha256sum -c artifact.sha256` reported `storage-demo-data.tar: OK`. The archive recorded both files with UID `99`, GID `100`, and mode `0644`.
+
+The independent application restore verifier compared the scheduled archive with `/mnt/k3s-app-data`. Both files matched their expected SHA-256, UID, GID, and mode, and the verifier exited `0`.
+
+Rolling retention kept exactly three verified backup directories: `20261106T182054Z`, `20261210T210431Z`, and `20261211T095012Z`.
+
+This scheduled run proves unattended execution and artifact integrity. It did not repeat the fresh-PVC restore; that recovery test is documented separately above. The source data and backup copies still share one physical Unraid system.

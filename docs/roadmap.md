@@ -1,0 +1,24 @@
+# Infrastructure validation roadmap
+
+The [portfolio](../README.md) links to completed tests. These are the open questions I would tackle next.
+
+## Recovery priorities
+
+| Question | Evidence needed to close it |
+| --- | --- |
+| Which VMs can I recover? | Match the guest inventory to the latest successful backup for each VM. Restore a selected guest on an isolated network and verify the services it provides. |
+| Can I recover without the original desktop? | Retrieve the recovery key independently, restore onto a second trusted machine, check repository integrity and run the tools without resuming queued work. |
+| Would the application survive a node change? | Reschedule the storage demo onto another node in a controlled test. Verify the mount, file hashes, ownership and permissions from the replacement pod. |
+| What if the storage server fails? | Recover a separate encrypted copy without access to the original storage server. Record elapsed time, missing dependencies and verifier results. |
+
+These exercises extend the [single-node etcd restore](etcd-restore-g2-evidence-2026-11-26.md), [application volume test](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) and [workstation archive checks](ai/OMARCHY-WORKSTATION.md).
+
+## Operations
+
+- **Alert quality.** Compare firing alerts with notification attempts and failures. Check grouping and repeat intervals before changing routes. Verify one approved critical test end to end.
+- **API availability.** Repeat the [virtual IP failover exercise](../ansible/docs/k3s-api-vip-validation.md) with bounded request timeouts and timestamped probes. Record the longest observed interruption.
+- **Diagnostic accuracy.** Compare a controlled Kubernetes fault with the diagnostic tool’s conclusion and the operator’s findings. Keep live evidence separate from [synthetic rule tests](../labs/diagnostics/README.md).
+
+## Longer-term options
+
+Independent object storage, centralized log search and workload network policies are design options. Each needs a cost or operational impact assessment, a rollback plan and an acceptance test before deployment.

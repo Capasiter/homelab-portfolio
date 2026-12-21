@@ -1,27 +1,41 @@
 # Session state
 
-**Last updated:** 2026-11-27 (America/Chicago)
+**Last updated:** 2026-12-20 (America/Chicago)
 
 ## Current state
 
-- **G1 alert delivery:** complete.
-- **G3 PVC backup:** Phase A non-destructive restore proof complete.
-- **G2 etcd restore:** **PASS 2026-11-26** in isolated Proxmox VM 404 (k3s-restore-lab-01).
-- Proxmox host: 192.168.0.202; restored VM address: 192.168.0.182; Unraid: 192.168.0.102.
-- K3s v1.36.5+k3s1 restored the selected compressed etcd snapshot. Snapshot checksum was OK, restore completion was logged, the service was active, /readyz returned ok, restored namespaces were Active, and the restore node was Ready control-plane,etcd.
-- Air-gapped K3s system images and kube-vip were imported locally; kube-vip reached Ready.
-- G2 proves isolated restore validation only. It does not prove production failover, application-volume recovery, or multi-node rejoin.
+- `DOC` A controlled G1 notification reached the phone. Public receiver examples use placeholders. Current delivery requires separate verification.
+- `DOC` G2 isolated etcd restore passed in VM 404 on 2026-11-26. The last recorded state on December 11 had K3s stopped and the NIC connected; current live state is unverified.
+- `CI` G3 full-volume application backup is implemented. PR #90 records a successful restore into a fresh PVC with pod-level checksum, UID, GID, and mode verification.
+- `CI` PR #91 adds a repeatable read-only application restore verifier with eight fixture outcomes.
+- `CI` PR #92 records the bounded Hermes and K8sGPT evaluations with their human-adjudicated limits.
+- `CI` PR #93 records the first unattended VM401 application backup. The timer fired automatically, the service exited 0, the artifact checksum passed, the independent verifier exited 0, and three rolling backups were retained.
+- `DOC` The initial read-only K8sGPT run produced unsafe ConfigMap advice without a captured exit code. A repeat scan exited 0 with no problems detected. Phase 6.5 still needs one controlled diagnostic finding with complete evidence.
+- `DOC` Hermes reviewed the PR #91 staged diff with `qwen3.5-9b`. Human adjudication confirmed 0 of 4 claimed bugs; one claim prompted an additional regression fixture.
+- `DOC` A corrected overnight Hermes audit completed 12 read-only tasks against pinned commit `7405c7b`. Human review found multiple false positives and contradictory claims; none were applied.
+- `DOC` Live application data and current backup copies still share one physical Unraid system.
 
-## Next task
+- `DOC` The operating model was published in PR #94.
+- `CI` PR #98 added the [offline diagnostics replay](../../labs/diagnostics/README.md). The 928 cases test reviewed rules against synthetic inputs.
+- `DOC` The [December 20 workstation check](OMARCHY-WORKSTATION.md#encrypted-backup-check) records a scheduled encrypted export, an isolated restore and a manual follow-up. Independent workstation recovery remains untested.
 
-Run one read-only K8sGPT diagnosis against isolated VM 404. Capture the model, command, output, and exit code. Do not enable autonomous remediation or modify the production cluster.
+## Recovery limits
+
+The [single-node etcd drill](../etcd-restore-g2-evidence-2026-11-26.md) did not test production failover. The [fresh-PVC drill](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) required an available archive. Both the source and the archive reside on Unraid, so recovery after loss of that host remains unverified.
+
+## Next tasks
+
+See the [active queue](MORNING-QUEUE.md) for outstanding checks and the [roadmap](../roadmap.md) for acceptance criteria.
 
 ## Source documents
 
-- docs/ai/MORNING-QUEUE.md — current queue
-- docs/etcd-restore-g2-evidence-2026-11-26.md — live G2 evidence
-- docs/ai/K8SGPT-EVALUATION.md — next-step plan
+- `docs/ai/MORNING-QUEUE.md` — current queue
+- `kubernetes/storage-demo/README.md` — application backup and restore evidence
+- `docs/application-restore-verifier.md` — repeatable restore verification
+- `docs/ai/local-ai-code-review-evaluation-2026-12-10.md` — Hermes evaluation and human adjudication
+- `docs/ai/k8sgpt-local-model-evaluation-2026-12-10.md` — read-only K8sGPT evaluation and limits
+- `docs/etcd-restore-g2-evidence-2026-11-26.md` — isolated etcd restore evidence
 
 ## Working rules
 
-Read-only by default. Ask Lee before writes, deletes, resets, reboots, networking changes, installs, or production-cluster actions. Never expose tokens, keys, passwords, or kubeconfigs. Report command, result, and exit code.
+Read-only by default. Ask Lee before writes, deletes, resets, reboots, networking changes, installs, cloud applies, or production-cluster actions. Never expose tokens, keys, passwords, or kubeconfigs. Report commands, results, and limits.

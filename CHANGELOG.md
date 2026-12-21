@@ -8,6 +8,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Architecture and rollout diagrams tracing the service, API and storage paths.
+- Regression tests for missing, mismatched and tampered recovery inputs.
+- Offline replay of eight Kubernetes triage rules against 928 synthetic observations.
+- Local Markdown link and heading checks in CI.
+- December 20 workstation recovery results and updated storage diagram.
+- Rollout troubleshooting case study with the observed timeout, corrective controls, and 148-request follow-up result.
+- Fresh-PVC application recovery evidence and a repeatable read-only restore verifier with isolated CI fixtures.
+- Human-adjudicated Hermes and K8sGPT evaluation records, including false-positive and unsafe-recommendation limits.
+- Repository operating model and an adjudicated overnight Hermes audit record defining sources of truth, snapshot pinning, AI boundaries, and human-review controls.
+- Omarchy workstation integration note, distinguishing locally reported observations from independently verified infrastructure evidence.
+- Engineering workflow and recovery architecture diagrams documenting review gates and separate recovery paths.
+
+### Changed
+
+- The disposable restore-lab reset requires explicit confirmation and validates staged inputs before stopping K3s.
+- The PVC validator rejects malformed identities and exact-phase mismatches. Missing backup directories now produce a structured failure.
+- Replaced public webhook destinations with placeholders and retired the legacy ConfigMap deployment script. Live deployments require private receiver values.
+- Refreshed infrastructure and roadmap diagrams, including the shared physical failure domains and planned off-system backup.
+- Shortened the portfolio README and moved proposed work into `docs/roadmap.md`.
+- Updated current backup claims after the first unattended VM401 application backup completed.
+
+### Validated
+
+- The December 10 manual archive was restored into a fresh PVC; a read-only pod verified file hashes, UID, GID, and mode.
+- The first scheduled VM401 application backup fired automatically on December 11, exited `0`, passed its artifact checksum and independent verifier checks, and retained three rolling backups.
+
+## [0.10.0] - 2026-12-10
+
+### Added
+
+- Recurring full-volume backups for the `storage-demo` NFS export on VM401, with a preserved baseline and three verified rolling backups.
 - Unraid-backed shared-storage demo with documented NFS persistence, cross-node read, and single-file backup/restore validation.
 - K3s health check now reports the storage-demo Deployment rollout and matching pod state.
 - Local PVC status validator, K3s health-check integration, and fixture coverage in CI.
@@ -17,7 +48,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - LM Studio connection documentation for the Windows-to-Linux reverse SSH tunnel and basic Hermes/Continue generation checks.
 - Isolated G2 etcd restore-validation drill passed on 2026-11-26 in Proxmox VM 404 using K3s v1.36.5+k3s1; see `docs/etcd-restore-g2-evidence-2026-11-26.md`.
 
+### Changed
+
+- Corrected the app backup service executable condition so systemd applies it.
+
+### Validated
+
+- A manual VM401 backup completed and its stored archive checksum passed; the daily timer is enabled and active.
+- The etcd timer and captured etcd file fingerprints remained unchanged and verified.
+
 ### Known limitations
+
+- Prometheus, Alertmanager, and Grafana PVCs use other storage and are not covered by this app-data backup. A restore drill has not been performed.
 
 - Cross-node Deployment rescheduling and full application-volume recovery remain untested; the documented single-file restore is not protection against loss of the shared Unraid host.
 - Basic local AI generation checks establish connectivity, not answer accuracy or autonomous operational reliability.

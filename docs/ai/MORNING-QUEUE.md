@@ -1,38 +1,9 @@
-# Morning Queue — the single live working queue
+# Open validation work
 
-> **Purpose:** one place for *what's done, what's blocked, and the 2–3 things Lee must answer*. Replaces ad-hoc phone summaries (D-026-6). The agent updates this at the end of every work block; Lee answers the decisions; the agent executes. Keep it short — if it's long, split the work.
+Updated December 20, 2026. See [recorded results](SESSION_STATE.md) for prior work and the [roadmap](../roadmap.md) for the full test plan.
 
-> **Rule:** this is a *queue*, not a log. `SESSION_STATE.md` is the full history; this file is only the live "next" and "needed." Mirror the "Needed from Lee" section to the phone when a work block finishes.
+1. **Recovery coverage.** Compare guest inventory with available backups. Test independent key retrieval and a separate-target restore. Retain local worktrees until their unpublished changes have been reconciled individually.
+2. **Alert quality.** Verify receiver configuration privately and review firing alerts, repeat intervals and delivery counts. Obtain approval before changing a route or sending a test.
+3. **Diagnostic evidence.** Capture one controlled K8sGPT finding in isolation with command, output, exit status and an independent explanation. Keep live workloads out of fault injection tests.
 
-**Last updated:** 2026-11-27 (Bionic) — isolated G2 restore drill passed; K8sGPT evaluation is next.
-
-File counts re-derived via `git status`: **15 modified + 13 untracked = 28**, HEAD `1d12dd4`, stash intact. Token-handling approval remains deferred; no backup jobs started; no commits/pushes.
-
----
-
-## Done (this stretch)
-- **P-3/P-6/P-7 cleanup DONE**: gitignore already in place; storage-demo Explore row added to README; stale duplicate `docs/diagrams/future-architecture.svg` removed.
-- **G1 (alert delivery) DONE (CI/LIVE)**: ntfy spam fixed, Watchdog routed to `"null"` receiver (PR #70).
-- **G3 (PVC full-volume) DONE (CI/LIVE)**: build (`k3s_app_backup` role, PR #75) + first backup + Phase A non-destructive restore proof (LIVE 2026-11-06).
-- **CI checks for `k3s_app_backup` DONE**: added syntax-check, role-lint, template-render steps (PR #78 merged).
-- **Hermes↔LM Studio connection RESOLVED**: reverse SSH tunnel working; Hermes using `qwen/qwen3.5-9b` (non-reasoning model) for fast responses.
-
-## Current next step
-- ✅ **G2 execution complete (LIVE)**: VM 404 restored the selected snapshot, returned a Ready control-plane/etcd node, and loaded the required air-gapped images. See `docs/etcd-restore-g2-evidence-2026-11-26.md`.
-- ▶️ **K8sGPT (NEXT)**: one read-only diagnosis against isolated VM 404.
-
-## Needed from Lee (the 2–3 things)
-1. **Capabilities target**: begin with a read-only Headlamp evaluation in isolated VM 404; no production-cluster writes.
-2. **Review G3 evidence** in `kubernetes/storage-demo/README.md` — confirm it reads as portfolio-ready.
-3. **Publish**: last, after capability evaluation evidence is captured.
-
-## What's ready to run on the go (no further input needed)
-- **G2 drill**: complete; evidence is in `docs/etcd-restore-g2-evidence-2026-11-26.md`.
-- **K8sGPT**: ready — one read-only diagnosis against isolated VM 404.
-- **Capabilities**: plan ready — start with Headlamp in the isolated cluster.
-
-## Open PRs
-- None. G2 documentation repair merged as PR #82; current main is the source of truth.
-
-## Big picture
-- **G1:** DONE ✅ · **G2:** DONE ✅ · **G3:** DONE ✅ · **CI for k3s_app_backup:** DONE ✅ · **Hermes↔LM Studio:** RESOLVED ✅ · **K8sGPT:** READY · **Capabilities:** PLAN READY · **Publish:** last.
+Cloud provisioning and changes to live systems require separate review and approval.

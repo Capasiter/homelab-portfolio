@@ -1,6 +1,6 @@
 # Argo CD Inspection Checklist
 
-> Warning: Do not install Argo CD yet.
+> Historical pre-install checklist. See the [deployed applications and drift exercise](../../kubernetes/argocd/README.md) for subsequent results.
 
 This checklist prepares the homelab portfolio repo for Argo CD while keeping a clear boundary between infrastructure management and application management.
 

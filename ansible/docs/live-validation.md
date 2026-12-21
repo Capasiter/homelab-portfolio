@@ -1,5 +1,7 @@
 # Ansible Linux Baseline Live Validation
 
+> Historical record. Results and limitations describe this stage of the build. See the [Ansible overview](../README.md) for subsequent validation and recovery evidence.
+
 - **Validation date:** July 18, 2026
 - **Environment:** Development
 - **Result:** Passed

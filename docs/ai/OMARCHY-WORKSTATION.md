@@ -1,0 +1,51 @@
+# Omarchy workstation integration
+
+**Initial assessment** 2026-12-18. See the [December 20 restore results](#encrypted-backup-check) for the follow-up.
+
+## Roles and boundaries
+
+| Component | Role | Evidence level |
+|---|---|---|
+| Omarchy desktop | Linux engineering workstation; dual RTX 3060 (12 GB each), 64 GB installed RAM; LM Studio and Hermes for bounded local review and approved implementation | Hardware and model inventory reported by the operator |
+| Omarchy laptop | Lightweight terminal for remote operations and review | Intended role; persistent remote connectivity remains unverified |
+| VM405 | Separate local inference environment | Prior bounded inference evidence; current availability unverified |
+| GitHub | Authoritative published project, CI and human-reviewed change history | Repository evidence |
+
+The [operating model](../operating-model.md) separates private operational tools and personal job-search records from this public portfolio. AI tools do not have authority to deploy infrastructure or merge their own changes.
+
+## Local engineering observations
+
+The operator supplied these local reports. Their original logs were not available for independent review during this documentation update.
+
+| Date | Reported result | Limit |
+|---|---|---|
+| Dec 16 | 52 offline checks (10 PVC, 18 evidence collection, 24 backup validator), six applied-learning checks and OpenTofu formatting passed | Historical report; not a fresh run against this PR |
+| Dec 17 | Automated review stopped after a local inference HTTP 500 response; no fallback was observed | Retry and failure-handling improvements remain unverified |
+| Dec 18 | A subsequent team review completed its lead, three topic reviews and ranked decisions | Completion does not establish accuracy |
+| Dec 18 | Four archive sets reportedly extracted with 715 files byte-matched per archive; Git integrity checks reportedly passed for both restored repositories | Original logs not independently reviewed; full workstation recovery on another target not demonstrated |
+
+The local AI also reported a separate clean Git worktree based on current upstream. A clean worktree alone does not prove that older uncommitted changes were integrated. Review each intended change against upstream, retain the original checkout, and inspect the proposed diff before publication.
+
+## Recovery acceptance criteria
+
+- Preserve dated archive manifests, integrity results and command exit codes, without publishing sensitive paths or secrets.
+- Exercise missing, corrupt and stale artifacts separately; assert expected failures rather than accepting unconditional success.
+- Restore to an isolated target; verify essential files, permissions, Git integrity and repeatable tool availability.
+- Record elapsed recovery time and unresolved dependencies. Do not claim a full workstation restore before those checks pass.
+
+See the [recovery architecture](../../diagrams/recovery-architecture.svg), [engineering workflow](../../diagrams/engineering-workflow.svg), and the separately verified [application backup and restore evidence](../../kubernetes/storage-demo/README.md).
+
+## Encrypted backup check
+
+On December 20, 2026, the first scheduled export copied encrypted engineering and homelab archives to Unraid. A separate verification job read the bundle back and extracted it into temporary storage. The original working directories stayed in place.
+
+| Local time (CST) | Observed result |
+| --- | --- |
+| 00:00 and 00:20 | Homelab and engineering snapshots completed. |
+| 00:40 | The export service wrote the encrypted bundle and verified its contents on readback. |
+| 01:00 | The isolated restore verified 1,090 engineering files, 965 homelab files, 24 queue records, both Git repositories and 32 unpublished paths. |
+| 08:07 | After new tooling was added, a second export and restore verified 1,110 engineering files and 965 homelab files. The decrypted bundle matched a rebuild from the latest two snapshots byte for byte. |
+
+The first scheduled test ran once. I then enabled a recurring 01:00 check and ran that service manually. A separate negative test showed why the timestamp matters. The same valid archive passed for its own backup day and failed when evaluated against the next day’s requirements.
+
+These are summarized workstation service and restore logs. The private archives, keys and controller stay outside this repository. This exercise used the original desktop to decrypt the copy. Independent key retrieval and full reconstruction on a different machine remain open.

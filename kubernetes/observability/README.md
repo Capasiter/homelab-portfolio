@@ -59,7 +59,7 @@ flowchart TD
 - `namespace.yaml` declaratively creates the `monitoring` namespace.
 - `kube-prometheus-stack-values.yaml` contains resource limits, retention, storage, and K3s-specific monitoring decisions.
 - Grafana credentials are stored in the separately managed `monitoring-grafana-admin` Kubernetes Secret.
-- No passwords, tokens, kubeconfig data, or live Secrets are stored in Git.
+- The checked-in webhook destinations use the reserved `.invalid` domain. Keep real destinations outside Git and rotate any previously published topic.
 
 ## Resource and Storage Plan
 
@@ -102,6 +102,8 @@ helm template monitoring prometheus-community/kube-prometheus-stack \
   --values kubernetes/observability/kube-prometheus-stack-values.yaml
 ```
 
+For a live installation, supply a private Helm values file with the complete `alertmanager.config.receivers` list, including the quoted `"null"` receiver. Helm replaces lists as a unit. Replace all three placeholder URLs there and protect the file and rendered output. Set `PRIVATE_VALUES` to its path before using this example. The historical ConfigMap omits the Watchdog exclusion. Its former deployment script exits before contacting any system. Run `python3 scripts/check-alert-examples.py` from the repository root with PyYAML installed to verify the public receiver examples.
+
 Deploy or upgrade the pinned stack with rollback on failure:
 
 ```bash
@@ -109,6 +111,7 @@ helm upgrade --install monitoring prometheus-community/kube-prometheus-stack \
   --version 88.3.0 \
   --namespace monitoring \
   --values kubernetes/observability/kube-prometheus-stack-values.yaml \
+  --values "${PRIVATE_VALUES:?Specify a private values file}" \
   --atomic \
   --wait \
   --wait-for-jobs \
@@ -216,20 +219,18 @@ Alertmanager routes alerts to an [ntfy](https://ntfy.sh) topic by severity, usin
 
 | Severity | Receiver | repeat_interval | Notes |
 |---|---|---|---|
-| `critical` | `ntfy-critical` | 1h | Pages immediately (10s group wait) |
+| `critical` | `ntfy-critical` | 1h | 10s group wait |
 | `warning` | `ntfy-warning` | 8h | Batched, lower urgency |
-| `info` | dropped | — | Log-only, no push |
+| Other, including `info` | `ntfy-default` | 4h | Fallback after a 30s group wait |
 | `Watchdog` | `"null"` | — | Always-firing pipeline self-test; routed to a no-op receiver so it does not page |
 
-The always-firing **Watchdog** alert (severity `none`) is a pipeline self-test, not a real incident. It is routed to a named `"null"` receiver (a receiver with no `webhook_configs`) so Alertmanager still evaluates and records it — proving the pipeline works — without pushing to the phone. Real `critical` and `warning` alerts still deliver.
+The first route sends **Watchdog** to a quoted `"null"` receiver with no webhook. An unquoted YAML null is not a receiver name. The remaining routes change grouping and repeat intervals. They do not set phone priority or bypass Do Not Disturb.
 
-**Validation (LIVE):** the full path Prometheus → Alertmanager → ntfy → phone was confirmed end-to-end (a test alert was received on the phone). After the Watchdog routing change, Alertmanager reloaded the config cleanly (`2/2 Running`, 0 restarts, CR `RECONCILED=True`).
-
-**Known limitation of the `"null"` receiver:** the built-in `receiver: null` is dropped by the Prometheus Operator's config generator, and an unquoted `name: null` is parsed as YAML null (not the string `"null"`), which makes Alertmanager fail to load (`missing name in receiver`). The working form is a quoted `name: "null"` receiver.
+A historical test alert reached the phone. To investigate excess notifications, compare the installed route order with the Helm values, then check firing alerts by name and severity. Unmatched alerts reach the default webhook, and all three webhooks send resolved notifications. These are possible sources of volume. A running Alertmanager pod alone cannot confirm delivery or the cause of a notification burst.
 
 ## Next Steps
 
-1. Add acknowledgement and on-call escalation for `critical` alerts (delivery itself is working).
+1. Add acknowledgement and on-call escalation for `critical` alerts.
 2. Evaluate Blackbox Exporter redundancy and alert when the expected probe time series disappears.
 3. Expand controlled testing to partial replica loss, node and network failure, slow responses, and intermittent errors.
 4. Capture timestamped evidence to measure detection, firing, notification, and recovery latency.

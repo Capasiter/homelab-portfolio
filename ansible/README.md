@@ -4,7 +4,7 @@ This project applies a repeatable Ubuntu Linux baseline and deploys an isolated 
 
 OpenTofu manages infrastructure lifecycle. Ansible configures operating-system packages, timezone, SSH security, kernel and networking prerequisites, K3s bootstrap, sequential server joins, and runtime validation.
 
-> **Current status:** The Linux baseline is live-validated on one Ubuntu LXC and three isolated Ubuntu VMs. K3s `v1.36.2+k3s1` is deployed across three control-plane and etcd members, all reporting Ready. A complete cluster playbook rerun converged with `changed=0` on every node.
+> **Recorded deployment result** The Linux baseline is live-validated on one Ubuntu LXC and three isolated Ubuntu VMs. K3s `v1.36.2+k3s1` is deployed across three control-plane and etcd members, all reporting Ready. A complete cluster playbook rerun converged with `changed=0` on every node.
 
 ## Delivered Configuration
 
@@ -145,30 +145,19 @@ Replace the documentation address only in the private local SSH configuration.
 
 No upstream-router or physical-network changes are required.
 
-## Repository Structure
+## Review the implementation
 
-```text
-ansible/
-├── docs/
-│   ├── live-validation.md
-│   ├── k3s-node-validation.md
-│   └── k3s-cluster-validation.md
-├── inventory/
-│   └── hosts.example.yml
-├── playbooks/
-│   ├── linux_baseline.yml
-│   └── k3s_cluster.yml
-├── roles/
-│   ├── linux_baseline/  # Packages, timezone, and SSH hardening
-│   └── k3s_server/      # Preflight, prerequisites, configuration, installation, and validation
-├── .gitignore
-├── ansible.cfg
-└── README.md
-```
+| Question | Implementation | Evidence |
+|---|---|---|
+| How do servers join in order? | [Cluster playbook](playbooks/k3s_cluster.yml) | [Convergence and label validation](docs/k3s-cluster-validation.md) |
+| How does API access survive a leader change? | [kube-vip role](roles/k3s_api_vip/) | [Controlled failover test](docs/k3s-api-vip-validation.md) |
+| Can a snapshot start an isolated control plane? | [etcd backup role](roles/k3s_backup/) | [Single-node restore drill](../docs/etcd-restore-g2-evidence-2026-11-26.md) |
+| What protects application files separately? | [Volume backup role](roles/k3s_app_backup/) | [Fresh-volume restore and scheduled backup](../kubernetes/storage-demo/README.md) |
 
 ## Requirements
 
 - Ansible Core 2.16 or newer
+- Backup roles require the `ansible.posix` collection pinned in [requirements.yml](requirements.yml). From `ansible/`, run `ansible-galaxy collection install -r requirements.yml` before using those roles.
 - Ubuntu targets with Python 3 and OpenSSH
 - Dedicated `ansible` automation account
 - Target public-key authentication
@@ -389,15 +378,14 @@ K3s-specific controls include:
 - Proxmox is used as a forwarding-only bastion in this homelab
 - A production environment would normally use a dedicated bastion, managed VPN, or identity-aware access proxy
 - Kubernetes API clients use a kube-vip virtual IP (`10.20.0.110`); no external load balancer is deployed
-- Off-cluster etcd snapshots and the protected server token are verified, but an end-to-end isolated restore drill has not yet passed
-- Local Path Provisioner storage is node-local; shared Unraid storage is not yet integrated
-- Monitoring and alerting are deployed. Argo CD manages the WebDemo application with manual sync; automated self-healing and pruning are not enabled.
+- The isolated drill recovered one server. Full three-server recovery and loss of the physical host remain outside that test.
+- The storage demo uses shared NFS. Its live volume and backup archives depend on one Unraid system.
+- [Argo CD](../kubernetes/argocd/README.md) reconciled WebDemo manually. Automated self-healing and pruning were outside the exercise.
 
-## Future Milestones
+The [etcd backup script](roles/k3s_backup/files/k3s-backup.sh) logs a warning and skips the server token if it cannot read it. A successful snapshot job alone does not confirm that a matching token is available for recovery. See the [staging notes](docs/k3s-restore-lab.md) for the limits of the historical restore playbooks.
 
-Planned production-oriented improvements include:
+## Further validation
 
-1. Complete a passing isolated etcd restore exercise.
-2. Integrate shared persistent storage from Unraid.
-3. Add Kubernetes network-policy controls.
-4. Expand GitOps coverage after validating manual WebDemo reconciliation.
+1. Repeat recovery with a copy stored independently of the Unraid host.
+2. Measure application availability during a controlled failover.
+3. Exercise recovery of multiple control-plane members in isolation.

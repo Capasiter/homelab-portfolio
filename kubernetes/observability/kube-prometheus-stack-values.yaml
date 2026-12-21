@@ -55,29 +55,9 @@ alertmanager:
             requests:
               storage: 1Gi
 
-  # ── Alert routing (G1: alert delivery) ──────────────────────────────────
-  # Tiered severity routing via ntfy push notifications.
-  #
-  #   critical  → ntfy (urgent, breaks through DND)
-  #   warning   → ntfy (default priority)
-  #   info      → dropped (log-only, no push)
-  #   Watchdog  → null receiver (see note below)
-  #
-  # The ntfy topic URL is the ONLY secret-ish value here. It is a random
-  # string you choose at https://ntfy.sh (no account needed). Anyone who
-  # knows the topic can read the alerts, so treat it like a password.
-  #
-  # To change the topic later: edit the url below, `helm upgrade`, done.
-  #
-  # ── Watchdog: why it goes to a null receiver ────────────────────────────
-  # The kube-prometheus-stack ships a "Watchdog" alert with severity "none"
-  # that fires *forever by design* — it is a pipeline self-test (a "dead
-  # man's snitch") proving Prometheus → Alertmanager → a receiver works.
-  # It is NOT a real incident. If it routed to ntfy it would re-push to the
-  # phone every repeat_interval (4h) and spam Lee. So we route it to a
-  # `null` receiver: Alertmanager still evaluates and records it (the pipeline
-  # is still proven), but nothing is sent. Real critical + warning alerts
-  # still page; info stays dropped.
+  # Public example. Supply private destinations outside Git.
+  # Watchdog is discarded first. Critical and warning use distinct
+  # repeat intervals. Other alerts, including info, reach ntfy-default.
   config:
     route:
       receiver: ntfy-default
@@ -96,7 +76,7 @@ alertmanager:
         - receiver: "null"
           matchers:
             - alertname = Watchdog
-        # Critical: page immediately, no grouping delay
+        # Critical: 10-second grouping delay
         - receiver: ntfy-critical
           matchers:
             - severity = critical
@@ -122,17 +102,17 @@ alertmanager:
 
       - name: ntfy-default
         webhook_configs:
-          - url: https://ntfy.sh/lee-homelab-8x7k2m
+          - url: https://notifications.invalid/replace-me
             send_resolved: true
 
       - name: ntfy-critical
         webhook_configs:
-          - url: https://ntfy.sh/lee-homelab-8x7k2m
+          - url: https://notifications.invalid/replace-me
             send_resolved: true
 
       - name: ntfy-warning
         webhook_configs:
-          - url: https://ntfy.sh/lee-homelab-8x7k2m
+          - url: https://notifications.invalid/replace-me
             send_resolved: true
 
 grafana:
