@@ -43,6 +43,17 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 | Would GitOps detect an unexpected change? | Changed the replica count outside Git. Argo CD detected drift. Manual reconciliation returned the app to three available replicas. | [Before and after](kubernetes/argocd/README.md) |
 | Would a service failure reach an operator? | Observed a controlled alert fire and recover. Confirmed a notification on the phone during a separate delivery test. | [Monitoring and alerts](kubernetes/observability/README.md) |
 
+## Skills demonstrated by evidence
+
+| Skill | Evidence in this repository |
+| --- | --- |
+| Linux systems administration | [Ansible baseline and idempotence validation](ansible/docs/k3s-cluster-validation.md) |
+| Kubernetes operations | [K3s rollout troubleshooting](kubernetes/k8s-learning/README.md), [API VIP failover](ansible/docs/k3s-api-vip-validation.md) |
+| Infrastructure as code | [OpenTofu environments and validation](proxmox/opentofu/README.md) |
+| Backup and recovery | [Fresh-PVC application recovery](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst), [restore verifier](docs/application-restore-verifier.md) |
+| Monitoring and incident response | [Observability and alert validation](kubernetes/observability/README.md) |
+| Testing and safe automation | [Offline validation demo](#run-a-check-locally), [CI workflow](.github/workflows/infrastructure-validation.yml) |
+
 ## Run a check locally
 
 ### Would the alert rules catch an incident?
