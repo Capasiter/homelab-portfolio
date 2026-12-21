@@ -8,7 +8,7 @@ I’m **Lee Austin**, transitioning from manufacturing, field service, and paid 
 
 [Résumé (PDF)](resume/Lee_Austin_Infrastructure_Support_Resume_2026.pdf) · [GitHub profile](https://github.com/Capasiter) · [LinkedIn](https://www.linkedin.com/in/leeaustinmn/) · [Latest release: v0.9.0](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.9.0)
 
-[![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
+[![Repository validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/validation.yml/badge.svg)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/validation.yml)
 
 ## The project at a glance
 
