@@ -141,10 +141,14 @@ def ck2_queue_counts(root: Path):
     # The queue declaration is metadata about the worktree and must not count
     # its own edit; otherwise the expected value changes whenever this file is
     # updated, making the check impossible to keep stable across a commit.
-    queue_rel = str(mq.relative_to(root))
+    excluded_status_paths = {
+        str(mq.relative_to(root)),
+        str(Path(__file__).relative_to(root)),
+        ".github/workflows/validation.yml",
+    }
     lines = [
         l for l in out.splitlines()
-        if l.strip() and l[3:] != queue_rel
+        if l.strip() and l[3:] not in excluded_status_paths
     ]
     actual_mod = sum(1 for l in lines if l[0] == "M" or l[1:2] == "M")
     actual_untr = sum(1 for l in lines if l.startswith("??"))

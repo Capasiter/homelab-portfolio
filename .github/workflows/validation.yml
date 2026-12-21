@@ -1,0 +1,21 @@
+name: Repository validation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  local-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Run PVC validator fixtures
+        run: ./test-pvc-validator/test-runner.sh
+
+      - name: Run applied-learning checks
+        run: python3 scripts/applied-learning-checks.py
