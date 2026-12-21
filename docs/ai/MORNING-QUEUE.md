@@ -6,7 +6,7 @@
 
 **Last updated:** 2026-11-27 (Bionic) — isolated G2 restore drill passed; K8sGPT evaluation is next.
 
-File counts re-derived via `git status`: **15 modified + 15 untracked = 30**, HEAD `1d12dd4`, stash intact. Token-handling approval remains deferred; no backup jobs started; no commits/pushes.
+File counts re-derived via `git status`: **15 modified + 13 untracked = 28**, HEAD `1d12dd4`, stash intact. Token-handling approval remains deferred; no backup jobs started; no commits/pushes.
 
 ---
 
