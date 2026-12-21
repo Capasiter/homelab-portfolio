@@ -4,6 +4,8 @@
 
 I built a three-server Kubernetes lab on a single Proxmox host. My main test is whether someone can still use an application while I change the system beneath it. I check that from outside the cluster, then trace failures through the ingress, service and pods.
 
+**Seeking:** Linux support, systems administration and infrastructure operations roles.
+
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
 ## Start here
@@ -50,8 +52,8 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 | Linux systems administration | [Ansible baseline and idempotence validation](ansible/docs/k3s-cluster-validation.md) |
 | Kubernetes operations | [K3s rollout troubleshooting](kubernetes/k8s-learning/README.md), [API VIP failover](ansible/docs/k3s-api-vip-validation.md) |
 | Infrastructure as code | [OpenTofu environments and validation](proxmox/opentofu/README.md) |
-| Backup and recovery | [Fresh-PVC application recovery](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst), [restore verifier](docs/application-restore-verifier.md) |
-| Monitoring and incident response | [Observability and alert validation](kubernetes/observability/README.md) |
+| Backup and recovery (from an available archive) | [Fresh-PVC application recovery](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst), [restore verifier](docs/application-restore-verifier.md) |
+| Monitoring and alert delivery (lab) | [Controlled alert and delivery validation](kubernetes/observability/README.md#controlled-availability-test) |
 | Testing and safe automation | [Offline validation demo](#run-a-check-locally), [CI workflow](.github/workflows/infrastructure-validation.yml) |
 
 ## Run a check locally
@@ -91,4 +93,4 @@ The three K3s servers share **one physical host**. Losing that host is a differe
 - **Verify recovery** — [Backup inventory](docs/backup-evidence-collector.md), [archive validation](docs/backup-artifact-validator.md) and [workstation recovery results](docs/ai/OMARCHY-WORKSTATION.md#encrypted-backup-check).
 - **Review changes** — [GitHub Actions](.github/workflows/infrastructure-validation.yml) checks code and fixtures without deploying to the lab. The [engineering notes](docs/ai/INDEX.md) cover local model evaluations and review decisions.
 
-My background is in manufacturing, field service and computer repair. I’m pursuing Linux support, systems administration and infrastructure operations roles.
+My background is in manufacturing, field service and computer repair.
