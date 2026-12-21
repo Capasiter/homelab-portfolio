@@ -1,8 +1,6 @@
 # Open validation work
 
-Updated December 20, 2026. See [recorded results](SESSION_STATE.md) for prior work and the [roadmap](../roadmap.md) for the full test plan.
-
-File counts re-derived via `git status`: **2 modified + 0 untracked = 2**.
+Updated December 21, 2026. See [recorded results](SESSION_STATE.md) for prior work and the [roadmap](../roadmap.md) for the full test plan.
 
 1. **Recovery coverage.** Compare guest inventory with available backups. Test independent key retrieval and a separate-target restore. Retain local worktrees until their unpublished changes have been reconciled individually.
 2. **Alert quality.** Verify the installed receiver privately and review firing alerts, repeat intervals and delivery counts. The public examples pass, but current phone delivery and an independent path remain unverified. Obtain approval before changing a route or sending a test.
