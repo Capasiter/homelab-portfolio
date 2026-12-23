@@ -6,7 +6,7 @@ I built a three-server Kubernetes lab on a single Proxmox host. My main test is 
 
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
-[Rollout investigation](#a-rollout-succeeded-a-user-request-timed-out) · [Recovery and automation tests](#selected-engineering-work) · [Run two checks locally](#run-two-checks-locally)
+[Rollout investigation](#a-rollout-succeeded-a-user-request-timed-out) · [Recovery and automation tests](#selected-engineering-work) · [Run two checks locally](#run-a-check-locally)
 
 ## How the lab works
 
@@ -39,7 +39,7 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 | Would GitOps detect an unexpected change? | Changed the replica count outside Git. Argo CD detected drift. Manual reconciliation returned the app to three available replicas. | [Before and after](kubernetes/argocd/README.md) |
 | Would a service failure reach an operator? | Observed a controlled alert fire and recover. Confirmed a notification on the phone during a separate delivery test. | [Monitoring and alerts](kubernetes/observability/README.md) |
 
-## Run two checks locally
+## Run a check locally
 
 ### Would the alert rules catch an incident?
 
