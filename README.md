@@ -6,6 +6,8 @@ I built a three-server Kubernetes lab on a single Proxmox host. My main test is 
 
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
+[Rollout investigation](#a-rollout-succeeded-a-user-request-timed-out) · [Recovery and automation tests](#selected-engineering-work) · [Run two checks locally](#run-a-check-locally)
+
 ## How the lab works
 
 OpenTofu creates the Ubuntu VMs. Ansible configures Linux and joins all three servers to a K3s cluster. Each runs a control plane and holds an embedded etcd member. A virtual IP gives administrators one Kubernetes API endpoint even when ownership moves between servers.
@@ -39,6 +41,8 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 
 ## Run a check locally
 
+### Would the alert rules catch an incident?
+
 From the repository root with Python 3.10 or newer, run this offline test. It needs no cluster, credentials or model server.
 
 ```sh
@@ -47,7 +51,17 @@ python3 -IB labs/diagnostics/check.py
 
 The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
 
-For a second exercise, run the [application restore verifier](docs/application-restore-verifier.md) against local fixtures with `bash scripts/test-verify-app-restore.sh` on Linux.
+The reviewed rules caught **all 60 expected alerts** with zero false alarms and zero invalid results. The script also runs 24 separate checks for the five-minute threshold and missing age values.
+
+### Would a restore pass with the wrong permissions?
+
+On Linux, run the [application restore verifier tests](docs/application-restore-verifier.md) from the repository root.
+
+```sh
+bash scripts/test-verify-app-restore.sh
+```
+
+Expect eight tests to pass. One fixture changes file permissions while leaving the contents intact. The verifier must reject that restore because a matching checksum alone cannot tell you who can read the file.
 
 ## What the tests leave open
 
