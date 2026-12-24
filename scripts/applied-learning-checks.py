@@ -4,7 +4,7 @@
 Contract: docs/ai/APPLIED-LEARNINGS.md (rule register + learning register).
 This script is a READ-ONLY verifier: it never modifies files, runs infrastructure
 commands, or touches the network. The only external command is `git status` /
-`git rev-parse` (read-only), used by CK-2 to compare declared counts with reality.
+`git rev-parse` (read-only), used by CK-2 to verify the queue points to live state.
 
 Usage:  python scripts/applied-learning-checks.py [repo_root]
 Exit:   0 = all checks PASS; 1 = one or more FAIL.
@@ -123,53 +123,23 @@ def ck1_register(root: Path):
     return problems
 
 
-# ---------------------------------------------------------------- CK-2: queue counts vs git
+# ---------------------------------------------------------------- CK-2: queue worktree status instruction
 
 
-def ck2_queue_counts(root: Path):
+def ck2_worktree_status(root: Path):
     mq = root / "docs" / "ai" / "MORNING-QUEUE.md"
     if not mq.exists():
-        return ["MORNING-QUEUE.md is missing; cannot verify declared counts"]
+        return ["MORNING-QUEUE.md is missing; cannot verify worktree status guidance"]
     text = read_text(mq)
-    declared = re.findall(r"(\d+)\s+modified\s*\+\s*(\d+)\s+(?:untracked|new)", text)
-    if not declared:
-        return ["MORNING-QUEUE.md declares no file counts; it must declare 'N modified + M untracked'"]
+    if re.search(r"\d+\s+modified\s*\+\s*\d+\s+(?:untracked|new)", text, re.I):
+        return ["MORNING-QUEUE.md records transient worktree counts; use `git status --short --branch` instead"]
+    if "git status --short --branch" not in text:
+        return ["MORNING-QUEUE.md must direct operators to `git status --short --branch` for current state"]
 
-    rc, out = git_output(root, ["status", "--porcelain=v1"])
+    rc, out = git_output(root, ["status", "--short", "--branch"])
     if rc is None or rc != 0:
         return [f"git status failed (rc={rc}): {out.strip()}"]
-    # The queue declaration is metadata about the worktree and must not count
-    # its own edit; otherwise the expected value changes whenever this file is
-    # updated, making the check impossible to keep stable across a commit.
-    excluded_status_paths = {
-        str(mq.relative_to(root)),
-        str(Path(__file__).relative_to(root)),
-        ".github/workflows/validation.yml",
-        "demo.sh",
-    }
-    lines = [
-        l for l in out.splitlines()
-        if l.strip() and l[3:] not in excluded_status_paths
-    ]
-    # CI checks out a clean tree. There are no worktree counts to compare in
-    # that context; local dirty-tree validation remains enforced below.
-    if not lines:
-        return []
-    actual_mod = sum(1 for l in lines if l[0] == "M" or l[1:2] == "M")
-    actual_untr = sum(1 for l in lines if l.startswith("??"))
-
-    problems = []
-    if not any((int(a), int(b)) == (actual_mod, actual_untr) for a, b in declared):
-        detail = ", ".join(sorted({f"{a}+{b}" for a, b in declared}))
-        problems.append(
-            f"declared counts ({detail}) do not match actual git status "
-            f"({actual_mod} modified + {actual_untr} untracked). Update MORNING-QUEUE.md (Rule 1: done means proven)."
-        )
-    else:
-        stale = sorted({f"{a}+{b}" for a, b in declared if (int(a), int(b)) != (actual_mod, actual_untr)})
-        if stale:
-            problems.append("NOTE: other declarations differ (historical?): " + ", ".join(stale))
-    return problems
+    return []
 
 
 # ---------------------------------------------------------------- CK-3: secret scan
@@ -296,7 +266,7 @@ def ck6_one_way_doors(root: Path):
 REGISTERED_CHECKS = ["CK-1", "CK-2", "CK-3", "CK-4", "CK-5", "CK-6"]
 CHECKS = [
     ("CK-1", "register integrity (learnings -> enforcement mappings)", ck1_register),
-    ("CK-2", "queue declared file counts match git status", ck2_queue_counts),
+    ("CK-2", "queue worktree status is derived from Git", ck2_worktree_status),
     ("CK-3", "secret scan (docs/scripts)", ck3_secret_scan),
     ("CK-4", "relative markdown links resolve", ck4_links),
     ("CK-5", "no stale current-state outage wording", ck5_stale_wording),

@@ -34,7 +34,11 @@ done
 
 [[ -n "$endpoint" && -n "$vip" && -n "$output" ]] || { usage >&2; exit 2; }
 [[ "$iterations" =~ ^[1-9][0-9]*$ ]] || { echo "iterations must be a positive integer" >&2; exit 2; }
-[[ "$interval" =~ ^[0-9]+([.][0-9]+)?$ ]] || { echo "interval must be numeric seconds" >&2; exit 2; }
+[[ "$vip" =~ ^https://[A-Za-z0-9.-]+:[0-9]{1,5}$ ]] || { echo "VIP must be an https://host:port URL" >&2; exit 2; }
+[[ "$interval" =~ ^([1-9][0-9]*([.][0-9]+)?|0[.][0-9]*[1-9][0-9]*)$ ]] || {
+  echo "interval must be positive numeric seconds" >&2
+  exit 2
+}
 
 mkdir -p "$(dirname -- "$output")"
 : >"$output"
@@ -61,4 +65,12 @@ for ((i = 1; i <= iterations; i++)); do
   fi
 done
 
-grep -q 'status=FAILED' "$output" && exit 1 || exit 0
+if grep -q 'status=FAILED' "$output"; then
+  exit 1
+else
+  grep_status=$?
+  if ((grep_status != 1)); then
+    echo "could not inspect probe output: $output" >&2
+    exit "$grep_status"
+  fi
+fi

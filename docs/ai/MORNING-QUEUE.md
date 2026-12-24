@@ -1,6 +1,6 @@
 # Open validation work
 
-Working tree: 0 modified + 0 untracked.
+Check current worktree state with `git status --short --branch` before queueing changes.
 
 Updated December 21, 2026. See [recorded results](SESSION_STATE.md) for prior work and the [roadmap](../roadmap.md) for the full test plan.
 
