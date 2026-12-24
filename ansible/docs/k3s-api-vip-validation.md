@@ -30,6 +30,17 @@ This is **pod-level failover evidence**, not proof of uninterrupted service, nod
 
 The live implementation is a DaemonSet, not a static-pod deployment.
 
+## Evidence record
+
+| Evidence item | Recorded result | Limitation |
+|---|---|---|
+| Pre-test node and VIP checks | All three nodes were Ready; server 02 held the VIP | Terminal commands and exit codes were summarized rather than preserved verbatim |
+| Failover event | Deleting the server 02 kube-vip pod moved the VIP to server 03 | Pod deletion tests pod-level failover only |
+| Probe result | No `api-vip=FAILED` entries were found in the recorded log | The raw log is not committed and the completed request count was not independently verified |
+| Post-test state | All three kube-vip pods were Running and all three K3s nodes were Ready | This is a before/after check, not continuous monitoring |
+
+This format distinguishes recorded observations from measurements that were not captured. It does not claim zero downtime.
+
 ## Pre-test checks
 
 - Git worktree clean on `main`, matching the locally recorded `origin/main` at `155fd62`.
@@ -53,7 +64,7 @@ The VIP did not answer a ping from the workstation, but did answer from inside t
 5. Waited for the probe loop to finish.
 6. Searched the log for failures, inspected `eth0` on all three servers, listed kube-vip pods, and queried node readiness through the VIP.
 
-The probe log was stored on the workstation at `/tmp/k3s-api-vip-failover.log`. It is **not included in this report**. This report summarizes terminal output reviewed during the exercise; the full line count has not been independently verified here.
+The probe log was stored on the workstation at `/tmp/k3s-api-vip-failover.log`. It is **not included in this report**. This report summarizes terminal output reviewed during the exercise; the full line count has not been independently verified here. Exact commands, raw output and individual exit codes were not preserved as a durable evidence artifact, so this record should not be treated as a measured outage-duration result.
 
 ## Observed state transition
 
@@ -105,5 +116,18 @@ k3s-server-03   Ready    control-plane,etcd   v1.36.2+k3s1
 - Use explicit connection and request deadlines, record request latency, and monitor application traffic separately for a future bounded test.
 - Plan a separate controlled node-level failure test with backup freshness, capacity, recovery, and rollback checks first.
 - Keep physical-host failure outside the current resilience claim.
+
+The bounded read-only probe is prepared at [`scripts/api-vip-probe.sh`](../../scripts/api-vip-probe.sh). It does not perform the failover event; run it before and during an explicitly approved pod-deletion exercise, preserving its output as the raw evidence artifact:
+
+```sh
+./scripts/api-vip-probe.sh \
+  --endpoint k3s-server-01 \
+  --vip https://10.20.0.110:6443 \
+  --iterations 60 \
+  --interval 1 \
+  --output /tmp/k3s-api-vip-failover.log
+```
+
+The probe exits nonzero if any bounded readiness request fails. The live exercise still requires human approval, target verification, and separate capture of the deletion command and post-test state.
 
 No additional failure test or live infrastructure change is performed by this documentation update.

@@ -4,9 +4,17 @@
 
 I built a three-server Kubernetes lab on a single Proxmox host. My main test is whether someone can still use an application while I change the system beneath it. I check that from outside the cluster, then trace failures through the ingress, service and pods.
 
+**Seeking:** Linux support, systems administration and infrastructure operations roles.
+
+> **Lab scope:** This is a self-managed homelab, not a production environment. The evidence demonstrates repeatable infrastructure practices, troubleshooting, automation, recovery testing and operational judgment within a controlled lab.
+
 [![Infrastructure validation](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml/badge.svg?branch=main)](https://github.com/Capasiter/homelab-portfolio/actions/workflows/infrastructure-validation.yml)
 
-[Rollout investigation](#a-rollout-succeeded-a-user-request-timed-out) · [Recovery and automation tests](#selected-engineering-work) · [Run two checks locally](#run-a-check-locally)
+## Start here
+
+- **Troubleshooting:** [When a rollout succeeded but a user request timed out](kubernetes/k8s-learning/README.md)
+- **Recovery:** [Application volume restore and verification](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst), plus the [selected engineering work](#selected-engineering-work)
+- **Reproducibility:** [Run the safe local validation demo](#run-a-check-locally)
 
 ## How the lab works
 
@@ -39,6 +47,17 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 | Would GitOps detect an unexpected change? | Changed the replica count outside Git. Argo CD detected drift. Manual reconciliation returned the app to three available replicas. | [Before and after](kubernetes/argocd/README.md) |
 | Would a service failure reach an operator? | Observed a controlled alert fire and recover. Confirmed a notification on the phone during a separate delivery test. | [Monitoring and alerts](kubernetes/observability/README.md) |
 
+## Skills demonstrated by evidence
+
+| Skill | Evidence in this repository |
+| --- | --- |
+| Linux systems administration | [Ansible baseline and idempotence validation](ansible/docs/k3s-cluster-validation.md) |
+| Kubernetes operations | [K3s rollout troubleshooting](kubernetes/k8s-learning/README.md), [API VIP failover](ansible/docs/k3s-api-vip-validation.md) |
+| Infrastructure as code | [OpenTofu environments and validation](proxmox/opentofu/README.md) |
+| Backup and recovery (from an available archive) | [Fresh-PVC application recovery](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst), [restore verifier](docs/application-restore-verifier.md) |
+| Monitoring and alert delivery (lab) | [Controlled alert and delivery validation](kubernetes/observability/README.md#controlled-availability-test) |
+| Testing and safe automation | [Offline validation demo](#run-a-check-locally), [CI workflow](.github/workflows/infrastructure-validation.yml) |
+
 ## Run a check locally
 
 ### Would the alert rules catch an incident?
@@ -46,10 +65,11 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 From the repository root with Python 3.10 or newer, run this offline test. It needs no cluster, credentials or model server.
 
 ```sh
+./demo.sh
 python3 -IB labs/diagnostics/check.py
 ```
 
-The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
+The first command runs the repository checks and PVC fixture validator. The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
 
 The reviewed rules caught **all 60 expected alerts** with zero false alarms and zero invalid results. The script also runs 24 separate checks for the five-minute threshold and missing age values.
 
@@ -75,4 +95,4 @@ The three K3s servers share **one physical host**. Losing that host is a differe
 - **Verify recovery** — [Backup inventory](docs/backup-evidence-collector.md), [archive validation](docs/backup-artifact-validator.md) and [workstation recovery results](docs/ai/OMARCHY-WORKSTATION.md#encrypted-backup-check).
 - **Review changes** — [GitHub Actions](.github/workflows/infrastructure-validation.yml) checks code and fixtures without deploying to the lab. The [engineering notes](docs/ai/INDEX.md) cover local model evaluations and review decisions.
 
-My background is in manufacturing, field service and computer repair. I’m pursuing Linux support, systems administration and infrastructure operations roles.
+My background is in manufacturing, field service and computer repair.

@@ -69,7 +69,7 @@ register and the check script drift apart (dangling or orphaned mappings).
 | Check | What it enforces | Origin |
 |---|---|---|
 | CK-1 | Register integrity: every learning has an enforcement mapping; every `CK-n`/`H-n`/`R<n>` reference resolves; no orphan checks or rules | R5 |
-| CK-2 | `MORNING-QUEUE.md` declared file counts match actual `git status` (modified + untracked) | L-001, R1, R4 |
+| CK-2 | `MORNING-QUEUE.md` directs operators to derive current worktree state with `git status --short --branch` and rejects stored transient counts | L-001, L-018, R1, R4 |
 | CK-3 | Secret scan of docs/scripts: no private keys, JWTs, kubeconfig secret data, or credential-looking assignments | L-004, R3 |
 | CK-4 | Relative markdown links across the repo resolve to real files | L-013 |
 | CK-5 | No stale current-state outage wording ("Unraid is offline" etc.) in current-state files; historical notes exempt only with a dated/historical marker on the line | L-007 |
@@ -193,7 +193,13 @@ they do not self-match (see L-005: verify, don't assume — this is checked by r
   stable across a commit and agents alternated between 15 and 16 modified files.
 - **Correction:** CK-2 excludes its own declaration file before comparing counts. The queue declaration
   now describes the other worktree changes and remains stable while the queue is edited or committed.
-- **Enforcement:** CK-2, R1, R4, R5.
+- **Enforcement:** CK-2, R1, R4, R5. This count-based correction was superseded on 2026-12-24 by L-018.
+
+### L-018 — A durable handoff stored transient worktree counts
+- **Date:** 2026-12-24.
+- **What happened:** `MORNING-QUEUE.md` recorded a modified/untracked count. That result became stale as the worktree changed and was not suitable as durable queue guidance.
+- **Correction:** Store the command that derives current state, not its changing output. `MORNING-QUEUE.md` directs operators to `git status --short --branch`.
+- **Enforcement:** CK-2, R1, R4.
 
 ---
 

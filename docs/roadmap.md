@@ -2,6 +2,20 @@
 
 The [portfolio](../README.md) links to completed tests. These are the open questions I would tackle next.
 
+## Completed milestones
+
+The following are now supported by recorded evidence and local validation:
+
+- OpenTofu VM provisioning and Ansible-managed Linux/K3s configuration.
+- Protected application rollout validation with external HTTP checks.
+- Kubernetes API VIP failover between lab servers.
+- Argo CD drift detection and manual reconciliation.
+- Full-volume application backup and restore into a fresh PVC.
+- Read-only restore verification of file contents, ownership and permissions.
+- Offline diagnostic replay against 928 synthetic Kubernetes observations.
+
+These are linked from the [portfolio README](../README.md). The items below are intentionally still open.
+
 ## Recovery priorities
 
 | Question | Evidence needed to close it |
