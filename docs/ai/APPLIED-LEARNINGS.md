@@ -61,6 +61,7 @@ register and the check script drift apart (dangling or orphaned mappings).
 - **H-5:** Mark unknowns as "unknown / verify first"; never guess a path, context, address, or unit name (origin: L-005).
 - **H-6:** Native Google Docs/Sheets/Slides cannot be edited in place via the Drive connector (`replace_file_content` rejects native Google documents); sync them via dated companion uploads or Lee's manual paste (origin: L-014).
 - **H-7:** Scope claims to evidence — every current-state claim names its evidence source and stays inside its demonstrated scope; a broader conclusion never rides on narrower proof (origin: L-015; the R4b candidate text, preserved as a separate operating principle by Lee 2026-12-06).
+- **H-8:** Treat model review findings as hypotheses. Verify each alleged defect against the exact diff, current source, and test behavior; separate a false rationale from any useful suggestion before accepting or rejecting it (origin: L-019).
 
 ---
 
@@ -200,6 +201,12 @@ they do not self-match (see L-005: verify, don't assume — this is checked by r
 - **What happened:** `MORNING-QUEUE.md` recorded a modified/untracked count. That result became stale as the worktree changed and was not suitable as durable queue guidance.
 - **Correction:** Store the command that derives current state, not its changing output. `MORNING-QUEUE.md` directs operators to `git status --short --branch`.
 - **Enforcement:** CK-2, R1, R4.
+
+### L-019 — Local model reviewers misread exact diff evidence
+- **Date:** 2026-12-25.
+- **What happened:** Two local models made confident claims that did not match the supplied diff and source. One treated a new test description as if it claimed prior existence and read “workflow configured” as “workflow run passed.” Another said a substring assertion would fail even though the expected trailing space was present, and missed that the helper's default interval already exercised a valid fractional value. One review still prompted a useful improvement: explicitly assert the Kubernetes request timeout.
+- **Correction:** Reconstruct every review claim against the exact diff, current source and final test output. Distinguish configuration from observed execution. Reject a false diagnosis without discarding a separately verified suggestion.
+- **Enforcement:** H-8, R1.
 
 ---
 

@@ -30,7 +30,7 @@ These exercises extend the [single-node etcd restore](etcd-restore-g2-evidence-2
 ## Operations
 
 - **Alert quality.** Compare firing alerts with notification attempts and failures. Check grouping and repeat intervals before changing routes. Verify one approved critical test end to end.
-- **API availability.** Repeat the [virtual IP failover exercise](../ansible/docs/k3s-api-vip-validation.md) with bounded request timeouts and timestamped probes. Record the longest observed interruption.
+- **API availability.** A bounded read-only probe and offline input/failure tests are now available at [`scripts/api-vip-probe.sh`](../scripts/api-vip-probe.sh) and [`scripts/test_api_vip_probe.py`](../scripts/test_api_vip_probe.py). Still repeat the [virtual IP failover exercise](../ansible/docs/k3s-api-vip-validation.md) with the bounded probe and timestamped output, then record the longest observed interruption. The offline tests do not establish live failover behavior.
 - **Diagnostic accuracy.** Compare a controlled Kubernetes fault with the diagnostic tool’s conclusion and the operator’s findings. Keep live evidence separate from [synthetic rule tests](../labs/diagnostics/README.md).
 
 ## Longer-term options

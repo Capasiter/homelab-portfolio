@@ -26,6 +26,17 @@ fi
 """)
         ssh.chmod(0o700)
 
+    def test_help_does_not_require_arguments_or_call_ssh(self):
+        env = dict(os.environ, PATH=f"{self.root}:/usr/bin:/bin",
+                   CALLS=str(self.calls), FAIL_FIRST="0")
+        result = subprocess.run(
+            ["bash", str(PROBE), "--help"],
+            env=env, capture_output=True, text=True, timeout=5,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("Usage:", result.stdout)
+        self.assertFalse(self.calls.exists(), "help unexpectedly invoked SSH")
+
     def probe(self, expected, *, endpoint="lab", port=6443, iterations=1,
               interval="0.01", fail_first=False):
         env = dict(os.environ, PATH=f"{self.root}:/usr/bin:/bin",
@@ -60,8 +71,11 @@ fi
                 self.probe(0, port=port)
                 self.assertIn("iteration=1 status=OK", self.output.read_text())
                 command = self.calls.read_text().splitlines()[-1]
-                self.assertIn(f"--server=https://vip.invalid:{port} ", command)
-                self.assertIn("get --raw=/readyz", command)
+                self.assertIn(
+                    f"--server=https://vip.invalid:{port} "
+                    "--request-timeout=3s get --raw=/readyz",
+                    command,
+                )
 
     def test_later_success_does_not_hide_failure(self):
         self.probe(1, iterations=2, fail_first=True)

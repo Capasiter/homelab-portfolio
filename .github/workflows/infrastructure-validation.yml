@@ -37,7 +37,11 @@ jobs:
           bash -n scripts/k3s-health-check.sh
           bash -n scripts/pvc-status-validator.sh
           bash -n scripts/test-verify-app-restore.sh
+          bash -n scripts/api-vip-probe.sh
           bash -n test-pvc-validator/test-runner.sh
+
+      - name: Run API VIP probe offline tests
+        run: python3 -IB scripts/test_api_vip_probe.py
 
       - name: Run local PVC fixtures
         run: bash test-pvc-validator/test-runner.sh
