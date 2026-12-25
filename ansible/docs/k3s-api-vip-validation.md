@@ -128,6 +128,6 @@ The bounded read-only probe is prepared at [`scripts/api-vip-probe.sh`](../../sc
   --output /tmp/k3s-api-vip-failover.log
 ```
 
-The probe exits nonzero if any bounded readiness request fails. The live exercise still requires human approval, target verification, and separate capture of the deletion command and post-test state.
+The probe exits nonzero if any bounded readiness request fails. It validates the SSH destination and VIP port, and refuses to overwrite an existing output file; choose a new output path for each run. The live exercise still requires human approval, target verification, and separate capture of the deletion command and post-test state.
 
 No additional failure test or live infrastructure change is performed by this documentation update.

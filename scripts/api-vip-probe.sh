@@ -33,15 +33,28 @@ while (($#)); do
 done
 
 [[ -n "$endpoint" && -n "$vip" && -n "$output" ]] || { usage >&2; exit 2; }
+[[ "$endpoint" =~ ^[A-Za-z0-9_][A-Za-z0-9_.@-]*$ ]] || {
+  echo "endpoint must be a hostname, IP address, or SSH config alias" >&2
+  exit 2
+}
 [[ "$iterations" =~ ^[1-9][0-9]*$ ]] || { echo "iterations must be a positive integer" >&2; exit 2; }
-[[ "$vip" =~ ^https://[A-Za-z0-9.-]+:[0-9]{1,5}$ ]] || { echo "VIP must be an https://host:port URL" >&2; exit 2; }
+if [[ "$vip" =~ ^https://[A-Za-z0-9.-]+:([0-9]{1,5})$ ]]; then
+  vip_port=$((10#${BASH_REMATCH[1]}))
+else
+  echo "VIP must be an https://host:port URL" >&2
+  exit 2
+fi
+((vip_port >= 1 && vip_port <= 65535)) || { echo "VIP port must be between 1 and 65535" >&2; exit 2; }
 [[ "$interval" =~ ^([1-9][0-9]*([.][0-9]+)?|0[.][0-9]*[1-9][0-9]*)$ ]] || {
   echo "interval must be positive numeric seconds" >&2
   exit 2
 }
 
 mkdir -p "$(dirname -- "$output")"
-: >"$output"
+if ! (set -o noclobber; : >"$output") 2>/dev/null; then
+  echo "output already exists or cannot be created: $output" >&2
+  exit 2
+fi
 
 for ((i = 1; i <= iterations; i++)); do
   started=$(date --iso-8601=ns)
