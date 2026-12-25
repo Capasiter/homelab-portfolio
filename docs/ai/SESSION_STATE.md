@@ -1,6 +1,6 @@
 # Session state
 
-**Last updated:** 2026-12-24 (America/Chicago)
+**Last updated:** 2026-12-25 (America/Chicago)
 
 ## Current state
 
@@ -25,7 +25,8 @@
 - `LIVE` On December 24, `~/Work/local-ai/bin/unraid-artifact-inventory.sh` exited 0 and saved a private read-only inventory. It found an etcd baseline plus three rolling snapshots, token-backup metadata, and an application baseline plus three rolling archives. All four etcd snapshot sidecars, all four application artifact sidecars, and all four application tar-list checks passed. Token contents were not read by the inventory; a separate root-client open check from `k3s-server-01` passed. The inventory alone did not test token integrity or restore correctness; the later VM404 restore is recorded separately below.
 - `LIVE` On December 24, VM 404 restored snapshot `k3s-etcd-k3s-server-01-1798104101.zip` from the latest rolling set. Source and staged-copy checksum checks passed; K3s v1.36.5+k3s1 started from the restored state, `/readyz` returned `ok`, the isolated lab node was Ready, all captured namespaces were Active, and K3s reported zero restarts. Three stale production Node objects from the snapshot were removed only inside VM 404. Its Proxmox NIC remains `link_down=1` with no default route. The staged token/snapshot directory and pre-restore lab state were removed after validation; the temporary read-only Unraid export entry was removed. The guest's `192.168.0.182/32` address was assigned to `eth0` at runtime to let Flannel start, so it will need to be re-established after a guest reboot.
 - `LIVE` `journalctl --user` records three digest-verified encrypted Engineering/Homelab exports on the read-only NTFS recovery volume and a successful isolated restore of the latest workspace bundle. This supports workstation/repository recovery only; it does not prove recovery of K3s etcd or Unraid-backed application data.
-- `DOC` One Unraid export attempt failed during the local `portable-backup` verification on December 23 at 00:40 CST. Later exports and the December 24 isolated workspace restore succeeded. The failed verifier's output was not captured, so its cause is unknown.
+- `LIVE` On December 25, the local `portable-backup --test` passed after a reviewed RECON-002 refresh. The encrypted workspace bundle was exported to Unraid and passed the current isolated recovery check: 1,163 Engineering files, queue integrity, 32 historical RECON-001 copies, Git integrity for both repositories, and 1,250 Homelab files. The decrypted export matched the latest local snapshots byte for byte. This validates the workstation/repository bundle stored on Unraid; independent recovery after losing Unraid remains unverified. The NTFS copy remains read-only and still contains the prior December 24 export.
+- `DOC` One Unraid export attempt failed during local verification on December 23 at 00:40 CST; its output was not captured, so that cause remains unknown. The December 25 export failed because current Homelab HEAD no longer matched the older RECON-002 baseline. RECON-002 was refreshed after review, its prior manifest was preserved, and the local test, export, and current recovery check then passed.
 
 ## Recovery limits
 
