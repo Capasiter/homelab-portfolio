@@ -62,6 +62,7 @@ register and the check script drift apart (dangling or orphaned mappings).
 - **H-6:** Native Google Docs/Sheets/Slides cannot be edited in place via the Drive connector (`replace_file_content` rejects native Google documents); sync them via dated companion uploads or Lee's manual paste (origin: L-014).
 - **H-7:** Scope claims to evidence — every current-state claim names its evidence source and stays inside its demonstrated scope; a broader conclusion never rides on narrower proof (origin: L-015; the R4b candidate text, preserved as a separate operating principle by Lee 2026-12-06).
 - **H-8:** Treat model review findings as hypotheses. Verify each alleged defect against the exact diff, current source, and test behavior; separate a false rationale from any useful suggestion before accepting or rejecting it (origin: L-019).
+- **H-9:** Never back up Unraid or data stored on it. Unraid may be a destination for approved backups of other systems; do not plan Unraid-to-desktop or other copies of Unraid-hosted data (origin: L-020; D-026-8).
 
 ---
 
@@ -207,6 +208,12 @@ they do not self-match (see L-005: verify, don't assume — this is checked by r
 - **What happened:** Two local models made confident claims that did not match the supplied diff and source. One treated a new test description as if it claimed prior existence and read “workflow configured” as “workflow run passed.” Another said a substring assertion would fail even though the expected trailing space was present, and missed that the helper's default interval already exercised a valid fractional value. One review still prompted a useful improvement: explicitly assert the Kubernetes request timeout.
 - **Correction:** Reconstruct every review claim against the exact diff, current source and final test output. Distinguish configuration from observed execution. Reject a false diagnosis without discarding a separately verified suggestion.
 - **Enforcement:** H-8, R1.
+
+### L-020 — Backup destination was confused with a backup source
+- **Date:** 2026-12-25.
+- **What happened:** Older future-work notes proposed an off-system copy of Unraid-hosted data, despite Lee's explicit boundary that Unraid itself must never be backed up.
+- **Correction:** Keep the direction explicit: approved other systems may write backups to Unraid, but Unraid and its stored data are never backup sources. Remove or mark superseded any plan that proposes an Unraid-to-desktop or other Unraid backup.
+- **Enforcement:** H-9, R1, D-026-8.
 
 ---
 

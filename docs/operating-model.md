@@ -83,7 +83,8 @@ Exploration, installation, connectivity, and an AI-generated suggestion are not 
 ## Employer-focused finish order
 
 1. Keep current evidence and navigation consistent.
-2. Add off-system AWS backup protection with cost controls and a tested restore.
-3. Package the strongest troubleshooting and recovery stories for interviews.
-4. Apply and interview while maintaining the project.
-5. Treat private control-center development, new platforms, and broader AI autonomy as separate later work.
+2. Package the strongest troubleshooting and recovery stories for interviews.
+3. Apply and interview while maintaining the project.
+4. Treat private control-center development, new platforms, and broader AI autonomy as separate later work.
+
+The Unraid boundary is explicit: do not back up Unraid or its stored data. Unraid may receive approved backups of other systems, but no Unraid-to-desktop or other copy plan is part of this roadmap.

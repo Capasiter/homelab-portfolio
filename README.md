@@ -86,7 +86,7 @@ Expect eight tests to pass. One fixture changes file permissions while leaving t
 
 ## What the tests leave open
 
-The three K3s servers share **one physical host**. Losing that host is a different failure from losing one VM. Application data and its archives also share one Unraid system. The restore drills depended on the backup storage remaining available.
+The three K3s servers share **one physical host**. Losing that host is a different failure from losing one VM. Historical application data and archive tests used the same Unraid system. Per [D-026-8](docs/ai/DECISIONS.md), backing up Unraid or data stored on it is not part of the current recovery scope; the prior restore results do not establish recovery after Unraid loss. The previously deployed application-backup timer's current status is unknown.
 
 [Next tests and acceptance criteria](docs/roadmap.md)
 

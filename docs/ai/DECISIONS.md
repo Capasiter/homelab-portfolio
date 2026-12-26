@@ -5,12 +5,20 @@
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
-> **Last updated:** 2026-12-24 (America/Chicago) — current-snapshot isolated etcd restore passed in the isolated restore target.
+> **Last updated:** 2026-12-25 (America/Chicago) — Unraid backup boundary recorded.
 > **Status:** FINAL shared brain; current operational state is in `SESSION_STATE.md` and `MORNING-QUEUE.md`.
 
 **Format per entry:** `Date — Decision — Rationale — Alternatives rejected — Revisit when?`
 
 ---
+
+## 2026-12-25
+
+### D-026-8 — Never back up Unraid
+- **Decision:** Never create or plan a backup whose source is the Unraid system or content stored on Unraid. Do not copy Unraid's host configuration, array, shares, or files to the desktop or another destination. Unraid may remain the destination for approved backups of other systems, such as a workstation or VM; that does not authorize a new backup job or infrastructure change.
+- **Rationale:** Lee set this as a hard boundary on 2026-12-25. The distinction is destination versus source: backing up another system to Unraid is allowed by existing plans; backing up Unraid itself is not.
+- **Rejected:** off-system copies of Unraid or its hosted data, including Unraid-to-desktop backup plans.
+- **Revisit when:** only if Lee explicitly changes this rule.
 
 ## 2026-12-24
 

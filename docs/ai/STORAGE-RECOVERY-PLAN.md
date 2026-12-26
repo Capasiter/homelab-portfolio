@@ -1,5 +1,7 @@
 # Storage Recovery Plan (human-reviewed)
 
+> **ARCHIVED / NOT AN ACTIVE PROCEDURE — 2026-12-25.** This historical plan contains proposed copies of Unraid-hosted application data and Unraid-loss exercises. Lee's current rule is D-026-8: never back up Unraid or data stored on it. Do not execute, resume, or extend backup or Unraid-loss steps below. Historical evidence is retained for portfolio context. Existing live job status was not checked or changed as part of this documentation update; this archive does not establish that any timer is stopped.
+
 This test plan includes completed and proposed exercises. The [December restore evidence](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) supersedes the original October baseline. Check operational prerequisites before repeating any exercise.
 
 Evidence rule: every validation result cited below is **historical evidence recorded in this repository** (primarily `kubernetes/storage-demo/README.md`, dated 2026-10-13, plus `docs/portfolio-history-through-v0.7.md` and `docs/backup-evidence-collector.md`). None of it is a live check. Before executing any check in this plan, a human must confirm the current live state matches the assumptions listed under each check's prerequisites.
