@@ -12,7 +12,7 @@ A K3s etcd snapshot was restored into a disposable isolated VM.
 - The expected `k8s-learning` and `storage-demo` namespaces were active.
 - Required system images were imported locally, and kube-vip reached `Ready`.
 
-## 2026-12-24 repeat restore
+## Repeat drill — 2026-12-24
 
 A more recent etcd snapshot was checksum-verified and restored into the isolated target.
 
