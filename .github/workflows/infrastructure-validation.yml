@@ -37,7 +37,11 @@ jobs:
           bash -n scripts/k3s-health-check.sh
           bash -n scripts/pvc-status-validator.sh
           bash -n scripts/test-verify-app-restore.sh
+          bash -n scripts/api-vip-probe.sh
           bash -n test-pvc-validator/test-runner.sh
+
+      - name: Run API VIP probe offline tests
+        run: python3 -IB scripts/test_api_vip_probe.py
 
       - name: Run local PVC fixtures
         run: bash test-pvc-validator/test-runner.sh
@@ -128,7 +132,19 @@ jobs:
         run: python scripts/test-restore-preflight.py
 
       - name: Install Ansible collections
-        run: ansible-galaxy collection install --requirements-file ansible/requirements.yml
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if ansible-galaxy collection install --requirements-file ansible/requirements.yml; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Ansible Galaxy install failed; retrying in $((attempt * 10)) seconds (attempt $((attempt + 1)) of 3)."
+              sleep $((attempt * 10))
+            fi
+          done
+          echo "Ansible Galaxy is unavailable; installing pinned ansible.posix 1.5.4 from its upstream Git tag."
+          ansible-galaxy collection install 'git+https://github.com/ansible-collections/ansible.posix.git,1.5.4'
 
       - name: Validate sanitized inventory
         run: ansible-inventory -i ansible/inventory/hosts.example.yml --graph

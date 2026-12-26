@@ -41,7 +41,7 @@ I added an HTTP readiness check and a five-second stability window. I set `maxUn
 | Question | What I tested | Evidence |
 | --- | --- | --- |
 | Would a second Ansible run change a healthy cluster? | Re-ran the full cluster playbook. All three servers reported `changed=0`. | [Deployment log](ansible/docs/k3s-cluster-validation.md) |
-| Could the Kubernetes API move between servers? | Removed the pod holding the virtual IP. The address moved to another server. The probe recorded no failures, but lacked a timeout to bound the interruption. | [Failover test](ansible/docs/k3s-api-vip-validation.md) |
+| Could the Kubernetes API move between servers? | Removed the pod holding the virtual IP. The address moved to another server. The original probe had no request timeout, so that run did not measure interruption length. A bounded read-only probe now has offline input and failure-handling tests; it has not yet been used in a repeat live failover run. | [Failover evidence](ansible/docs/k3s-api-vip-validation.md), [bounded probe](scripts/api-vip-probe.sh), [offline tests](scripts/test_api_vip_probe.py) |
 | Could I recover cluster state? | Restored an etcd snapshot into an isolated VM. The API answered health checks, the node reached Ready and two namespaces were present. | [Restore record](docs/etcd-restore-g2-evidence-2026-11-26.md) |
 | Could an application read its recovered files? | Restored a full archive into a fresh persistent volume. A read-only pod verified both files, including contents, ownership and permissions. | [Volume recovery](kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) |
 | Would GitOps detect an unexpected change? | Changed the replica count outside Git. Argo CD detected drift. Manual reconciliation returned the app to three available replicas. | [Before and after](kubernetes/argocd/README.md) |
@@ -67,9 +67,10 @@ From the repository root with Python 3.10 or newer, run this offline test. It ne
 ```sh
 ./demo.sh
 python3 -IB labs/diagnostics/check.py
+python3 -IB scripts/test_api_vip_probe.py
 ```
 
-The first command runs the repository checks and PVC fixture validator. The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
+The first command runs the applied-learning checks and PVC fixture validator. The third command tests VIP probe argument validation, successful requests, evidence-file preservation and intermittent failures using a stub SSH command; it does not contact a cluster. The [diagnostics lab](labs/diagnostics/README.md) replays eight Kubernetes rules against **928 synthetic cases**. Only 60 should alert. A rule that stayed silent would score nearly 94% accuracy while missing every incident. The test counts missed alerts and false alarms separately.
 
 The reviewed rules caught **all 60 expected alerts** with zero false alarms and zero invalid results. The script also runs 24 separate checks for the five-minute threshold and missing age values.
 

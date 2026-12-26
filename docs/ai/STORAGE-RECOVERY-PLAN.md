@@ -35,7 +35,7 @@ Backup data (sources: `ansible/roles/k3s_backup/defaults/main.yml`, `ansible/rol
 - `k3s-backup.timer` schedules the snapshot job for 03:15 plus up to ten minutes of randomized delay. It retains three rolling snapshots and a baseline. Check the matching token backup separately. A successful snapshot job alone does not establish token availability.
 - The [scheduled application archive](../../ansible/roles/k3s_app_backup/) protects volume contents separately from etcd. Its source and destination share a storage host.
 - Single-file application backup, recorded 2026-10-13: `persistence-proof.txt` copied to `/mnt/k3s-backups/applications/storage-demo.71a7FL/persistence-proof.txt` (directory 0700 root-owned, file 0600), restored under a new name `/data/restored-proof.txt` with an overwrite guard; SHA-256 and `cmp` matched.
-- The [isolated single-server etcd restore](../etcd-restore-g2-evidence-2026-11-26.md) passed. Recovery of the entire cluster remains untested.
+- The [isolated single-server etcd restore](../etcd-restore-g2-evidence-2026-11-26.md) passed again against the December 24 rolling snapshot. Production failover and multi-node rejoin remain untested.
 
 ## 2. Shared prerequisites (all checks)
 

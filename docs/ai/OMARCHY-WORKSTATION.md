@@ -49,3 +49,9 @@ On December 20, 2026, the first scheduled export copied encrypted engineering an
 The first scheduled test ran once. I then enabled a recurring 01:00 check and ran that service manually. A separate negative test showed why the timestamp matters. The same valid archive passed for its own backup day and failed when evaluated against the next day’s requirements.
 
 These are summarized workstation service and restore logs. The private archives, keys and controller stay outside this repository. This exercise used the original desktop to decrypt the copy. Independent key retrieval and full reconstruction on a different machine remain open.
+
+## December 24 follow-up
+
+The `ntfs-recovery-copy.service` journal records three digest-verified encrypted Engineering/Homelab exports on the local NTFS recovery volume (19,167,733 bytes total). The `daily-recovery.service` journal records a successful isolated restore of the latest workspace bundle: 1,159 Engineering files and 1,163 Homelab files verified, with both repository checks passing. These exports support workstation and repository recovery only; they do not establish recovery of K3s etcd snapshots or Unraid-backed application data.
+
+The NTFS volume was observed mounted read-only after the copy. No remount or write was performed during the December 24 follow-up. A read-only inventory of Unraid found current etcd and application artifacts; snapshot and application artifact sidecars and application tar readability passed. A root-client check from `k3s-server-01` opened the protected token backup without reading bytes. Later that day, an explicitly approved restore in the isolated restore target used a temporary staged token copy; see the [restore evidence](../etcd-restore-g2-evidence-2026-11-26.md#repeat-drill--2026-12-24). Neither result proves recovery after Unraid loss.

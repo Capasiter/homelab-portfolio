@@ -5,12 +5,20 @@
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
-> **Last updated:** 2026-11-27 (America/Chicago) — G2 isolated restore completed; K8sGPT evaluation is the next bounded step.
+> **Last updated:** 2026-12-24 (America/Chicago) — current-snapshot isolated etcd restore passed in the isolated restore target.
 > **Status:** FINAL shared brain; current operational state is in `SESSION_STATE.md` and `MORNING-QUEUE.md`.
 
 **Format per entry:** `Date — Decision — Rationale — Alternatives rejected — Revisit when?`
 
 ---
+
+## 2026-12-24
+
+### D-026-7 — Temporary protected token staging for an approved isolated restore
+- **Decision:** For a specifically approved restore in a disposable, isolated target, temporarily stage the matching K3s server token as a root-owned `0600` file. Do not print, hash, log, commit, or place the token value literally in a command. Remove the staging copy after restore validation. This is a one-task exception, not standing permission for other token access.
+- **Rationale:** K3s requires the matching server token to decrypt bootstrap data in an etcd snapshot. The December 24 restore used a host-specific read-only Unraid export for staging, removed the export after the copy, and removed the staged token after validation.
+- **Rejected:** exposing token content in terminal output or a repository, or broadening regular backup-client access.
+- **Revisit when:** another restore is planned; obtain its own step-specific approval.
 
 ## 2026-11-05
 
@@ -93,10 +101,10 @@
 ## 2026-10-24
 
 ### D-024-1 — A1 via Unraid root SSH (not NFS)
-- **Decision:** Validate the etcd set over `ssh root@192.168.0.102` instead of the documented NFS path.
-- **Rationale:** The NFS export is ACL'd to `.162`, which is unreachable; SSH is the approved, working path.
-- **Rejected:** NFS mount from `.159` (blocked by ACL); waiting for `.162`.
-- **Revisit when:** `.162` is restored and Lee wants the NFS path re-validated.
+- **Decision:** Validate the etcd set over `ssh root@<backup-host>` instead of the documented NFS path.
+- **Rationale:** The NFS export was not reachable from the workstation; SSH was the approved, working path.
+- **Rejected:** Mounting the NFS export from a client without an applicable ACL.
+- **Revisit when:** Approved access is restored and the NFS path needs re-validation.
 
 ### D-024-2 — Read-only on live infra by default
 - **Decision:** No writes to K3s / Unraid / Proxmox / firewall / Alertmanager / GitHub without an explicit, specific authorization.
@@ -121,10 +129,10 @@
 - **Revisit when:** Lee says go.
 
 ### D-023-2 — Keep the token out of every artifact
-- **Decision:** The real K3s token is checked for *presence + regular-file + 0600* only; never opened, hashed, printed, or copied.
+- **Decision:** For routine inventory and evidence, check the real K3s token for *presence + regular-file + 0600* only; never open, hash, print, or copy it. The only exception is the specifically approved disposable restore described in D-026-7.
 - **Rationale:** A portfolio is public; a leaked token is a real incident and a disqualifying detail.
 - **Rejected:** "just hash it to prove it exists" (the sidecar already proves integrity).
-- **Revisit when:** never.
+- **Revisit when:** the routine token-handling process changes; any restore exception still requires specific approval.
 
 ---
 
