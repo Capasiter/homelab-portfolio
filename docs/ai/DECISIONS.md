@@ -5,7 +5,7 @@
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
-> **Last updated:** 2026-12-24 (America/Chicago) — current-snapshot isolated etcd restore passed in VM 404.
+> **Last updated:** 2026-12-24 (America/Chicago) — current-snapshot isolated etcd restore passed in the isolated restore target.
 > **Status:** FINAL shared brain; current operational state is in `SESSION_STATE.md` and `MORNING-QUEUE.md`.
 
 **Format per entry:** `Date — Decision — Rationale — Alternatives rejected — Revisit when?`
@@ -101,7 +101,7 @@
 ## 2026-10-24
 
 ### D-024-1 — A1 via Unraid root SSH (not NFS)
-- **Decision:** Validate the etcd set over `ssh root@192.168.0.102` instead of the documented NFS path.
+- **Decision:** Validate the etcd set over `ssh root@<backup-host>` instead of the documented NFS path.
 - **Rationale:** The NFS export is ACL'd to `.162`, which is unreachable; SSH is the approved, working path.
 - **Rejected:** NFS mount from `.159` (blocked by ACL); waiting for `.162`.
 - **Revisit when:** `.162` is restored and Lee wants the NFS path re-validated.
