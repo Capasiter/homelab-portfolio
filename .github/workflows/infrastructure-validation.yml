@@ -143,7 +143,8 @@ jobs:
               sleep $((attempt * 10))
             fi
           done
-          exit 1
+          echo "Ansible Galaxy is unavailable; installing pinned ansible.posix 1.5.4 from its upstream Git tag."
+          ansible-galaxy collection install 'git+https://github.com/ansible-collections/ansible.posix.git,1.5.4'
 
       - name: Validate sanitized inventory
         run: ansible-inventory -i ansible/inventory/hosts.example.yml --graph
