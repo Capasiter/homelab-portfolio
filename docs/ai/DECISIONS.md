@@ -102,9 +102,9 @@
 
 ### D-024-1 — A1 via Unraid root SSH (not NFS)
 - **Decision:** Validate the etcd set over `ssh root@<backup-host>` instead of the documented NFS path.
-- **Rationale:** The NFS export is ACL'd to `.162`, which is unreachable; SSH is the approved, working path.
-- **Rejected:** NFS mount from `.159` (blocked by ACL); waiting for `.162`.
-- **Revisit when:** `.162` is restored and Lee wants the NFS path re-validated.
+- **Rationale:** The NFS export was not reachable from the workstation; SSH was the approved, working path.
+- **Rejected:** Mounting the NFS export from a client without an applicable ACL.
+- **Revisit when:** Approved access is restored and the NFS path needs re-validation.
 
 ### D-024-2 — Read-only on live infra by default
 - **Decision:** No writes to K3s / Unraid / Proxmox / firewall / Alertmanager / GitHub without an explicit, specific authorization.
