@@ -132,7 +132,18 @@ jobs:
         run: python scripts/test-restore-preflight.py
 
       - name: Install Ansible collections
-        run: ansible-galaxy collection install --requirements-file ansible/requirements.yml
+        shell: bash
+        run: |
+          for attempt in 1 2 3; do
+            if ansible-galaxy collection install --requirements-file ansible/requirements.yml; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Ansible Galaxy install failed; retrying in $((attempt * 10)) seconds (attempt $((attempt + 1)) of 3)."
+              sleep $((attempt * 10))
+            fi
+          done
+          exit 1
 
       - name: Validate sanitized inventory
         run: ansible-inventory -i ansible/inventory/hosts.example.yml --graph
