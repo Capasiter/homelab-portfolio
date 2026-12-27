@@ -10,7 +10,7 @@ The following are now supported by recorded evidence and local validation:
 - Protected application rollout validation with external HTTP checks.
 - Kubernetes API VIP failover between lab servers.
 - Argo CD drift detection and manual reconciliation.
-- Historical full-volume application archive and restore into a fresh PVC (the archive source was Unraid-hosted data; D-026-8 retires the workflow. The deployed timer's live status remains unverified because SSH access was blocked).
+- Historical full-volume application archive and restore into a fresh PVC (the archive source was Unraid-hosted data; D-026-8 retires the workflow. A read-only Proxmox guest-agent query confirmed the deployed timer active and enabled on VM 401 on December 27; the SSH access path remains blocked).
 - Read-only restore verification of file contents, ownership and permissions.
 - Offline diagnostic replay against 928 synthetic Kubernetes observations.
 
