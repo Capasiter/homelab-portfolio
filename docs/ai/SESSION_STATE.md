@@ -1,10 +1,11 @@
 # Session state
 
-**Last updated:** 2026-12-25 (America/Chicago)
+**Last updated:** 2026-12-27 (America/Chicago)
 
 ## Current state
 
 - `DOC` A controlled G1 notification reached the phone. Public receiver examples use placeholders. Current delivery requires separate verification.
+- `DOC` On December 27, Lee reported that ntfy currently reaches his phone at about six notifications per day, which is acceptable after a much larger prior burst. This is an operator-reported delivery/volume observation, not a count of firing alerts or Alertmanager delivery attempts. The checkout has no Kubernetes current context, so live alerts, delivery failures, and installed route settings could not be inspected. No independent delivery path is established. No route was changed and no test notification was sent.
 - `DOC` The first G2 isolated etcd restore passed in the isolated restore VM on 2026-11-26. A repeat using the December 24 rolling snapshot also passed; see the [repeat-drill evidence](../etcd-restore-g2-evidence-2026-11-26.md#repeat-drill--2026-12-24).
 - `CI` Historical G3 full-volume application backup implementation and PR #90's fresh-PVC restore passed checksum, UID, GID, and mode verification. The source was Unraid-hosted data; this is preserved as prior evidence, not current approved work under D-026-8.
 - `CI` PR #91 adds a repeatable read-only application restore verifier with eight fixture outcomes.
