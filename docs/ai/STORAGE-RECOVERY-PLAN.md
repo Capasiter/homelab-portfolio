@@ -1,5 +1,7 @@
 # Storage Recovery Plan (human-reviewed)
 
+> **ARCHIVED / NOT AN ACTIVE PROCEDURE — 2026-12-25.** This historical plan contains proposed copies of Unraid-hosted application data and Unraid-loss exercises. Lee's current rule is D-026-8: never back up Unraid or data stored on it. Do not execute, resume, or extend backup or Unraid-loss steps below. Historical evidence is retained for portfolio context. A read-only Proxmox guest-agent query on December 27 confirmed that `k3s-app-backup.timer` remains active and enabled on VM 401; this archive does not authorize changing it.
+
 This test plan includes completed and proposed exercises. The [December restore evidence](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) supersedes the original October baseline. Check operational prerequisites before repeating any exercise.
 
 Evidence rule: every validation result cited below is **historical evidence recorded in this repository** (primarily `kubernetes/storage-demo/README.md`, dated 2026-10-13, plus `docs/portfolio-history-through-v0.7.md` and `docs/backup-evidence-collector.md`). None of it is a live check. Before executing any check in this plan, a human must confirm the current live state matches the assumptions listed under each check's prerequisites.
@@ -35,7 +37,7 @@ Backup data (sources: `ansible/roles/k3s_backup/defaults/main.yml`, `ansible/rol
 - `k3s-backup.timer` schedules the snapshot job for 03:15 plus up to ten minutes of randomized delay. It retains three rolling snapshots and a baseline. Check the matching token backup separately. A successful snapshot job alone does not establish token availability.
 - The [scheduled application archive](../../ansible/roles/k3s_app_backup/) protects volume contents separately from etcd. Its source and destination share a storage host.
 - Single-file application backup, recorded 2026-10-13: `persistence-proof.txt` copied to `/mnt/k3s-backups/applications/storage-demo.71a7FL/persistence-proof.txt` (directory 0700 root-owned, file 0600), restored under a new name `/data/restored-proof.txt` with an overwrite guard; SHA-256 and `cmp` matched.
-- The [isolated single-server etcd restore](../etcd-restore-g2-evidence-2026-11-26.md) passed. Recovery of the entire cluster remains untested.
+- The [isolated single-server etcd restore](../etcd-restore-g2-evidence-2026-11-26.md) passed again against the December 24 rolling snapshot. Production failover and multi-node rejoin remain untested.
 
 ## 2. Shared prerequisites (all checks)
 

@@ -1,6 +1,8 @@
 # Unraid-backed storage demo
 
-The demo tested three separate outcomes. A second node could read the file, an isolated restore reproduced both files and their metadata, and the nightly timer produced a verified archive. The data and backup still share a physical host.
+> **HISTORICAL EVIDENCE — NOT AN ACTIVE BACKUP PROCEDURE.** Lee's current rule in [D-026-8](../../docs/ai/DECISIONS.md) is never to back up Unraid or data stored on it. The results below record prior tests only. A read-only Proxmox guest-agent query on December 27 confirmed that `k3s-app-backup.timer` remains active and enabled on VM 401, but this evidence does not authorize running or changing the timer.
+
+The demo historically tested three separate outcomes. A second node could read the file, an isolated restore reproduced both files and their metadata, and a nightly timer produced a verified archive. The data and backup shared one physical host.
 
 [Fresh PVC restore](#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) | [First scheduled backup](#first-scheduled-full-volume-backup-2026-12-11-cst) | [Backup implementation](../../ansible/roles/k3s_app_backup/files/k3s-app-backup.sh)
 

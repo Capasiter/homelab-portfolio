@@ -1,8 +1,8 @@
 # Application volume recovery design (historical)
 
-> This original proposal considered archiving directly on Unraid. The [implemented role](../ansible/roles/k3s_app_backup/) runs on the backup client using NFS mounts. Use the [December restore and scheduled backup results](../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) for completed work and the [current roadmap](roadmap.md) for remaining tests. The procedures below describe the original design.
+> **HISTORICAL DESIGN — NOT AN ACTIVE PROCEDURE.** This original proposal and the implemented role describe backing up application data stored on Unraid. Lee's current rule is D-026-8: never back up Unraid or data stored on it. Do not execute, resume, or extend the backup procedures below. The recorded restore results remain historical evidence. A read-only Proxmox guest-agent query on December 27 confirmed that the deployed timer remains active and enabled on VM 401; this documentation update did not change it.
 
-Evidence rule: every fact cited below is either (a) a file already in this repository, or (b) a historical record in `kubernetes/storage-demo/README.md` / `docs/portfolio-history-through-v0.7.md`. Nothing here is a live check. Before any live step, a human confirms the current state matches the prerequisites.
+Evidence rule: every historical design fact cited below is either (a) a file already in this repository, or (b) a historical record in `kubernetes/storage-demo/README.md` / `docs/portfolio-history-through-v0.7.md`. The live timer fact in the notice above is separate from those historical design facts. Before any live step, a human confirms the current state matches the prerequisites.
 
 Approval model: inherits `STORAGE-RECOVERY-PLAN.md` unchanged — read-only steps need only an authorized window; any step that creates, replaces, or deletes data or cluster objects is `⚠ HUMAN APPROVAL REQUIRED`.
 

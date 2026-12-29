@@ -61,6 +61,9 @@ register and the check script drift apart (dangling or orphaned mappings).
 - **H-5:** Mark unknowns as "unknown / verify first"; never guess a path, context, address, or unit name (origin: L-005).
 - **H-6:** Native Google Docs/Sheets/Slides cannot be edited in place via the Drive connector (`replace_file_content` rejects native Google documents); sync them via dated companion uploads or Lee's manual paste (origin: L-014).
 - **H-7:** Scope claims to evidence — every current-state claim names its evidence source and stays inside its demonstrated scope; a broader conclusion never rides on narrower proof (origin: L-015; the R4b candidate text, preserved as a separate operating principle by Lee 2026-12-06).
+- **H-8:** Treat model review findings as hypotheses. Verify each alleged defect against the exact diff, current source, and test behavior; separate a false rationale from any useful suggestion before accepting or rejecting it (origin: L-019).
+- **H-9:** Never back up Unraid or data stored on it. Unraid may be a destination for approved backups of other systems; do not plan Unraid-to-desktop or other copies of Unraid-hosted data (origin: L-020; D-026-8).
+- **H-10:** A baseline that records expected state (audit manifest, expected porcelain set) is a derived snapshot, not a remembered constant. Re-derive it from the live state it baselines after any intentional change to that state; never compare a post-change working tree against a pre-change baseline (origin: L-021).
 
 ---
 
@@ -200,6 +203,24 @@ they do not self-match (see L-005: verify, don't assume — this is checked by r
 - **What happened:** `MORNING-QUEUE.md` recorded a modified/untracked count. That result became stale as the worktree changed and was not suitable as durable queue guidance.
 - **Correction:** Store the command that derives current state, not its changing output. `MORNING-QUEUE.md` directs operators to `git status --short --branch`.
 - **Enforcement:** CK-2, R1, R4.
+
+### L-019 — Local model reviewers misread exact diff evidence
+- **Date:** 2026-12-25.
+- **What happened:** Two local models made confident claims that did not match the supplied diff and source. One treated a new test description as if it claimed prior existence and read “workflow configured” as “workflow run passed.” Another said a substring assertion would fail even though the expected trailing space was present, and missed that the helper's default interval already exercised a valid fractional value. One review still prompted a useful improvement: explicitly assert the Kubernetes request timeout.
+- **Correction:** Reconstruct every review claim against the exact diff, current source and final test output. Distinguish configuration from observed execution. Reject a false diagnosis without discarding a separately verified suggestion.
+- **Enforcement:** H-8, R1.
+
+### L-020 — Backup destination was confused with a backup source
+- **Date:** 2026-12-25.
+- **What happened:** Older future-work notes proposed an off-system copy of Unraid-hosted data, despite Lee's explicit boundary that Unraid itself must never be backed up.
+- **Correction:** Keep the direction explicit: approved other systems may write backups to Unraid, but Unraid and its stored data are never backup sources. Remove or mark superseded any plan that proposes an Unraid-to-desktop or other Unraid backup.
+- **Enforcement:** H-9, R1, D-026-8.
+
+### L-021 — A stale audit baseline made intact backups look lost
+- **Date:** 2026-12-28.
+- **What happened:** The recovery pipeline's porcelain-set comparison failed because the RECON-002 audit baseline (homelab-portfolio HEAD + expected dirty set) was stale relative to the intended working tree: new commits and intentional doc edits had landed since the baseline, and this register itself became a sixth dirty file during the session. This is the second occurrence of the failure mode (the first was December 25, recorded in `SESSION_STATE.md`), which is why it is promoted to a HUMAN rule. The backups were never at fault: the root cause was confirmed as the stale baseline, not corruption.
+- **Correction:** The baseline is a derived snapshot, not a remembered constant. After any intentional change to homelab-portfolio's HEAD or dirty set, re-capture the baseline (the reusable updater at the session tmp path, or the procedure in `OPERATIONS.md`) before the next 00:40 CST drill, so the comparison reflects the intended state. Keep the rollback copy (`manifest.json.bak-<date>`) so the pre-change baseline stays available for comparison.
+- **Enforcement:** H-10, R1, R4.
 
 ---
 

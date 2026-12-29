@@ -2,12 +2,23 @@
 
 **Initial assessment** 2026-12-18. See the [December 20 restore results](#encrypted-backup-check) for the follow-up.
 
+## December 27 Omarchy check
+
+- The Omarchy desktop has two NVIDIA RTX 3060 GPUs (12 GiB each); the driver sees both. The operator reports 64 GiB installed RAM.
+- Ollama and LM Studio were both installed. LM Studio had loaded a model using about 19 GiB of GPU memory. After Lee unloaded that model, Hermes' existing Ollama provider (`Homelab-Desktop-30B`, `qwen3-coder:30b`) passed a one-shot local inference check. The model used about 22 GiB across both GPUs at a 262K context and was stopped after the check.
+- A separate `homelab-qwen35:9b` Ollama check passed with a 2K context and thinking disabled. Codex CLI is the Omarchy default agent and reports an active ChatGPT login. A Codex open-source-provider test against the Ollama 9B model failed on a model-template message-order error; the Hermes Ollama path passed.
+- Omarchy is now the daily-driver OS. The current shell has no `k3s` binary and `kubectl` has no current context. This does not indicate whether the K3s cluster is healthy. Do not copy cluster credentials into this checkout or ChatGPT.
+
+See the [current local AI connection check](../local-ai-connection.md#current-omarchy-desktop-checked-2026-12-27).
+
 ## Roles and boundaries
 
 | Component | Role | Evidence level |
 |---|---|---|
-| Omarchy desktop | Linux engineering workstation; dual RTX 3060 (12 GB each), 64 GB installed RAM; LM Studio and Hermes for bounded local review and approved implementation | Hardware and model inventory reported by the operator |
-| Omarchy laptop | Lightweight terminal for remote operations and review | Intended role; persistent remote connectivity remains unverified |
+| Omarchy desktop | Primary Linux engineering workstation and local AI host; dual RTX 3060 (12 GiB each), 64 GiB installed RAM | Hardware and inference checked on 2026-12-27; independent RAM inventory remains operator-reported |
+| Proxmox desktop | Physical host for the three K3s server VMs | Project docs; connection from the new Omarchy install remains unverified |
+| Unraid desktop | Shared NFS storage and approved backup destination for other systems | Project docs; never back up Unraid or data stored on it under D-026-8 |
+| Two laptops | Deferred from the current setup work | Operator scope; exact roles and connection status not yet mapped |
 | VM405 | Separate local inference environment | Prior bounded inference evidence; current availability unverified |
 | GitHub | Authoritative published project, CI and human-reviewed change history | Repository evidence |
 
@@ -49,3 +60,9 @@ On December 20, 2026, the first scheduled export copied encrypted engineering an
 The first scheduled test ran once. I then enabled a recurring 01:00 check and ran that service manually. A separate negative test showed why the timestamp matters. The same valid archive passed for its own backup day and failed when evaluated against the next day’s requirements.
 
 These are summarized workstation service and restore logs. The private archives, keys and controller stay outside this repository. This exercise used the original desktop to decrypt the copy. Independent key retrieval and full reconstruction on a different machine remain open.
+
+## December 24 follow-up
+
+The `ntfs-recovery-copy.service` journal records three digest-verified encrypted Engineering/Homelab exports on the local NTFS recovery volume (19,167,733 bytes total). The `daily-recovery.service` journal records a successful isolated restore of the latest workspace bundle: 1,159 Engineering files and 1,163 Homelab files verified, with both repository checks passing. These exports support workstation and repository recovery only; they do not establish recovery of K3s etcd snapshots or Unraid-backed application data.
+
+The NTFS volume was observed mounted read-only after the copy. No remount or write was performed during the December 24 follow-up. A read-only inventory of Unraid found current etcd and application artifacts; snapshot and application artifact sidecars and application tar readability passed. A root-client check from `k3s-server-01` opened the protected token backup without reading bytes. Later that day, an explicitly approved restore in the isolated restore target used a temporary staged token copy; see the [restore evidence](../etcd-restore-g2-evidence-2026-11-26.md#repeat-drill--2026-12-24). Neither result proves recovery after Unraid loss.

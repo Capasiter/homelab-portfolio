@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-29
+
 ### Added
 
 - Architecture and rollout diagrams tracing the service, API and storage paths.
@@ -19,6 +21,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Repository operating model and an adjudicated overnight Hermes audit record defining sources of truth, snapshot pinning, AI boundaries, and human-review controls.
 - Omarchy workstation integration note, distinguishing locally reported observations from independently verified infrastructure evidence.
 - Engineering workflow and recovery architecture diagrams documenting review gates and separate recovery paths.
+- December 28 backup-chain repair record: all five scheduled links ran in order (00:00→01:00) and the daily-recovery integrity status passed seven checks.
+- Lesson H-10 / L-021: RECON-002 baseline entries are populated programmatically from git output and re-run whenever the seven dirty portfolio files intentionally change.
+- Decision D-026-8: Unraid is the backup destination only, never a source; the legacy application-backup workflow is retired.
+- Job-search control-center context recorded: a loopback-only local dashboard coordinating job search, mail (Yahoo and Gmail), backup hygiene, and AI-storm runs.
 
 ### Changed
 
@@ -33,6 +39,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - The December 10 manual archive was restored into a fresh PVC; a read-only pod verified file hashes, UID, GID, and mode.
 - The first scheduled VM401 application backup fired automatically on December 11, exited `0`, passed its artifact checksum and independent verifier checks, and retained three rolling backups.
+- The repaired backup chain ran unattended on schedule (all five links, 00:00→01:00); the December 29 audit confirmed the Unraid export matched byte-for-byte and the daily-recovery integrity checks passed.
+
+### Known limitations
+
+- A full restore drill has not been performed; it is the next milestone.
 
 ## [0.10.0] - 2026-12-10
 

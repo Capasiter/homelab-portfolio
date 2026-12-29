@@ -1,47 +1,30 @@
-# G2 etcd restore drill evidence — 2026-11-26
+# Isolated K3s etcd restore evidence
 
-## Result
+> Historical evidence summary. This record preserves verified outcomes while omitting host and VM identifiers, backup artifact names, private paths, credential handling details, and executable commands.
 
-**PASS for the isolated single-node restore-validation drill.** VM 404 (k3s-restore-lab-01) restored the selected etcd snapshot with K3s v1.36.5+k3s1, started successfully, and returned a Ready control-plane/etcd node. The VM remained isolated from the production cluster.
+## 2026-11-26 isolated restore
 
-## Evidence captured
+A K3s etcd snapshot was restored into a disposable isolated VM.
 
-- Snapshot k3s-etcd-k3s-server-01-1795425327.zip from Unraid 192.168.0.102; checksum verification returned OK.
-- Restore VM: Proxmox VM 404, Ubuntu 24.04.4, guest address 192.168.0.182; Proxmox host 192.168.0.202.
-- K3s binary v1.36.5+k3s1; pinned download checksum returned OK.
-- Restore log contained the expected completion message: Managed etcd cluster membership has been reset.
-- Post-restore K3s service was active/running; /readyz returned ok.
-- Restored namespaces k8s-learning and storage-demo were Active.
-- Final restored node: k3s-restore-lab-01 Ready control-plane,etcd with internal IP 192.168.0.182.
-- Air-gapped system images and kube-vip were imported locally; kube-vip reached Ready.
+- The pinned K3s v1.36.5+k3s1 release checksum was verified.
+- The restored K3s service was active, and the API `/readyz` endpoint returned `ok`.
+- The isolated node reached `Ready` with control-plane and etcd roles.
+- The expected `k8s-learning` and `storage-demo` namespaces were active.
+- Required system images were imported locally, and kube-vip reached `Ready`.
+
+## Repeat drill — 2026-12-24
+
+A more recent etcd snapshot was checksum-verified and restored into the isolated target.
+
+- K3s v1.36.5+k3s1 started successfully; the pinned release checksum matched.
+- The service was active with zero restarts, and `/readyz` returned `ok`.
+- The restored node reached `Ready` with control-plane and etcd roles.
+- Ten captured namespaces were active after restore.
+- A temporary guest-local network adjustment was needed for etcd startup. It was limited to the disposable guest and did not change the lab network.
+- The disposable restore environment and staged recovery materials were removed after validation.
 
 ## Scope and limits
 
-This proves the isolated etcd restore path and basic control-plane recovery. It does not prove application-volume recovery, production-cluster health, multi-node rejoin, or live VIP failover.
+These drills demonstrate etcd snapshot recovery and post-restore control-plane health checks in isolated disposable targets. They do not demonstrate application-volume recovery, uninterrupted service during a live VIP failover, physical-host high availability, or a production restore. No credential values, host addresses, VM identifiers, artifact names, private filesystem paths, or token-handling procedures are included.
 
-## Follow-up
-
-The [December 10 K8sGPT evaluation](ai/k8sgpt-local-model-evaluation-2026-12-10.md) records the subsequent read-only investigation and its limits.
-
-## Evidence record format
-
-The live session captured the following bounded checks without exposing credentials:
-
-- **Command:** `ssh root@192.168.0.102 'cd /mnt/user/k3s-backups/etcd/k3s-server-01/rolling && sha256sum -c k3s-etcd-k3s-server-01-1795425327.zip.sha256'`  
-  **Output:** `k3s-etcd-k3s-server-01-1795425327.zip: OK`  
-  **Exit code:** `0`  
-  **Label:** `LIVE`
-- **Command:** `qm guest exec 404 ...` restore invocation with the token supplied from the protected 0600 token file (credential omitted from this record).  
-  **Output:** `Managed etcd cluster membership has been reset`  
-  **Exit code:** `0`  
-  **Label:** `LIVE`
-- **Command:** `qm guest exec 404 -- /usr/local/bin/k3s kubectl --request-timeout=10s get nodes`  
-  **Output:** `k3s-restore-lab-01 Ready control-plane,etcd ... v1.36.5+k3s1`  
-  **Exit code:** `0`  
-  **Label:** `LIVE`
-- **Command:** `qm guest exec 404 -- /usr/local/bin/k3s kubectl --request-timeout=10s get namespaces`  
-  **Output:** `k8s-learning Active`; `storage-demo Active`  
-  **Exit code:** `0`  
-  **Label:** `LIVE`
-
-The restore command is intentionally represented without the token value to comply with the repository secret-handling rule.
+For the separate application backup restore gap, see the [v0.10.0 release](https://github.com/Capasiter/homelab-portfolio/releases/tag/v0.10.0). For the bounded API VIP probe and its uncompleted live repeat, see the [VIP validation record](../ansible/docs/k3s-api-vip-validation.md).

@@ -5,12 +5,28 @@
 > **Purpose:** the running record of *decisions and their rationale*, so no AI re-litigates a
 > settled point and no future reader wonders *why* we did it this way. Newest first.
 >
-> **Last updated:** 2026-11-27 (America/Chicago) — G2 isolated restore completed; K8sGPT evaluation is the next bounded step.
+> **Last updated:** 2026-12-25 (America/Chicago) — Unraid backup boundary recorded.
 > **Status:** FINAL shared brain; current operational state is in `SESSION_STATE.md` and `MORNING-QUEUE.md`.
 
 **Format per entry:** `Date — Decision — Rationale — Alternatives rejected — Revisit when?`
 
 ---
+
+## 2026-12-25
+
+### D-026-8 — Never back up Unraid
+- **Decision:** Never create or plan a backup whose source is the Unraid system or content stored on Unraid. Do not copy Unraid's host configuration, array, shares, or files to the desktop or another destination. Unraid may remain the destination for approved backups of other systems, such as a workstation or VM; that does not authorize a new backup job or infrastructure change.
+- **Rationale:** Lee set this as a hard boundary on 2026-12-25. The distinction is destination versus source: backing up another system to Unraid is allowed by existing plans; backing up Unraid itself is not.
+- **Rejected:** off-system copies of Unraid or its hosted data, including Unraid-to-desktop backup plans.
+- **Revisit when:** only if Lee explicitly changes this rule.
+
+## 2026-12-24
+
+### D-026-7 — Temporary protected token staging for an approved isolated restore
+- **Decision:** For a specifically approved restore in a disposable, isolated target, temporarily stage the matching K3s server token as a root-owned `0600` file. Do not print, hash, log, commit, or place the token value literally in a command. Remove the staging copy after restore validation. This is a one-task exception, not standing permission for other token access.
+- **Rationale:** K3s requires the matching server token to decrypt bootstrap data in an etcd snapshot. The December 24 restore used a host-specific read-only Unraid export for staging, removed the export after the copy, and removed the staged token after validation.
+- **Rejected:** exposing token content in terminal output or a repository, or broadening regular backup-client access.
+- **Revisit when:** another restore is planned; obtain its own step-specific approval.
 
 ## 2026-11-05
 
@@ -93,10 +109,10 @@
 ## 2026-10-24
 
 ### D-024-1 — A1 via Unraid root SSH (not NFS)
-- **Decision:** Validate the etcd set over `ssh root@192.168.0.102` instead of the documented NFS path.
-- **Rationale:** The NFS export is ACL'd to `.162`, which is unreachable; SSH is the approved, working path.
-- **Rejected:** NFS mount from `.159` (blocked by ACL); waiting for `.162`.
-- **Revisit when:** `.162` is restored and Lee wants the NFS path re-validated.
+- **Decision:** Validate the etcd set over `ssh root@<backup-host>` instead of the documented NFS path.
+- **Rationale:** The NFS export was not reachable from the workstation; SSH was the approved, working path.
+- **Rejected:** Mounting the NFS export from a client without an applicable ACL.
+- **Revisit when:** Approved access is restored and the NFS path needs re-validation.
 
 ### D-024-2 — Read-only on live infra by default
 - **Decision:** No writes to K3s / Unraid / Proxmox / firewall / Alertmanager / GitHub without an explicit, specific authorization.
@@ -121,19 +137,19 @@
 - **Revisit when:** Lee says go.
 
 ### D-023-2 — Keep the token out of every artifact
-- **Decision:** The real K3s token is checked for *presence + regular-file + 0600* only; never opened, hashed, printed, or copied.
+- **Decision:** For routine inventory and evidence, check the real K3s token for *presence + regular-file + 0600* only; never open, hash, print, or copy it. The only exception is the specifically approved disposable restore described in D-026-7.
 - **Rationale:** A portfolio is public; a leaked token is a real incident and a disqualifying detail.
 - **Rejected:** "just hash it to prove it exists" (the sidecar already proves integrity).
-- **Revisit when:** never.
+- **Revisit when:** the routine token-handling process changes; any restore exception still requires specific approval.
 
 ---
 
-## Decisions pending at the time of this record
+## Decisions pending at the time of this record (statuses refreshed 2026-12-29)
 
-| ID | Decision | Blocking |
+| ID | Decision | Status |
 |---|---|---|
-| P-1 | ✅ **Linux is canonical** (Lee's preference, D-026-1, 2026-10-25 evening) — remaining: his go to install the brain there and open the PR | Lee's OK to install |
-| P-2 | PR #62 (README refresh, doc-only) — merge or leave open | Lee's OK |
-| P-3 | PVC full-volume build — go | Lee's OK |
-| P-4 | ntfy topic URL + one-test approval — **parked 2026-10-27: no topic URL has been supplied; no ntfy/Alertmanager change may be made before he does** | Lee's input + approval |
-| P-5 | Publish article / LinkedIn / Medium — when | After G1–G3 reflected |
+| P-1 | ✅ **Linux is canonical** (Lee's preference, D-026-1, 2026-10-25 evening) | Closed — the Linux checkout is the canonical working copy |
+| P-2 | PR #62 (README refresh, doc-only) | Closed — merged 2026-10-31 |
+| P-3 | PVC full-volume build | Closed — historical G3 evidence preserved; the Unraid-as-source workflow is retired under D-026-8 |
+| P-4 | ntfy topic URL + one-test approval | Parked 2026-10-27 — operator-reported delivery (~6/day) is acceptable; no topic URL supplied; no change may be made before Lee does |
+| P-5 | Publish article / LinkedIn / Medium | Open — timing not set |

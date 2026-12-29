@@ -152,7 +152,9 @@ No upstream-router or physical-network changes are required.
 | How do servers join in order? | [Cluster playbook](playbooks/k3s_cluster.yml) | [Convergence and label validation](docs/k3s-cluster-validation.md) |
 | How does API access survive a leader change? | [kube-vip role](roles/k3s_api_vip/) | [Controlled failover test](docs/k3s-api-vip-validation.md) |
 | Can a snapshot start an isolated control plane? | [etcd backup role](roles/k3s_backup/) | [Single-node restore drill](../docs/etcd-restore-g2-evidence-2026-11-26.md) |
-| What protects application files separately? | [Volume backup role](roles/k3s_app_backup/) | [Fresh-volume restore and scheduled backup](../kubernetes/storage-demo/README.md) |
+| What protected application files in the historical test? | [Historical volume backup role](roles/k3s_app_backup/) | [Recorded restore evidence](../kubernetes/storage-demo/README.md) |
+
+> **Current boundary:** Do not run or extend the application volume backup role. Its source is data stored on Unraid, which Lee's current rule D-026-8 prohibits backing up. A read-only Proxmox guest-agent query on December 27 confirmed that the previously deployed `k3s-app-backup.timer` remains active and enabled on VM 401; this documentation does not authorize changing it.
 
 ## Requirements
 
@@ -379,13 +381,13 @@ K3s-specific controls include:
 - A production environment would normally use a dedicated bastion, managed VPN, or identity-aware access proxy
 - Kubernetes API clients use a kube-vip virtual IP (`10.20.0.110`); no external load balancer is deployed
 - The isolated drill recovered one server. Full three-server recovery and loss of the physical host remain outside that test.
-- The storage demo uses shared NFS. Its live volume and backup archives depend on one Unraid system.
+- Historical storage-demo evidence used shared NFS and placed the live volume and its archive copies on one Unraid system. The deployed timer was confirmed active and enabled on VM 401 through a read-only Proxmox guest-agent query on December 27; see the current boundary above.
 - [Argo CD](../kubernetes/argocd/README.md) reconciled WebDemo manually. Automated self-healing and pruning were outside the exercise.
 
 The [etcd backup script](roles/k3s_backup/files/k3s-backup.sh) logs a warning and skips the server token if it cannot read it. A successful snapshot job alone does not confirm that a matching token is available for recovery. See the [staging notes](docs/k3s-restore-lab.md) for the limits of the historical restore playbooks.
 
 ## Further validation
 
-1. Repeat recovery with a copy stored independently of the Unraid host.
+1. Test independent workstation recovery and recovery-key retrieval.
 2. Measure application availability during a controlled failover.
 3. Exercise recovery of multiple control-plane members in isolation.

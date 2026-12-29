@@ -226,7 +226,7 @@ Alertmanager routes alerts to an [ntfy](https://ntfy.sh) topic by severity, usin
 
 The first route sends **Watchdog** to a quoted `"null"` receiver with no webhook. An unquoted YAML null is not a receiver name. The remaining routes change grouping and repeat intervals. They do not set phone priority or bypass Do Not Disturb.
 
-A historical test alert reached the phone. To investigate excess notifications, compare the installed route order with the Helm values, then check firing alerts by name and severity. Unmatched alerts reach the default webhook, and all three webhooks send resolved notifications. These are possible sources of volume. A running Alertmanager pod alone cannot confirm delivery or the cause of a notification burst.
+A historical test alert reached the phone. On December 27, Lee reported current ntfy phone delivery at about six notifications per day, an acceptable volume after a much larger prior burst. This is an operator-reported observation, not a live alert inventory or delivery-counter check. To investigate notification volume, compare the installed route order with the Helm values, then check firing alerts by name and severity. Unmatched alerts reach the default webhook, and all three webhooks send resolved notifications. These are possible sources of volume. A running Alertmanager pod alone cannot confirm delivery or the cause of a notification burst.
 
 ## Next Steps
 
