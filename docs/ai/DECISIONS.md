@@ -144,12 +144,12 @@
 
 ---
 
-## Decisions pending at the time of this record
+## Decisions pending at the time of this record (statuses refreshed 2026-12-29)
 
-| ID | Decision | Blocking |
+| ID | Decision | Status |
 |---|---|---|
-| P-1 | ✅ **Linux is canonical** (Lee's preference, D-026-1, 2026-10-25 evening) — remaining: his go to install the brain there and open the PR | Lee's OK to install |
-| P-2 | PR #62 (README refresh, doc-only) — merge or leave open | Lee's OK |
-| P-3 | PVC full-volume build — go | Lee's OK |
-| P-4 | ntfy topic URL + one-test approval — **parked 2026-10-27: no topic URL has been supplied; no ntfy/Alertmanager change may be made before he does** | Lee's input + approval |
-| P-5 | Publish article / LinkedIn / Medium — when | After G1–G3 reflected |
+| P-1 | ✅ **Linux is canonical** (Lee's preference, D-026-1, 2026-10-25 evening) | Closed — the Linux checkout is the canonical working copy |
+| P-2 | PR #62 (README refresh, doc-only) | Closed — merged 2026-10-31 |
+| P-3 | PVC full-volume build | Closed — historical G3 evidence preserved; the Unraid-as-source workflow is retired under D-026-8 |
+| P-4 | ntfy topic URL + one-test approval | Parked 2026-10-27 — operator-reported delivery (~6/day) is acceptable; no topic URL supplied; no change may be made before Lee does |
+| P-5 | Publish article / LinkedIn / Medium | Open — timing not set |
