@@ -24,7 +24,7 @@ spec:
     - hard
     - proto=tcp
   nfs:
-    server: 192.168.0.102
+    server: 192.168.0.x
     path: /mnt/user/k3s-app-data
 ---
 apiVersion: v1

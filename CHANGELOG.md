@@ -105,7 +105,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Added
 
 - An Ansible-managed kube-vip DaemonSet, RBAC manifest, defaults, rendering checks, and runtime validation.
-- Internal API VIP `10.20.0.110` and K3s TLS SAN configuration.
+- Internal API VIP `10.20.0.x` and K3s TLS SAN configuration.
 - [Live validation report](ansible/docs/k3s-api-vip-validation.md) covering the September 19, 2026 leader-pod failover exercise.
 - A redesigned portfolio landing page with architecture and failover diagrams, evidence links, and explicit delivered/planned status.
 - A [historical portfolio record](docs/portfolio-history-through-v0.7.md) retaining the earlier detailed engineering write-ups.

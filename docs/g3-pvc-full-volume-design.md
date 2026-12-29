@@ -23,7 +23,7 @@ From `kubernetes/storage-demo/storage.yaml` + `deployment.yaml`:
 storage-demo Pod (ns storage-demo, busybox:1.37.0, UID 99 / GID 100, mounts /data)
   -> PVC  storage-demo-data  (ReadWriteMany, 1Gi, volumeName: storage-demo-nfs)
   -> PV   storage-demo-nfs   (Retain, storageClassName "", nfsvers=3, hard, proto=tcp)
-  -> NFSv3 export 192.168.0.102:/mnt/user/k3s-app-data   (Unraid, "Fast" storage)
+  -> NFSv3 export 192.168.0.x:/mnt/user/k3s-app-data   (Unraid, "Fast" storage)
 ```
 
 Properties that shape the design:

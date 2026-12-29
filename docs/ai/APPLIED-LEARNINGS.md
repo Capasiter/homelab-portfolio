@@ -149,7 +149,7 @@ they do not self-match (see L-005: verify, don't assume — this is checked by r
 
 ### L-011 — VM identity discrepancy (VM404 vs VM405)
 - **Date:** 2026-12-05.
-- **What happened:** G2's isolated restore drill used VM404 (192.168.0.182) while handoff text also references VM405 (192.168.0.199) for K8sGPT. Both are real, distinct hosts; conflating them would misattribute evidence.
+- **What happened:** G2's isolated restore drill used VM404 (192.168.0.x) while handoff text also references VM405 (192.168.0.x) for K8sGPT. Both are real, distinct hosts; conflating them would misattribute evidence.
 - **Correction:** Host identity (name + IP) is verified before cluster-facing work; neither VM is changed to resolve the confusion.
 - **Enforcement:** H-4.
 

@@ -38,7 +38,7 @@ OPNsense VM `400`, the Ubuntu template, Proxmox bridges, DHCP reservations, and 
 
 The K3s VMs connect only to `vmbr1`. OPNsense connects its LAN interface to `vmbr1` and provides:
 
-- Gateway service at `10.20.0.1`
+- Gateway service at `10.20.0.x`
 - DHCP reservations
 - DNS forwarding
 - Outbound NAT
@@ -65,9 +65,9 @@ No upstream-router configuration was changed.
 
 | Node | VM ID | Reserved address | MAC address |
 |---|---:|---|---|
-| `k3s-server-01` | 401 | `10.20.0.101` | `02:00:00:00:04:01` |
-| `k3s-server-02` | 402 | `10.20.0.102` | `02:00:00:00:04:02` |
-| `k3s-server-03` | 403 | `10.20.0.103` | `02:00:00:00:04:03` |
+| `k3s-server-01` | 401 | `10.20.0.x` | `02:00:00:00:04:01` |
+| `k3s-server-02` | 402 | `10.20.0.x` | `02:00:00:00:04:02` |
+| `k3s-server-03` | 403 | `10.20.0.x` | `02:00:00:00:04:03` |
 
 The OpenTofu `for_each` map binds each hostname to a stable VM ID and MAC address. OPNsense DHCP reservations then provide predictable addresses without placing environment-specific static networking inside the template.
 
@@ -178,7 +178,7 @@ The following checks passed on all three nodes:
 | Reserved IPv4 address | Passed |
 | Cloud-init status | `done` |
 | QEMU guest agent | `active` |
-| Default gateway | `10.20.0.1` |
+| Default gateway | `10.20.0.x` |
 | Outbound ICMP through NAT | Passed with 0% packet loss |
 | DNS resolution | Passed |
 | Automatic startup | Enabled |

@@ -26,7 +26,7 @@ The [staging playbook](../playbooks/k3s_restore_lab_stage.yml) checks the lab VM
 
 ~~~bash
 ANSIBLE_HOST_KEY_CHECKING=True ansible-playbook \
-  -i '192.168.0.182,' \
+  -i '192.168.0.x,' \
   -u ansible \
   --private-key ~/.ssh/homelab_ansible_ed25519 \
   ansible/playbooks/k3s_restore_lab_stage.yml

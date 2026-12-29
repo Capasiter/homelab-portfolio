@@ -107,7 +107,7 @@ while true; do
   if curl -fsS \
     --connect-timeout 1 \
     --max-time 2 \
-    --resolve web-demo.home.arpa:80:10.20.0.101 \
+    --resolve web-demo.home.arpa:80:10.20.0.x \
     http://web-demo.home.arpa \
     >/dev/null
   then

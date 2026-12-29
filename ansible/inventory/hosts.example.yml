@@ -18,11 +18,11 @@ linux_servers:
             k3s_bootstrap_server:
               hosts:
                 k3s-server-01:
-                  ansible_host: 10.20.0.101
+                  ansible_host: 10.20.0.x
 
             k3s_join_servers:
               hosts:
                 k3s-server-02:
-                  ansible_host: 10.20.0.102
+                  ansible_host: 10.20.0.x
                 k3s-server-03:
-                  ansible_host: 10.20.0.103
+                  ansible_host: 10.20.0.x

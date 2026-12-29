@@ -2,7 +2,7 @@
 k3s_backup_packages:
   - nfs-common
 
-k3s_backup_nfs_server: 192.168.0.102
+k3s_backup_nfs_server: 192.168.0.x
 k3s_backup_nfs_export: /mnt/user/k3s-backups
 k3s_backup_mount_path: /mnt/k3s-backups
 k3s_backup_mount_options: >-

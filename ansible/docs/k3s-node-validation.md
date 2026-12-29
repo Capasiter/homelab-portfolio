@@ -68,7 +68,7 @@ PubkeyAuthentication yes
 PasswordAuthentication no
 KbdInteractiveAuthentication no
 AllowTcpForwarding local
-PermitOpen 10.20.0.101:22 10.20.0.102:22 10.20.0.103:22
+PermitOpen 10.20.0.x:22 10.20.0.x:22 10.20.0.x:22
 AllowStreamLocalForwarding no
 AllowAgentForwarding no
 X11Forwarding no
@@ -107,9 +107,9 @@ The bastion does not receive or forward the target private key or SSH agent.
 
 SSH forwarding succeeded to:
 
-- `10.20.0.101:22`
-- `10.20.0.102:22`
-- `10.20.0.103:22`
+- `10.20.0.x:22`
+- `10.20.0.x:22`
+- `10.20.0.x:22`
 
 Each connection authenticated to the final target as `ansible`.
 
@@ -169,7 +169,7 @@ The `k3s_cluster` group inherits the restricted ProxyJump configuration. The liv
 The resolved canary variables were:
 
 ```text
-ansible_host: 10.20.0.101
+ansible_host: 10.20.0.x
 ansible_user: ansible
 ansible_ssh_common_args: -o ProxyJump=pve-k3s-bastion
 ```

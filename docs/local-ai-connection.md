@@ -37,7 +37,7 @@ running on the Windows machine, via a reverse SSH tunnel.
 In Windows PowerShell, keep this tunnel running:
 
 ```powershell
-ssh -N -o ExitOnForwardFailure=yes -R 127.0.0.1:1235:127.0.0.1:1235 wickedgamingserver@192.168.0.159
+ssh -N -o ExitOnForwardFailure=yes -R 127.0.0.1:1235:127.0.0.1:1235 wickedgamingserver@192.168.0.x
 ```
 
 - `-N` opens no remote command; the session only forwards the port.
