@@ -8,7 +8,7 @@
 # See ansible/docs/k3s-restore-lab.md before considering reuse.
 
 - name: Fresh-start isolated K3s restore lab (v1.36.5)
-  hosts: "192.168.0.182"
+  hosts: "192.168.0.x"
   gather_facts: true
   become: true
 
@@ -28,9 +28,9 @@
       ansible.builtin.assert:
         that:
           - ansible_facts.hostname == "k3s-restore-lab-01"
-          - ansible_facts.default_ipv4.address == "192.168.0.182"
+          - ansible_facts.default_ipv4.address == "192.168.0.x"
         fail_msg: >-
-          REFUSING to run: this is not k3s-restore-lab-01 at 192.168.0.182.
+          REFUSING to run: this is not k3s-restore-lab-01 at 192.168.0.x.
           This playbook must only ever target the isolated restore lab.
 
     - name: Require approval and a specific recovery point

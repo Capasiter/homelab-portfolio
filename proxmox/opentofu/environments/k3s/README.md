@@ -33,7 +33,7 @@ flowchart TD
 OPNsense connects the two virtual networks:
 
 - WAN interface on `vmbr0`
-- LAN gateway at `10.20.0.1` on `vmbr1`
+- LAN gateway at `10.20.0.x` on `vmbr1`
 - DHCP and DNS services for the isolated lab
 - Outbound NAT for updates and package installation
 
@@ -43,9 +43,9 @@ The [example](terraform.tfvars.example) explicitly assigns `vmbr1` to the three 
 
 | Node | VM ID | Reserved address | MAC address |
 |---|---:|---|---|
-| `k3s-server-01` | 401 | `10.20.0.101` | `02:00:00:00:04:01` |
-| `k3s-server-02` | 402 | `10.20.0.102` | `02:00:00:00:04:02` |
-| `k3s-server-03` | 403 | `10.20.0.103` | `02:00:00:00:04:03` |
+| `k3s-server-01` | 401 | `10.20.0.x` | `02:00:00:00:04:01` |
+| `k3s-server-02` | 402 | `10.20.0.x` | `02:00:00:00:04:02` |
+| `k3s-server-03` | 403 | `10.20.0.x` | `02:00:00:00:04:03` |
 
 Deterministic MAC addresses allow OPNsense DHCP reservations to provide stable addresses without embedding static network configuration inside the VM template.
 

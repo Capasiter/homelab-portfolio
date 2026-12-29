@@ -9,14 +9,14 @@ The demo historically tested three separate outcomes. A second node could read t
 ## Configuration
 
 - Static NFS PV: storage-demo-nfs; PVC: storage-demo-data.
-- Export: 192.168.0.102:/mnt/user/k3s-app-data, on Unraid Fast storage.
+- Export: 192.168.0.x:/mnt/user/k3s-app-data, on Unraid Fast storage.
 - NFSv3 over TCP; ReadWriteMany; Retain reclaim policy.
 - Declared 1Gi capacity is binding metadata, not an enforced NFS quota.
 - Demo container runs as UID 99/GID 100.
 - Argo CD uses manual sync; the committed Application targets main.
 - Initial live validation used feature/shared-app-storage at commit 5285091.
-- Export rule: 192.168.0.162(rw,sync,insecure,root_squash).
-- All three node connection tests appeared to Unraid as 192.168.0.162.
+- Export rule: 192.168.0.x(rw,sync,insecure,root_squash).
+- All three node connection tests appeared to Unraid as 192.168.0.x.
   This restriction cannot distinguish clients behind that translated address.
 - Ansible installs nfs-common through playbooks/k3s_storage_clients.yml.
 
@@ -81,7 +81,7 @@ restore was proven non-destructively (Phase A of
 docs/g3-pvc-full-volume-design.md §4.3).
 
 **Backup (LIVE, 2026-11-06T18:20:54Z, k3s-server-01):**
-- Source: /mnt/k3s-app-data (NFSv3 mount of 192.168.0.102:/mnt/user/k3s-app-data).
+- Source: /mnt/k3s-app-data (NFSv3 mount of 192.168.0.x:/mnt/user/k3s-app-data).
 - Artifact: /mnt/k3s-backups/applications/storage-demo/rolling/20261106T182054Z/
   - storage-demo-data.tar (2 files, --numeric-owner, UID 99 / GID 100 preserved)
   - manifest.sha256 (per-file SHA-256)

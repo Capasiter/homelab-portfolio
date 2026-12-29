@@ -37,9 +37,9 @@ The July deployment explicitly selected `vmbr1`. The [variable default](environm
 
 | Node | VM ID | Reserved address | Network |
 |---|---:|---|---|
-| `k3s-server-01` | 401 | `10.20.0.101` | Isolated `vmbr1` |
-| `k3s-server-02` | 402 | `10.20.0.102` | Isolated `vmbr1` |
-| `k3s-server-03` | 403 | `10.20.0.103` | Isolated `vmbr1` |
+| `k3s-server-01` | 401 | `10.20.0.x` | Isolated `vmbr1` |
+| `k3s-server-02` | 402 | `10.20.0.x` | Isolated `vmbr1` |
+| `k3s-server-03` | 403 | `10.20.0.x` | Isolated `vmbr1` |
 
 Each node is a full clone of a sanitized Ubuntu 24.04 cloud-image template with four CPU cores, 6144 MB of memory, a 32 GB disk, QEMU guest-agent support, cloud-init, automatic startup, and serial-console access.
 

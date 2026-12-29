@@ -20,9 +20,9 @@ This is **pod-level failover evidence**, not proof of uninterrupted service, nod
 |---|---|
 | K3s | `v1.36.2+k3s1` |
 | Servers | `k3s-server-01`, `k3s-server-02`, `k3s-server-03` |
-| Server addresses | `10.20.0.101`, `10.20.0.102`, `10.20.0.103` |
-| API endpoint | `https://10.20.0.110:6443` |
-| VIP attachment | `10.20.0.110/32` on the owning server's `eth0` |
+| Server addresses | `10.20.0.x`, `10.20.0.x`, `10.20.0.x` |
+| API endpoint | `https://10.20.0.x:6443` |
+| VIP attachment | `10.20.0.x/32` on the owning server's `eth0` |
 | kube-vip deployment | `kube-system/kube-vip-ds`, DaemonSet across all three servers |
 | Initial DaemonSet state | Desired 3, current 3, ready 3, available 3 |
 | Physical topology | Three K3s VMs share one Proxmox host |
@@ -49,7 +49,7 @@ This format distinguishes recorded observations from measurements that were not 
 - The full check-mode run also reported no changes or failures; many runtime tasks were skipped. This is not a substitute for live validation or proof of a full applied idempotence run.
 - All three nodes reported Ready with control-plane and etcd roles.
 - `k3s-backup.service` reported `Result=success`; the one-shot service was inactive and the timer was active. This check alone does not establish backup freshness or restore viability.
-- A certificate inspected at server 01's local API endpoint included `IP Address:10.20.0.110` in its SANs.
+- A certificate inspected at server 01's local API endpoint included `IP Address:10.20.0.x` in its SANs.
 - A `kubectl get nodes` request through the VIP returned all three nodes Ready.
 - Address inspection showed only server 02 holding the VIP among the three inspected servers.
 
@@ -58,7 +58,7 @@ The VIP did not answer a ping from the workstation, but did answer from inside t
 ## Exercise
 
 1. Started a background loop designed to perform 60 API readiness queries through the VIP.
-2. Each iteration connected by SSH to server 01 and ran an authenticated `kubectl get --raw=/readyz` request against `https://10.20.0.110:6443`.
+2. Each iteration connected by SSH to server 01 and ran an authenticated `kubectl get --raw=/readyz` request against `https://10.20.0.x:6443`.
 3. Recorded `api-vip=OK` or `api-vip=FAILED` with a timestamp after each command completed, then slept for one second.
 4. After a five-second delay, deleted `kube-vip-ds-5cmwp`, the pod on the then-current VIP owner, server 02.
 5. Waited for the probe loop to finish.
@@ -81,11 +81,11 @@ Selected post-test interface output:
 
 ```text
 k3s-server-01
-eth0 UP 10.20.0.101/24
+eth0 UP 10.20.0.x/24
 k3s-server-02
-eth0 UP 10.20.0.102/24
+eth0 UP 10.20.0.x/24
 k3s-server-03
-eth0 UP 10.20.0.103/24 10.20.0.110/32
+eth0 UP 10.20.0.x/24 10.20.0.x/32
 ```
 
 The excerpt omits IPv6 link-local addresses and interface metric fields for readability.
@@ -122,7 +122,7 @@ The bounded read-only probe is prepared at [`scripts/api-vip-probe.sh`](../../sc
 ```sh
 ./scripts/api-vip-probe.sh \
   --endpoint k3s-server-01 \
-  --vip https://10.20.0.110:6443 \
+  --vip https://10.20.0.x:6443 \
   --iterations 60 \
   --interval 1 \
   --output /tmp/k3s-api-vip-failover.log

@@ -20,7 +20,7 @@ Application data (sources: `kubernetes/storage-demo/storage.yaml`, `kubernetes/s
 storage-demo Pod (namespace storage-demo, busybox:1.37.0, UID 99 / GID 100, mounts /data)
   -> PVC  storage-demo-data  (ReadWriteMany, 1Gi, volumeName: storage-demo-nfs)
   -> PV   storage-demo-nfs   (Retain, storageClassName "", nfsvers=3, hard, proto=tcp)
-  -> NFSv3 export 192.168.0.102:/mnt/user/k3s-app-data  (Unraid, "Fast" storage)
+  -> NFSv3 export 192.168.0.x:/mnt/user/k3s-app-data  (Unraid, "Fast" storage)
 ```
 
 Key properties that shape recovery:
@@ -29,11 +29,11 @@ Key properties that shape recovery:
 - `Retain` reclaim policy: deleting the PVC does not delete the data on Unraid; it leaves the volume in use and requires manual PV/PVC re-attachment work to recover.
 - `hard` mount option: if the Unraid host disappears, client I/O **hangs indefinitely** rather than erroring. Expect hung Pods, not fast failures (see Check 5).
 - The PV has a fixed `claimRef` to `storage-demo-data`; re-pointing a lost server address is a manual PV edit, not an automated step.
-- Export rule recorded in `kubernetes/storage-demo/README.md`: `192.168.0.162(rw,sync,insecure,root_squash)` — the `insecure` option is required because of client-side port translation, and the rule cannot distinguish which K3s node is connecting.
+- Export rule recorded in `kubernetes/storage-demo/README.md`: `192.168.0.x(rw,sync,insecure,root_squash)` — the `insecure` option is required because of client-side port translation, and the rule cannot distinguish which K3s node is connecting.
 
 Backup data (sources: `ansible/roles/k3s_backup/defaults/main.yml`, `ansible/roles/k3s_backup/files/k3s-backup.sh`, `docs/portfolio-history-through-v0.7.md`):
 
-- All "off-server" backups land on the **same Unraid host** (192.168.0.102), export `/mnt/user/k3s-backups`, mounted at `/mnt/k3s-backups` on the K3s bootstrap server.
+- All "off-server" backups land on the **same Unraid host** (192.168.0.x), export `/mnt/user/k3s-backups`, mounted at `/mnt/k3s-backups` on the K3s bootstrap server.
 - `k3s-backup.timer` schedules the snapshot job for 03:15 plus up to ten minutes of randomized delay. It retains three rolling snapshots and a baseline. Check the matching token backup separately. A successful snapshot job alone does not establish token availability.
 - The [scheduled application archive](../../ansible/roles/k3s_app_backup/) protects volume contents separately from etcd. Its source and destination share a storage host.
 - Single-file application backup, recorded 2026-10-13: `persistence-proof.txt` copied to `/mnt/k3s-backups/applications/storage-demo.71a7FL/persistence-proof.txt` (directory 0700 root-owned, file 0600), restored under a new name `/data/restored-proof.txt` with an overwrite guard; SHA-256 and `cmp` matched.
@@ -187,7 +187,7 @@ This check is primarily a **limits review and decision record**, not a routine t
 
 Documented limits (sources as in section 1):
 
-- The application data (`/mnt/user/k3s-app-data`) and **every** off-server backup (etcd snapshots, baseline, rolling, server token, single-file app backup) live on the **same Unraid host** (192.168.0.102). "Off-server" means off the K3s VMs, not off the physical host.
+- The application data (`/mnt/user/k3s-app-data`) and **every** off-server backup (etcd snapshots, baseline, rolling, server token, single-file app backup) live on the **same Unraid host** (192.168.0.x). "Off-server" means off the K3s VMs, not off the physical host.
 - No documented copy of any Unraid data exists on another machine. Loss of the host or its disks means simultaneous loss of the data and its backups.
 - The K3s control plane runs on a different physical machine (the Proxmox host), so the cluster itself survives Unraid loss — but:
   - the demo Pod's `hard` NFS mount will **hang** (indefinite I/O stalls), not fail cleanly; expect unresponsive Pods;

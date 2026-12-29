@@ -12,7 +12,7 @@ All deployment and validation results below are historical evidence documented i
 
 ## Project summary
 
-- **What it is:** A hands-on infrastructure portfolio by Lee Austin running three K3s server VMs (control plane + embedded etcd, Ubuntu 24.04, 4 vCPU/6 GB each) on a single Proxmox host, fronted by a kube-vip API VIP (10.20.0.110:6443) and isolated behind an OPNsense gateway on a separate lab bridge.
+- **What it is:** A hands-on infrastructure portfolio by Lee Austin running three K3s server VMs (control plane + embedded etcd, Ubuntu 24.04, 4 vCPU/6 GB each) on a single Proxmox host, fronted by a kube-vip API VIP (10.20.0.x:6443) and isolated behind an OPNsense gateway on a separate lab bridge.
 
 - **Automation stack:** OpenTofu provisions VMs with stable identities and networking; Ansible handles the hardened Linux baseline and K3s cluster deployment (demonstrated idempotent with `changed=0`); GitHub Actions does static validation only — no live-infrastructure deployment from CI.
 
@@ -24,7 +24,7 @@ All deployment and validation results below are historical evidence documented i
 
 ## Recent work — storage recovery plan (documentation only)
 
-- Added `STORAGE-RECOVERY-PLAN.md`: a human-reviewed plan covering the current data path (Pod → PVC `storage-demo-data` → PV `storage-demo-nfs` → Unraid NFS `192.168.0.102:/mnt/user/k3s-app-data`), prerequisites, per-check evidence to capture, success criteria, abort conditions, and cleanup/rollback for: Pod replacement persistence (documented 2026-10-13), cross-node read (documented), cross-node Deployment rescheduling (untested), single-file restore (documented) vs full-volume recovery (untested, and no full-volume backup method exists yet), and Unraid host loss (documented limits: app data and all "off-server" backups share one physical Unraid host).
+- Added `STORAGE-RECOVERY-PLAN.md`: a human-reviewed plan covering the current data path (Pod → PVC `storage-demo-data` → PV `storage-demo-nfs` → Unraid NFS `192.168.0.x:/mnt/user/k3s-app-data`), prerequisites, per-check evidence to capture, success criteria, abort conditions, and cleanup/rollback for: Pod replacement persistence (documented 2026-10-13), cross-node read (documented), cross-node Deployment rescheduling (untested), single-file restore (documented) vs full-volume recovery (untested, and no full-volume backup method exists yet), and Unraid host loss (documented limits: app data and all "off-server" backups share one physical Unraid host).
 - Every step that could modify, replace, or delete data (Pod deletion, cordon/uncordon, reader manifest apply/delete, backup-directory writes, live-volume restore, destructive full-volume restore, Unraid repair/power-off, PV re-pointing) is marked `⚠ HUMAN APPROVAL REQUIRED` and must be individually approved before execution.
 - Linked the plan from `INDEX.md`. All cited validation results remain historical evidence from `kubernetes/storage-demo/README.md` and `docs/portfolio-history-through-v0.7.md`; nothing in the plan is a live check, and no commands were run for this work.
 - Remaining human decisions before any live test are listed in `STORAGE-RECOVERY-PLAN.md` section 9 (live-state confirmation, per-check approvals, decision on funding a full-volume backup method, and whether Check 5 is a review-only exercise or an actual host-loss test).

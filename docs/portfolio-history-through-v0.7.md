@@ -79,9 +79,9 @@ OpenTofu currently manages:
 
 | Node | VM ID | Reserved address | Role |
 |---|---:|---|---|
-| `k3s-server-01` | 401 | `10.20.0.101` | K3s server (control plane + etcd) |
-| `k3s-server-02` | 402 | `10.20.0.102` | K3s server (control plane + etcd) |
-| `k3s-server-03` | 403 | `10.20.0.103` | K3s server (control plane + etcd) |
+| `k3s-server-01` | 401 | `10.20.0.x` | K3s server (control plane + etcd) |
+| `k3s-server-02` | 402 | `10.20.0.x` | K3s server (control plane + etcd) |
+| `k3s-server-03` | 403 | `10.20.0.x` | K3s server (control plane + etcd) |
 
 Each node is a full clone of a sanitized Ubuntu 24.04 cloud-image template with:
 

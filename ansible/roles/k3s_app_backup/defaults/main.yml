@@ -8,7 +8,7 @@ k3s_app_backup_packages:
   - findutils
 
 # The application data export (the storage-demo-data PVC source).
-k3s_app_backup_nfs_server: 192.168.0.102
+k3s_app_backup_nfs_server: 192.168.0.x
 k3s_app_backup_nfs_export: /mnt/user/k3s-app-data
 k3s_app_backup_mount_path: /mnt/k3s-app-data
 k3s_app_backup_mount_options: >-

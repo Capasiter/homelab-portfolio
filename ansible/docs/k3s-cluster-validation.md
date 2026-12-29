@@ -20,9 +20,9 @@ The validation also covered Kubernetes API readiness, embedded-etcd readiness, s
 
 | Node | Address | Kubernetes roles | Status |
 |---|---|---|---|
-| `k3s-server-01` | `10.20.0.101` | `control-plane`, `etcd` | Ready |
-| `k3s-server-02` | `10.20.0.102` | `control-plane`, `etcd` | Ready |
-| `k3s-server-03` | `10.20.0.103` | `control-plane`, `etcd` | Ready |
+| `k3s-server-01` | `10.20.0.x` | `control-plane`, `etcd` | Ready |
+| `k3s-server-02` | `10.20.0.x` | `control-plane`, `etcd` | Ready |
+| `k3s-server-03` | `10.20.0.x` | `control-plane`, `etcd` | Ready |
 
 All three nodes run Ubuntu 24.04 on `x86_64` with two virtual CPUs, 3072 MB of memory, no swap, and networking through the isolated `vmbr1` bridge.
 
@@ -112,9 +112,9 @@ The Kubernetes service advertised all three API endpoints:
 
 | Endpoint |
 |---|
-| `10.20.0.101:6443` |
-| `10.20.0.102:6443` |
-| `10.20.0.103:6443` |
+| `10.20.0.x:6443` |
+| `10.20.0.x:6443` |
+| `10.20.0.x:6443` |
 
 ## Packaged Components
 

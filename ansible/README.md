@@ -379,7 +379,7 @@ K3s-specific controls include:
 - Bastion key must be explicitly unlocked and available through `ssh-agent` before use
 - Proxmox is used as a forwarding-only bastion in this homelab
 - A production environment would normally use a dedicated bastion, managed VPN, or identity-aware access proxy
-- Kubernetes API clients use a kube-vip virtual IP (`10.20.0.110`); no external load balancer is deployed
+- Kubernetes API clients use a kube-vip virtual IP (`10.20.0.x`); no external load balancer is deployed
 - The isolated drill recovered one server. Full three-server recovery and loss of the physical host remain outside that test.
 - Historical storage-demo evidence used shared NFS and placed the live volume and its archive copies on one Unraid system. The deployed timer was confirmed active and enabled on VM 401 through a read-only Proxmox guest-agent query on December 27; see the current boundary above.
 - [Argo CD](../kubernetes/argocd/README.md) reconciled WebDemo manually. Automated self-healing and pruning were outside the exercise.
