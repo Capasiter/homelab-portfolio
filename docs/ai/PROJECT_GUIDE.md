@@ -17,7 +17,7 @@ The [portfolio](../../README.md) summarizes the results. This guide pairs the im
 
 The [collector](../backup-evidence-collector.md) inventories artifacts. The [validator](../backup-artifact-validator.md) verifies snapshot checksums. The [isolated restore](../etcd-restore-g2-evidence-2026-11-26.md) checks whether a control plane can start from the saved state. Each answers a different question.
 
-The demo uses an NFS volume. Historical [volume archive](../../ansible/roles/k3s_app_backup/) and [fresh-volume restore](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) evidence verifies file contents, owner, group and mode. Because the archive source was data stored on Unraid, D-026-8 retires this application-backup workflow. The deployed timer's live status remains unverified because SSH access was blocked. The [offline restore verifier](../application-restore-verifier.md) documents the prior validation method.
+The demo uses an NFS volume. Historical [volume archive](../../ansible/roles/k3s_app_backup/) and [fresh-volume restore](../../kubernetes/storage-demo/README.md#full-volume-restore-to-a-fresh-pvc-2026-12-10-cst) evidence verifies file contents, owner, group and mode. Because the archive source was data stored on Unraid, D-026-8 retires this application-backup workflow. SSH access to the K3s node was historically blocked, but a read-only Proxmox guest-agent query on December 27 confirmed that the deployed `k3s-app-backup.timer` remains active and enabled on VM 401. The timer was not changed. The [offline restore verifier](../application-restore-verifier.md) documents the prior validation method.
 
 ## Review boundaries
 

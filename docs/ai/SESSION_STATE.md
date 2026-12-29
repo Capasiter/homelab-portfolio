@@ -1,6 +1,6 @@
 # Session state
 
-**Last updated:** 2026-12-27 (America/Chicago)
+**Last updated:** 2026-12-28 (America/Chicago)
 
 ## Current state
 
@@ -26,6 +26,7 @@
 - `DOC` On December 24, `./demo.sh` exited 0 (6/6 checks, 14 fixtures), `python3 -IB labs/diagnostics/check.py` exited 0 (928 synthetic cases, 24 age-regression checks), and `python3 scripts/validate-backup-artifacts.py --self-test` exited 0 (24 synthetic checks). These are local/offline results, not live-cluster evidence.
 - `DOC` On December 25, `python3 -IB scripts/test_api_vip_probe.py -v` exited 0 with five offline tests. The suite uses a stub SSH command and checks the help path, invalid inputs, successful requests, preservation of existing output, and intermittent failures. The infrastructure validation workflow now runs the suite; this local change has not yet produced a GitHub Actions result.
 - `DOC` On December 25, local Ansible validation passed for the example inventory graph, seven playbook syntax checks, `shellcheck` on the K3s backup script, and both localhost-only systemd template render checks. Template fixtures were written under `/tmp`. OpenTofu formatting could not run because the local `mise` shim has no OpenTofu version selected; `ansible-lint` is not installed. These checks do not replace the pinned GitHub workflow.
+- `CI` On December 28, `python3 scripts/applied-learning-checks.py` exited 0 (6/6 checks: CK-1..CK-6) after adding H-10 and L-021 (stale-audit-baseline lesson) to the register. This is an offline register-integrity result, not backup-chain evidence. The RECON-002 baseline was re-captured the same day; this is the second occurrence of a stale-baseline comparison failure (the first was December 25, recorded below).
 - `DOC` Offline K8sGPT preparation added a finding-evidence template and clarified the queue gate. It does not confirm a current cluster, namespace, or finding and authorizes no cluster query or change.
 - `DOC` On December 25, Lee set the hard rule in [D-026-8](DECISIONS.md): never back up Unraid or data stored on it. Unraid may receive approved backups from other systems; Unraid-hosted data is not promised recoverable after loss of that host.
 - `DOC` D-026-8 also supersedes the historical application-volume backup procedures in [STORAGE-RECOVERY-PLAN.md](STORAGE-RECOVERY-PLAN.md) and [g3-pvc-full-volume-design.md](../g3-pvc-full-volume-design.md). Earlier evidence records an unattended K3s application archive whose source data was on Unraid. This docs-only update did not inspect or stop any live timer; do not infer it is disabled. No further such backup run or live timer change is authorized by this documentation work.

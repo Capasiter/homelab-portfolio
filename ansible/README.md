@@ -154,7 +154,7 @@ No upstream-router or physical-network changes are required.
 | Can a snapshot start an isolated control plane? | [etcd backup role](roles/k3s_backup/) | [Single-node restore drill](../docs/etcd-restore-g2-evidence-2026-11-26.md) |
 | What protected application files in the historical test? | [Historical volume backup role](roles/k3s_app_backup/) | [Recorded restore evidence](../kubernetes/storage-demo/README.md) |
 
-> **Current boundary:** Do not run or extend the application volume backup role. Its source is data stored on Unraid, which Lee's current rule D-026-8 prohibits backing up. The previously deployed timer's live status is unknown; this documentation does not establish that it is stopped.
+> **Current boundary:** Do not run or extend the application volume backup role. Its source is data stored on Unraid, which Lee's current rule D-026-8 prohibits backing up. A read-only Proxmox guest-agent query on December 27 confirmed that the previously deployed `k3s-app-backup.timer` remains active and enabled on VM 401; this documentation does not authorize changing it.
 
 ## Requirements
 
@@ -381,7 +381,7 @@ K3s-specific controls include:
 - A production environment would normally use a dedicated bastion, managed VPN, or identity-aware access proxy
 - Kubernetes API clients use a kube-vip virtual IP (`10.20.0.110`); no external load balancer is deployed
 - The isolated drill recovered one server. Full three-server recovery and loss of the physical host remain outside that test.
-- Historical storage-demo evidence used shared NFS and placed the live volume and its archive copies on one Unraid system. The deployed timer's current status is unknown; see the current boundary above.
+- Historical storage-demo evidence used shared NFS and placed the live volume and its archive copies on one Unraid system. The deployed timer was confirmed active and enabled on VM 401 through a read-only Proxmox guest-agent query on December 27; see the current boundary above.
 - [Argo CD](../kubernetes/argocd/README.md) reconciled WebDemo manually. Automated self-healing and pruning were outside the exercise.
 
 The [etcd backup script](roles/k3s_backup/files/k3s-backup.sh) logs a warning and skips the server token if it cannot read it. A successful snapshot job alone does not confirm that a matching token is available for recovery. See the [staging notes](docs/k3s-restore-lab.md) for the limits of the historical restore playbooks.

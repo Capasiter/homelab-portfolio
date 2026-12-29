@@ -1,6 +1,6 @@
 # Unraid-backed storage demo
 
-> **HISTORICAL EVIDENCE — NOT AN ACTIVE BACKUP PROCEDURE.** Lee's current rule in [D-026-8](../../docs/ai/DECISIONS.md) is never to back up Unraid or data stored on it. The results below record prior tests only. The live timer status has not been checked and must not be inferred from this document; do not run or change it without specific approval.
+> **HISTORICAL EVIDENCE — NOT AN ACTIVE BACKUP PROCEDURE.** Lee's current rule in [D-026-8](../../docs/ai/DECISIONS.md) is never to back up Unraid or data stored on it. The results below record prior tests only. A read-only Proxmox guest-agent query on December 27 confirmed that `k3s-app-backup.timer` remains active and enabled on VM 401, but this evidence does not authorize running or changing the timer.
 
 The demo historically tested three separate outcomes. A second node could read the file, an isolated restore reproduced both files and their metadata, and a nightly timer produced a verified archive. The data and backup shared one physical host.
 
