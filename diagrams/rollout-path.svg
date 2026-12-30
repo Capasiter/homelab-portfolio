@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 498" width="1000" height="498" role="img" aria-labelledby="title desc">
-<title id="title">Web rollout and readiness</title><desc id="desc">The ingress references Service port 80, which targets named port http on 8080. The kubelet probes the pod. Readiness, availability and termination use different controls.</desc>
+<title id="title">Web rollout and readiness | What happens during a rolling restart?</title><desc id="desc">The ingress references Service port 80, which targets named port http on 8080. The kubelet probes the pod. Readiness, availability and termination use different controls.</desc>
 <style>text {font-family:"DejaVu Sans",Arial,sans-serif;}</style>
 <rect width="1000" height="498" rx="20" fill="#0b1423"/>
 <text x="30" y="49" font-size="29" font-weight="700" fill="#edf4ff" text-anchor="start">What happens during a rolling restart?</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 548" width="1000" height="548" role="img" aria-labelledby="title desc">
-<title id="title">One host, three Kubernetes servers</title><desc id="desc">The application and management paths enter a three-member K3s cluster. An off-server etcd archive and application data reside on the same Unraid system.</desc>
+<title id="title">Inside the lab | One host, three Kubernetes servers</title><desc id="desc">The application and management paths enter a three-member K3s cluster. An off-server etcd archive and application data reside on the same Unraid system.</desc>
 <style>text {font-family:"DejaVu Sans",Arial,sans-serif;}</style>
 <rect width="1000" height="548" rx="20" fill="#0b1423"/>
 
