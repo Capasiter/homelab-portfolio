@@ -1,6 +1,6 @@
 # Session state
 
-**Last updated:** 2026-12-28 (America/Chicago)
+**Last updated:** 2027-01-02 (America/Chicago)
 
 ## Current state
 
@@ -40,6 +40,8 @@
 - `LIVE` `journalctl --user` records three digest-verified encrypted Engineering/Homelab exports on the read-only NTFS recovery volume and a successful isolated restore of the latest workspace bundle. This supports workstation/repository recovery only; it does not prove recovery of K3s etcd or Unraid-backed application data.
 - `LIVE` On December 25, the local `portable-backup --test` passed after a reviewed RECON-002 refresh. The encrypted workspace bundle was exported to Unraid and passed the current isolated recovery check: 1,163 Engineering files, queue integrity, 32 historical RECON-001 copies, Git integrity for both repositories, and 1,250 Homelab files. The decrypted export matched the latest local snapshots byte for byte. This validates the workstation/repository bundle stored on Unraid; independent recovery after losing Unraid remains unverified. The NTFS copy remains read-only and still contains the prior December 24 export.
 - `DOC` One Unraid export attempt failed during local verification on December 23 at 00:40 CST; its output was not captured, so that cause remains unknown. The December 25 export failed because current Homelab HEAD no longer matched the older RECON-002 baseline. RECON-002 was refreshed after review, its prior manifest was preserved, and the local test, export, and current recovery check then passed.
+- `DOC` On January 2, 2027, three bounded swarm tasks ran headless against VM405-Inference (`qwen3.5:9b` via hermes with an explicit provider flag), all exiting 0, using about 775K tokens and no paid services. Task 1's evidence audit reported 18/18 README claims MATCH with 0 mismatches. Task 2 claimed all 8 SVGs were orphaned; direct verification found only 2 were (`future-architecture`, `k3s-cluster-architecture`). The model claim was overstated and was corrected by human spot-check; do not trust unverified model claims about file state. Task 3 confirmed CI gaps: inconsistent `actions/checkout` pinning, an unpinned runner in validation.yml, no job timeout there, and no concurrency groups in either workflow.
+- `DOC` On January 2, 2027, Lee approved applying the swarm changes. Applied: both workflows now use `actions/checkout@v7` and `ubuntu-24.04`, validation.yml gains a 30-minute timeout, and both workflows gain a concurrency group that cancels superseded runs. The untracked `diagrams/png/` exports are now gitignored, and `future-architecture.svg` is embedded in the roadmap with alt text. Two shellcheck fixes were applied (`SC2115` in k3s-app-backup.sh, `SC2034` in api-vip-probe.sh); all nine tracked shell scripts now pass `shellcheck --severity=warning`. Per Lee's decision, the near-duplicate `diagrams/k3s-cluster-architecture.svg` was deleted; its text content was identical to the linked `lab-overview.svg`. GitHub Actions evidence for the workflow changes is pending until the PR runs.
 
 ## Recovery limits
 

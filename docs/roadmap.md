@@ -2,6 +2,8 @@
 
 The [portfolio](../README.md) links to completed tests. These are the open questions I would tackle next.
 
+![Roadmap overview: three columns separate documented historical evidence, near-term work and proposed future experiments. No future capability is shown as deployed.](../diagrams/future-architecture.svg)
+
 ## Completed milestones
 
 The following are now supported by recorded evidence and local validation:

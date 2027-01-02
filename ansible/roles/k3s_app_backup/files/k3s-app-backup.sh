@@ -263,7 +263,7 @@ retained=0
 while IFS= read -r candidate_name; do
   retained=$((retained + 1))
   if ((retained > ROLLING_RETENTION)); then
-    rm -rf -- "${ROLLING_DIR}/${candidate_name}"
+    rm -rf -- "${ROLLING_DIR:?}/${candidate_name:?}"
     log "Pruned expired rolling backup: ${candidate_name}"
   fi
 done <"$retention_list"

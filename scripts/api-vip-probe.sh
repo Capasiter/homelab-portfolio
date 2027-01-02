@@ -57,7 +57,6 @@ if ! (set -o noclobber; : >"$output") 2>/dev/null; then
 fi
 
 for ((i = 1; i <= iterations; i++)); do
-  started=$(date --iso-8601=ns)
   started_epoch=$(date +%s%N)
   status=OK
   if ! timeout --kill-after=1s 8s ssh \

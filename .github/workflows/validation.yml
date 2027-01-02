@@ -7,12 +7,17 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: repository-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   local-validation:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Run PVC validator fixtures
         run: ./test-pvc-validator/test-runner.sh
