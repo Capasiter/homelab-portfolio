@@ -3,8 +3,11 @@
 
 Contract: docs/ai/APPLIED-LEARNINGS.md (rule register + learning register).
 This script is a READ-ONLY verifier: it never modifies files, runs infrastructure
-commands, or touches the network. The only external command is `git status` /
-`git rev-parse` (read-only), used by CK-2 to verify the queue points to live state.
+commands, or touches the network. The only external commands are read-only git
+queries: `git status` / `git rev-parse` (CK-2 verifies the queue points to live
+state) and `git ls-files` (content checks scan exactly the files Git treats as
+the working tree, so gitignored vendor caches such as .terraform/ never trip
+them on any workstation; a filesystem walk is the fallback when git is absent).
 
 Usage:  python scripts/applied-learning-checks.py [repo_root]
 Exit:   0 = all checks PASS; 1 = one or more FAIL.
@@ -26,7 +29,28 @@ SKIP_DIR_NAMES = {".git", "node_modules", "__pycache__", ".venv", "venv", ".tox"
 # ---------------------------------------------------------------- helpers
 
 
+def git_worktree_files(root: Path):
+    """Relative paths Git treats as part of the working tree: tracked files plus
+    untracked files not covered by .gitignore. Returns None when git is missing
+    or root is not a repository, so callers fall back to a filesystem walk."""
+    code, out = git_output(root, ["ls-files", "--cached", "--others", "--exclude-standard", "-z"])
+    if code != 0:
+        return None
+    return [entry for entry in out.split("\0") if entry]
+
+
 def iter_text_files(root: Path):
+    # Prefer Git's own view of the working tree. This keeps gitignored vendor
+    # caches (e.g. OpenTofu provider plugin trees under .terraform/) out of the
+    # checks on any workstation, matching CI's clean-checkout behavior.
+    rel_paths = git_worktree_files(root)
+    if rel_paths is not None:
+        for rel in sorted(rel_paths):
+            p = root / rel
+            if p.is_file() and p.suffix.lower() in TEXT_EXT:
+                yield p
+        return
+    # Fallback: no git available or root is not a repository.
     for p in sorted(root.rglob("*")):
         if not p.is_file():
             continue
