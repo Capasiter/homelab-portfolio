@@ -2,6 +2,9 @@
 __pycache__/
 *.pyc
 
+# PNG renditions are generated locally from the SVG sources in diagrams/
+diagrams/png/
+
 # Local infrastructure state and credentials (never commit)
 *.tfvars
 *.tfvars.json
